@@ -1393,3 +1393,30 @@ body::before {
   .section-head h2 { font-size: 19px; }
 }
 @media (prefers-reduced-motion: reduce) { .top { transition: none; } }
+
+/* ---- Weekend page (weekend.js) and Pick Scorecard (scorecard.js) */
+.wk-heat-title { margin-top: 18px !important; display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline; }
+.wk-heat-title .hint { font-weight: 400; }
+.wk-heat { margin-top: 4px; }
+.wk-heat-foot { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-top: 10px; }
+.wk-week { margin: 10px 0 6px; }
+.wk-week .cal-day { min-height: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; }
+.wk-watch { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; margin: 10px 0 8px; }
+.wk-watch-card { display: flex; flex-direction: column; gap: 3px; padding: 12px 14px; color: inherit; text-decoration: none; box-shadow: none; min-width: 0; }
+.wk-watch-card:hover { border-color: var(--accent); }
+.wk-watch-top { display: flex; justify-content: space-between; gap: 8px; }
+.wk-watch-name { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wk-watch-card .small { font-size: 13px; }
+.wk-watch-card ul { margin: 4px 0 0; padding-left: 18px; font-size: 13px; color: var(--muted); }
+.recap-picks .track-stats { margin-bottom: 14px; }
+.sc-tools select { max-width: 220px; }
+.sc-win { color: var(--up); font-weight: 700; }
+.sc-loss { color: var(--down); font-weight: 700; }
+#sc-stats .track { margin-bottom: 8px; }
+.weekend-card { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 18px; }
+.weekend-card p { margin: 4px 0 0; color: var(--muted); }
+.weekend-card h2 { margin: 0; font-size: 18px; }
+.recap-two > div, .recap-list li { min-width: 0; }
+.recap-two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+@media (max-width: 640px) { .recap-two { grid-template-columns: minmax(0, 1fr); } }
+.sc-why { display: block; white-space: normal; max-width: 360px; font-size: 12px; color: var(--muted); line-height: 1.35; }

@@ -27,6 +27,7 @@ site/funds.json
 site/aerospace.json
 site/econ.json
 site/recap.json
+site/scorecard.json
 site/surprises.json
 site/insiders.json
 worker/.wrangler/

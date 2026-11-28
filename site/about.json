@@ -223,9 +223,9 @@
  },
  {
   "id": "recap",
-  "title": "How does the weekly recap track the picks?",
-  "page": "today.html#recap",
-  "answer": "Once a week, the first full update saves that week's buy ideas, sell ideas and stocks to watch, with their prices and each market's index level, into the site's code repository. The recap then compares each saved price with the latest close, and each pick's index over the same time, for the last 12 weeks. Returns are price changes only, before dividends, fees and taxes."
+  "title": "How does the pick scorecard track the picks?",
+  "page": "scorecard.html",
+  "answer": "Once a week, the first full update saves that week's buy ideas, sell ideas and stocks to watch, with their prices and each market's index level, into the site's code repository (Sunday's update counts toward the week ahead). The first full update after the US close on Friday also saves each pick's closing price for that week. The scorecard then shows every saved pick's move in its own week and since it was picked, against its own market's index over the same time. A buy idea or stock to watch wins when it beats its market; a sell idea wins when it lags it. Returns are price changes only, before dividends, fees and taxes."
  },
  {
   "id": "explain",

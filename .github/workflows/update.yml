@@ -178,7 +178,7 @@ jobs:
         timeout-minutes: 20
         continue-on-error: true
         run: python scripts/build_ratings.py
-      - name: Write the weekly recap and save this week's picks
+      - name: Write the weekend recap and pick scorecard, and save this week's picks and Friday closes
         id: recap
         if: steps.mode.outputs.full == 'true'
         timeout-minutes: 3

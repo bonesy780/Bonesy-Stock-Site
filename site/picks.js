@@ -31,6 +31,6 @@
         <div><h3>Worst so far</h3><div class="sig-names">${sorted.slice(-5).reverse().map(pick).join("")}</div></div>
       </div>
       <ul class="track-weeks">${weeks.map((w) => `<li><span>Week of ${esc(wk(w.week))}</span><span>Buy ideas ${pct(w.buy)}${w.buyBench != null ? ` <span class="muted">vs market ${pct(w.buyBench)}</span>` : ""}</span><span class="muted">${w.buyN ? `${w.buyWins} of ${w.buyN} beat their market` : ""}</span></li>`).join("")}</ul>
-      <p class="hint">Price change from the close before each week's ideas were saved to the latest close, before dividends, fees and taxes. Past results don't predict future ones. <a href="today.html#recap-sec">Every pick, week by week</a></p>
+      <p class="hint">Price change from the close before each week's ideas were saved to the latest close, before dividends, fees and taxes. Past results don't predict future ones. <a href="scorecard.html">Every pick, week by week, on the scorecard</a></p>
     </div>`;
 })();
