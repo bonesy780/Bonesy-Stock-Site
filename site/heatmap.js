@@ -14,6 +14,10 @@
 
   const PERIODS = [["d1", "Day", 3], ["w1", "Week", 6], ["m1", "Month", 10], ["m3", "3 months", 20], ["ytd", "YTD", 30], ["cx", "Custom", 10]];
   const state = { market: "sp500", period: "d1", size: "cap", watch: false, ...store.get("heatmap", {}) };
+  // Links can open a given market and period, e.g. heatmap.html?m=tsx&p=w1 from the Weekend page
+  const asked = new URLSearchParams(location.search);
+  if (asked.get("m")) state.market = asked.get("m");
+  if (asked.get("p")) state.period = asked.get("p");
   if (!M.indexes.some((i) => i.id === state.market)) state.market = M.indexes[0].id;
   if (!PERIODS.some((p) => p[0] === state.period)) state.period = "d1";
   if (state.size !== "equal") state.size = "cap";

@@ -6,11 +6,13 @@
   // open as a panel under the menu on phones.
   const PAGES = [
     ["news.html", "News"],
-    ["today.html", "Today's Charts", ["brief.html", "recap.html"]],
+    ["today.html", "Today's Charts", ["brief.html"]],
+    ["weekend.html", "Weekend", ["recap.html"]],
     ["markets.html", "Top 10"],
     ["heatmap.html", "Heatmap"],
     ["screener.html", "Screener", ["movers.html", "signals.html"]],
     ["stock.html", "Stock Lookup"],
+    ["scorecard.html", "Pick Scorecard", null, "Research"],
     ["analysts.html", "Analysts", null, "Research"],
     ["earnings.html", "Earnings & Calendar", ["calendar.html"], "Research"],
     ["dividends.html", "Dividends", null, "Research"],

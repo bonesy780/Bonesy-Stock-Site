@@ -7,9 +7,8 @@
   if (!box || !recap) return;
   if (weekend) box.prepend(recap);
   else box.append(recap);
-  const chip = document.querySelector('.today-jump a[href="#recap"]');
+  const chip = document.querySelector('.today-jump a[href="weekend.html"]');
   if (chip) {
-    chip.href = "#recap-sec";
     if (weekend) chip.parentElement.prepend(chip);
   }
   // Old links to brief.html and recap.html land on their section once the page has drawn

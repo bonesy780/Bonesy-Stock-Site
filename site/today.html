@@ -6,7 +6,7 @@
 <script>try{var t=localStorage.getItem("theme");if(t&&!matchMedia("(max-width: 640px)").matches)document.documentElement.dataset.theme=t}catch(e){}</script>
 <meta name="theme-color" content="#0e1116" media="(max-width: 640px)">
 <title>Today · TopTicker</title>
-<meta name="description" content="Today in the markets as charts: index moves, breadth, sectors, big movers, signals and the week ahead across eight markets, refreshed every 15 minutes, plus the weekly recap with how past buy ideas have done.">
+<meta name="description" content="Today in the markets as charts: index moves, breadth, sectors, big movers, signals and the week ahead across eight markets, refreshed every 15 minutes.">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="canonical" href="https://www.topticker.ca/today.html">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TopTicker">
 <meta property="og:title" content="Today · TopTicker">
-<meta property="og:description" content="Today in the markets as charts: index moves, breadth, sectors, big movers, signals and the week ahead across eight markets, refreshed every 15 minutes, plus the weekly recap with how past buy ideas have done.">
+<meta property="og:description" content="Today in the markets as charts: index moves, breadth, sectors, big movers, signals and the week ahead across eight markets, refreshed every 15 minutes.">
 <meta property="og:url" content="https://www.topticker.ca/today.html">
 <meta property="og:image" content="https://www.topticker.ca/img/share-stocks.png">
 <meta property="og:image:width" content="1200">
@@ -40,21 +40,20 @@
 <main id="main" class="wrap">
   <section class="hero">
     <h1>Today in the markets</h1>
-    <p>The eight markets as charts, refreshed every 15 minutes while they trade, and the week's recap with how the site's past picks have done.</p>
+    <p>The eight markets as charts, refreshed every 15 minutes while they trade. The week's recap, the week ahead and how the site's past picks have done are on the <a href="weekend.html">weekend edition</a>.</p>
   </section>
 
   <nav class="chips today-jump" aria-label="On this page">
     <a class="chip" href="#brief-sec">At a glance</a>
-    <a class="chip" href="#recap">This week and the picks</a>
+    <a class="chip" href="weekend.html">The week and the picks →</a>
   </nav>
 
   <div id="today">
     <section class="today-sec" id="recap-sec" data-weekend-first>
-      <div class="section-head">
-        <h2 id="recap-title">The week and the picks</h2>
-        <p id="recap-lede">The week in markets, and an honest check on how the site's past buy and sell ideas have done since they were picked.</p>
-      </div>
-      <div id="recap"><div class="panel empty">Loading…</div></div>
+      <a class="panel weekend-card" href="weekend.html" style="color:inherit;text-decoration:none">
+        <div><h2>The weekend edition</h2><p>The week in review with each market's best and worst stocks and the week's heat map, how last week's picks did, and the week ahead: earnings, economic events and stocks to watch Monday.</p></div>
+        <span class="btn primary">Open the weekend edition →</span>
+      </a>
     </section>
 
     <section class="today-sec" id="brief-sec">
@@ -66,7 +65,7 @@
     </section>
   </div>
 
-  <p class="disclaimer"><strong>Not financial advice.</strong> The brief and recap are written automatically from the latest data from Yahoo Finance, which can be delayed or wrong. The picks are automatic screens, not recommendations, and past results don't predict future ones; returns are price changes before dividends, fees and taxes, in each stock's own currency.</p>
+  <p class="disclaimer"><strong>Not financial advice.</strong> The brief is written automatically from the latest data from Yahoo Finance, which can be delayed or wrong. The picks are automatic screens, not recommendations, and past results don't predict future ones; returns are price changes before dividends, fees and taxes, in each stock's own currency.</p>
 </main>
 
 <footer class="wrap foot">Data: Yahoo Finance via yfinance.</footer>
@@ -76,7 +75,6 @@
 <script src="macro.js?v=__V__"></script>
 <script src="today.js?v=__V__"></script>
 <script src="brief.js?v=__V__"></script>
-<script src="recap.js?v=__V__"></script>
 <script src="theme.js?v=__V__" defer></script>
 </body>
 </html>
