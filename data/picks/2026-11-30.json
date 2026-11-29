@@ -1,0 +1,498 @@
+{
+ "week":"2026-11-30",
+ "savedAt":"2026-11-29T12:36+00:00",
+ "bench":{
+  "tsx":34839.8984375,
+  "tsxv":737.25,
+  "sp500":7297.490234375,
+  "nasdaq100":26726.390625,
+  "dow":50774.94140625,
+  "nikkei225":58711.109375,
+  "kospi200":758.510009765625,
+  "twse50":39308.078125
+ },
+ "picks":[
+  {
+   "t":"FDR.V",
+   "s":"FDR",
+   "n":"FOUNDERS METALS INC",
+   "k":"buy",
+   "p":7.39,
+   "cur":"CAD",
+   "why":[
+    "up 22% in 3 months",
+    "7 analysts rate it Strong Buy",
+    "average target 72% above today's price"
+   ]
+  },
+  {
+   "t":"8001.T",
+   "s":"8001",
+   "n":"ITOCHU CORP",
+   "k":"buy",
+   "p":2305.5,
+   "cur":"JPY",
+   "why":[
+    "up 9% in 3 months",
+    "10 analysts rate it Buy",
+    "average target 11% above today's price"
+   ]
+  },
+  {
+   "t":"4578.T",
+   "s":"4578",
+   "n":"OTSUKA HLDGS CO LTD",
+   "k":"buy",
+   "p":13025.0,
+   "cur":"JPY",
+   "why":[
+    "up 7% in 3 months",
+    "13 analysts rate it Buy",
+    "average target 14% above today's price",
+    "trading near its 52-week high"
+   ]
+  },
+  {
+   "t":"X.TO",
+   "s":"X",
+   "n":"TMX GROUP LIMITED",
+   "k":"buy",
+   "p":62.49,
+   "cur":"CAD",
+   "why":[
+    "up 15% in 3 months",
+    "7 analysts rate it Strong Buy",
+    "average target 12% above today's price"
+   ]
+  },
+  {
+   "t":"068270.KS",
+   "s":"068270",
+   "n":"Celltrion",
+   "k":"buy",
+   "p":221000.0,
+   "cur":"KRW",
+   "why":[
+    "up 14% in 3 months",
+    "22 analysts rate it Buy",
+    "average target 28% above today's price"
+   ]
+  },
+  {
+   "t":"CCL-B.TO",
+   "s":"CCL.B",
+   "n":"CCL INDUSTRIES INC., CL. B, NV",
+   "k":"buy",
+   "p":104.03,
+   "cur":"CAD",
+   "why":[
+    "up 12% in 3 months",
+    "10 analysts rate it Buy",
+    "average target 10% above today's price"
+   ]
+  },
+  {
+   "t":"HAS",
+   "s":"HAS",
+   "n":"Hasbro, Inc.",
+   "k":"buy",
+   "p":109.09,
+   "cur":"USD",
+   "why":[
+    "up 16% in 3 months",
+    "13 analysts rate it Strong Buy",
+    "average target 13% above today's price"
+   ]
+  },
+  {
+   "t":"028050.KS",
+   "s":"028050",
+   "n":"SamsungE&A",
+   "k":"buy",
+   "p":58600.0,
+   "cur":"KRW",
+   "why":[
+    "up 21% in 3 months",
+    "21 analysts rate it Strong Buy",
+    "average target 33% above today's price"
+   ]
+  },
+  {
+   "t":"A",
+   "s":"A",
+   "n":"Agilent Technologies, Inc.",
+   "k":"buy",
+   "p":180.05,
+   "cur":"USD",
+   "why":[
+    "up 17% in 3 months",
+    "20 analysts rate it Buy",
+    "average target 11% above today's price"
+   ]
+  },
+  {
+   "t":"003490.KS",
+   "s":"003490",
+   "n":"KAL",
+   "k":"buy",
+   "p":30150.0,
+   "cur":"KRW",
+   "why":[
+    "up 7% in 3 months",
+    "11 analysts rate it Strong Buy",
+    "average target 30% above today's price"
+   ]
+  },
+  {
+   "t":"CEU.TO",
+   "s":"CEU",
+   "n":"CES ENERGY SOLUTIONS CORP",
+   "k":"buy",
+   "p":20.62,
+   "cur":"CAD",
+   "why":[
+    "up 13% in 3 months",
+    "9 analysts rate it Buy",
+    "average target 20% above today's price"
+   ]
+  },
+  {
+   "t":"ORLY",
+   "s":"ORLY",
+   "n":"O'Reilly Automotive, Inc.",
+   "k":"buy",
+   "p":96.28,
+   "cur":"USD",
+   "why":[
+    "up 9% in 3 months",
+    "27 analysts rate it Buy",
+    "average target 11% above today's price"
+   ]
+  },
+  {
+   "t":"AP-UN.TO",
+   "s":"AP.UN",
+   "n":"ALLIED PROPERTIES REAL ESTATE I",
+   "k":"sell",
+   "p":4.08,
+   "cur":"CAD",
+   "why":[
+    "down 54% in 3 months",
+    "trading below its 50-day and 200-day averages",
+    "9 analysts rate it Hold"
+   ]
+  },
+  {
+   "t":"361610.KS",
+   "s":"361610",
+   "n":"SK ie technology",
+   "k":"sell",
+   "p":11280.0,
+   "cur":"KRW",
+   "why":[
+    "down 43% in 3 months",
+    "trading below its 50-day and 200-day averages",
+    "13 analysts rate it Hold"
+   ]
+  },
+  {
+   "t":"SKYD",
+   "s":"SKYD",
+   "n":"Skydance Corporation",
+   "k":"sell",
+   "p":6.62,
+   "cur":"USD",
+   "why":[
+    "down 39% in 3 months",
+    "trading below its 50-day and 200-day averages",
+    "18 analysts rate it Hold"
+   ]
+  },
+  {
+   "t":"7201.T",
+   "s":"7201",
+   "n":"NISSAN MOTOR CO",
+   "k":"sell",
+   "p":260.1,
+   "cur":"JPY",
+   "why":[
+    "down 22% in 3 months",
+    "trading below its 50-day and 200-day averages",
+    "17 analysts rate it Hold"
+   ]
+  },
+  {
+   "t":"7211.T",
+   "s":"7211",
+   "n":"MITSUBISHI MOTOR CORP",
+   "k":"sell",
+   "p":288.0,
+   "cur":"JPY",
+   "why":[
+    "down 20% in 3 months",
+    "trading below its 50-day and 200-day averages",
+    "12 analysts rate it Hold"
+   ]
+  },
+  {
+   "t":"ADBE",
+   "s":"ADBE",
+   "n":"Adobe Inc.",
+   "k":"sell",
+   "p":234.79,
+   "cur":"USD",
+   "why":[
+    "down 19% in 3 months",
+    "trading below its 50-day and 200-day averages",
+    "33 analysts rate it Hold"
+   ]
+  },
+  {
+   "t":"FTNT",
+   "s":"FTNT",
+   "n":"Fortinet, Inc.",
+   "k":"sell",
+   "p":139.48,
+   "cur":"USD",
+   "why":[
+    "down 16% in 3 months",
+    "trading below its 50-day average",
+    "37 analysts rate it Hold"
+   ]
+  },
+  {
+   "t":"9107.T",
+   "s":"9107",
+   "n":"KAWASAKI KISEN KAISHA",
+   "k":"sell",
+   "p":3127.0,
+   "cur":"JPY",
+   "why":[
+    "down 10% in 3 months",
+    "trading below its 50-day average",
+    "11 analysts rate it Hold",
+    "price is 4% above the average analyst target"
+   ]
+  },
+  {
+   "t":"6526.T",
+   "s":"6526",
+   "n":"SOCIONEXT INC",
+   "k":"sell",
+   "p":1662.0,
+   "cur":"JPY",
+   "why":[
+    "down 14% in 3 months",
+    "trading below its 50-day and 200-day averages",
+    "5 analysts rate it Hold"
+   ]
+  },
+  {
+   "t":"7272.T",
+   "s":"7272",
+   "n":"YAMAHA MOTOR CO",
+   "k":"sell",
+   "p":1768.0,
+   "cur":"JPY",
+   "why":[
+    "down 10% in 3 months",
+    "trading below its 50-day average",
+    "10 analysts rate it Hold"
+   ]
+  },
+  {
+   "t":"2887.TW",
+   "s":"2887",
+   "n":"TS FINANCIAL HOLDING CO LTD",
+   "k":"sell",
+   "p":34.7,
+   "cur":"TWD",
+   "why":[
+    "down 7% in 3 months",
+    "trading below its 50-day average",
+    "5 analysts rate it Hold"
+   ]
+  },
+  {
+   "t":"9101.T",
+   "s":"9101",
+   "n":"NIPPON YUSEN KABUSHIKI KAISHA",
+   "k":"sell",
+   "p":6747.0,
+   "cur":"JPY",
+   "why":[
+    "down 6% in 3 months",
+    "trading below its 50-day average",
+    "11 analysts rate it Hold"
+   ]
+  },
+  {
+   "t":"SERV.V",
+   "s":"SERV",
+   "n":"ELEVATE SERVICE GROUP INC",
+   "k":"watch",
+   "p":2.5,
+   "cur":"CAD",
+   "why":[
+    "reports earnings Mon Nov 30",
+    "moved +11% last week"
+   ]
+  },
+  {
+   "t":"SRL.V",
+   "s":"SRL",
+   "n":"SALAZAR RESOURCES LIMITED",
+   "k":"watch",
+   "p":0.33,
+   "cur":"CAD",
+   "why":[
+    "reports earnings Mon Nov 30",
+    "moved +22% last week"
+   ]
+  },
+  {
+   "t":"4307.T",
+   "s":"4307",
+   "n":"NOMURA RESEARCH INSTITUTE",
+   "k":"watch",
+   "p":6691.0,
+   "cur":"JPY",
+   "why":[
+    "breaking out near its 52-week high",
+    "moved +11% last week"
+   ]
+  },
+  {
+   "t":"PAIN.V",
+   "s":"PAIN",
+   "n":"VECTOR SCIENCE AND THERAPEUTICS",
+   "k":"watch",
+   "p":2.57,
+   "cur":"CAD",
+   "why":[
+    "reports earnings Mon Nov 30"
+   ]
+  },
+  {
+   "t":"OKTA",
+   "s":"OKTA",
+   "n":"Okta, Inc.",
+   "k":"watch",
+   "p":207.46,
+   "cur":"USD",
+   "why":[
+    "reports earnings Tue Dec 01"
+   ]
+  },
+  {
+   "t":"DSG.TO",
+   "s":"DSG",
+   "n":"DESCARTES SYS",
+   "k":"watch",
+   "p":130.63,
+   "cur":"CAD",
+   "why":[
+    "reports earnings Wed Dec 02"
+   ]
+  },
+  {
+   "t":"SLG.V",
+   "s":"SLG",
+   "n":"SAN LORENZO GOLD CORP",
+   "k":"watch",
+   "p":5.37,
+   "cur":"CAD",
+   "why":[
+    "reports earnings Mon Nov 30"
+   ]
+  },
+  {
+   "t":"ULTA",
+   "s":"ULTA",
+   "n":"Ulta Beauty, Inc.",
+   "k":"watch",
+   "p":642.5,
+   "cur":"USD",
+   "why":[
+    "reports earnings Thu Dec 03"
+   ]
+  },
+  {
+   "t":"CAM.V",
+   "s":"CAM",
+   "n":"CASCADIA MINERALS LTD",
+   "k":"watch",
+   "p":0.39,
+   "cur":"CAD",
+   "why":[
+    "reports earnings Mon Nov 30"
+   ]
+  },
+  {
+   "t":"TNR.V",
+   "s":"TNR",
+   "n":"TNR GOLD CORP",
+   "k":"watch",
+   "p":0.36,
+   "cur":"CAD",
+   "why":[
+    "reports earnings Mon Nov 30"
+   ]
+  },
+  {
+   "t":"B.V",
+   "s":"B",
+   "n":"BCM RESOURCES CORPORATION",
+   "k":"watch",
+   "p":0.49,
+   "cur":"CAD",
+   "why":[
+    "reports earnings Mon Nov 30"
+   ]
+  },
+  {
+   "t":"DG",
+   "s":"DG",
+   "n":"Dollar General Corporation",
+   "k":"watch",
+   "p":138.84,
+   "cur":"USD",
+   "why":[
+    "reports earnings Thu Dec 03"
+   ]
+  },
+  {
+   "t":"4502.T",
+   "s":"4502",
+   "n":"TAKEDA PHARMACEUTICAL CO LTD",
+   "k":"watch",
+   "p":7341.0,
+   "cur":"JPY",
+   "why":[
+    "breaking out near its 52-week high"
+   ]
+  },
+  {
+   "t":"FDR.V",
+   "s":"FDR",
+   "n":"FOUNDERS METALS INC",
+   "k":"watch",
+   "p":7.39,
+   "cur":"CAD",
+   "why":[
+    "moved +30% last week"
+   ]
+  },
+  {
+   "t":"FISH.V",
+   "s":"FISH",
+   "n":"SAILFISH ROYALTY CORP",
+   "k":"watch",
+   "p":6.75,
+   "cur":"CAD",
+   "why":[
+    "moved +15% last week"
+   ]
+  }
+ ]
+}
