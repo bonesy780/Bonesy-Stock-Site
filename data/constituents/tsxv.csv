@@ -7,8 +7,8 @@ BZ,Benz Mining Corp
 PNG,Kraken Robotics Inc
 FDR,Founders Metals Inc
 LGN,Logan Energy Corp
-OGG,Osisko Gold Group Inc
 OMG,Omai Gold Mines Corp
+OGG,Osisko Gold Group Inc
 MTA,Metalla Royalty And Streaming L
 MKO,Mako Mining Corp
 NCX,Northisle Copper And Gold Inc
@@ -19,6 +19,7 @@ RML,Rusoro Mining Ltd
 BYN,Banyan Gold Corp
 SLG,San Lorenzo Gold Corp
 THX,Thor Explorations Ltd.
+GSKR,Goldsky Resources Corp
 REG,Regulus Resources Inc
 TAU,Thesis Gold And Silver Inc
 AMX,Amex Gold Mining Inc
@@ -32,9 +33,9 @@ RDS,Radisson Mining Resources Inc.
 SICO,Silverco Mining Ltd
 MOON,Blue Moon Metals Inc
 CAD,Colonial Coal International Cor
-GSKR,Goldsky Resources Corp
 SIG,Sitka Gold Corp
 CEI,Coelacanth Energy Inc
+PAIN,Vector Science And Therapeutics
 CDPR,Cerro De Pasco Resources Inc
 NTLX,Neurothera Labs Inc
 AUXX,Gold X2 Mining Inc
@@ -49,8 +50,8 @@ QTWO,Q2 Metals Corp
 BIG,Hercules Metals Corp
 WSTR,Wellstar Technologies Corp
 SVRS,Silver Storm Mining Ltd
-ECU,Element 29 Resources Inc
 ALV,Alvopetro Energy Ltd
+ECU,Element 29 Resources Inc
 CERT,Cerrado Gold Inc
 UCU,Ucore Rare Metals Inc
 SM,Sierra Madre Gold And Silver Lt
@@ -59,8 +60,8 @@ HITI,High Tide Inc
 IFOS,Itafos Inc
 PGLD,P2 Gold Inc
 SASK,Atha Energy Corp
-WGO,White Gold Corp
 NEXG,Nexgold Mining Corp
+WGO,White Gold Corp
 BRVO,Bravo Mining Corp
 PML,Panoro Minerals Ltd
 MLP,Millennial Potash Corp
@@ -85,23 +86,23 @@ LUCA,Luca Mining Corp
 MACK,Mackay Gold And Silver Corp
 PALI,Palisades Goldcorp Ltd
 GOT,Goliath Resources Limited
-BMM,Black Mammoth Metals Corp
 MOG,Mogotes Metals Inc
 HME,Hemisphere Energy Corporation
 LRA,Lara Exploration Ltd
 PLSR,Pulsar Helium Inc
 RX,Biosyent Inc.
+PPX,Ppx Mining Corp
 CAMB,Cambria Gold Mines Inc
 TDG,Tdg Gold Corp
 MKA,Mkango Magnetic Materials Limit
-CGNT,Copper Giant Resources Corp
 LCX,Lycos Energy Inc
 GMG,Graphene Manufacturing Group Lt
-PPX,Ppx Mining Corp
 AXO,Axo Metals Corp
+CGNT,Copper Giant Resources Corp
 GSVR,Guanajuato Silver Company Ltd
 AAG,Aftermath Silver Ltd
 AMT,Ameritrust Financial Technologi
+BMM,Black Mammoth Metals Corp
 MFG,Mayfair Gold Corp
 TECT,Tectonic Metals Inc
 CKG,Chesapeake Gold Corp.
@@ -128,6 +129,7 @@ ENA,Enablence Technologies Inc
 KFR,Kingfisher Metals Corp
 ZNG,Group Eleven Resources Corp
 NURS,Hydreight Technologies Inc
+BLU,Bluenergies Ltd
 AURO,Auro Metals Inc
 ROCK,Trident Resources Corp
 MGM,Maple Gold Mines Ltd
@@ -141,7 +143,6 @@ FPC,Falco Resources Ltd
 KCP,King Copper Discovery Corp
 TUF,Honey Badger Silver Inc
 FEO,Oceanic Iron Ore Corp
-BLU,Bluenergies Ltd
 SSV,Southern Silver Exploration Cor
 SCMI,Selkirk Copper Mines Inc
 LIXX,Lithium X2 Mining Inc
@@ -179,6 +180,7 @@ RET,Reitmans Canada Limited
 NAU,Nevgold Corp
 VIMY,Vimy Pharmaceuticals Corp
 APGO,Apollo Silver Corp
+EXN,Excellon Resources Inc
 PTF,Pender Growth Fund Inc
 ARIC,Awale Resources Limited
 AGAG,Argenta Silver Corp
@@ -194,10 +196,10 @@ ONYX,Onyx Gold Corp
 TPL,Tethys Petroleum Limited
 BKM,Pacific Booker Minerals Inc.
 AFE,Africa Energy Corp
-TNR,Tnr Gold Corp
 HI,Highland Copper Company Inc
 MMA,Midnight Sun Mining Corp
-EXN,Excellon Resources Inc
+TNR,Tnr Gold Corp
+MJS,Majestic Gold Corp.
 FAN,First Atlantic Nickel And Cobal
 SOI,Sirios Resources Inc.
 MSR,Minsud Resources Corp.
@@ -247,5 +249,3 @@ AEC,Anfield Energy Inc
 AZT,Aztec Minerals Corp
 EQ,Eq Inc
 TIG,Triumph Gold Corp
-TIGR,Tiger Gold Corp
-SUNV,Sun Valley Minerals Inc
