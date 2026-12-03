@@ -312,7 +312,7 @@
     if (bc) $("g-empire").insertAdjacentHTML("afterend", `<div class="ec-stat-row" id="bconf-row"><span>OECD business confidence (100 = average):</span>${bc}</div>`);
     const reb = (pts) => { const b = pts.find((p) => p[1]); return b ? pts.map((p) => [p[0], p[1] / b[1] * 100]) : pts; };
     draw(() => chart($("g-cmd"), [{ name: "Copper", color: "var(--cmp-4)", pts: reb(since(U.copper || [], 2)) }, { name: "Oil (WTI)", color: "var(--cmp-6)", pts: reb(since(U.oil || [], 2)) }],
-      { fmt: (v) => v.toFixed(0), base: 100, baseLabel: "2 years ago = 100", daily: true }));
+      { fmt: (v) => v.toFixed(0), base: 100, daily: true }));
 
     draw(() => chart($("g-policy"), multi("policy", 10), { fmt: pct(1) }));
     const cv = U.curve || {};
@@ -353,7 +353,7 @@
       const yr = new Date().getFullYear();
       $("ec-outlook").innerHTML = `<table class="ec-table"><thead><tr><th>Economy</th>${O.years.map((y) => `<th>${y}${+y >= yr ? " (f)" : ""}</th>`).join("")}<th>Change</th></tr></thead><tbody>
         ${O.rows.map((r) => { const v = r[k] || []; const d = v[v.length - 1] != null && v[0] != null ? v[v.length - 1] - v[0] : null;
-          return `<tr><td><span class="ec-flag">${r.flag}</span>${esc(r.name)}</td>${v.map((x) => `<td class="num">${x == null ? "–" : x.toFixed(1) + "%"}</td>`).join("")}<td class="num ${d == null ? "" : (k === "unemp" ? d < 0 : k === "cpi" ? Math.abs(v.at(-1) - 2) < Math.abs(v[0] - 2) : d > 0) ? "good" : "bad"}">${signed(d)}</td></tr>`; }).join("")}</tbody></table>`;
+          return `<tr><td><span class="ec-flag">${r.flag}</span>${esc(r.name)}</td>${v.map((x) => `<td class="num">${x == null ? "–" : x.toFixed(1) + "%"}</td>`).join("")}<td class="num ${d == null || Math.abs(d) < 0.05 ? "" : (k === "unemp" ? d < 0 : k === "cpi" ? Math.abs(v.at(-1) - 2) < Math.abs(v[0] - 2) : d > 0) ? "good" : "bad"}">${signed(d)}</td></tr>`; }).join("")}</tbody></table>`;
     };
     render();
     $("ol-pick").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; k = b.dataset.m; store.set("ol", k); render(); };
