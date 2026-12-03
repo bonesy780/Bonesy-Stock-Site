@@ -2,7 +2,7 @@ name: Econ probe (temporary)
 on:
   push:
     branches: [claude/project-thread-fy41im]
-    paths: ["probe_econ.py", ".github/workflows/econ-probe.yml"]
+    paths: ["scripts/build_economy.py", ".github/workflows/econ-probe.yml"]
 jobs:
   probe:
     runs-on: ubuntu-latest
@@ -11,5 +11,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
-      - run: pip install requests pandas lxml yfinance
-      - run: python probe_econ.py
+      - run: pip install -r requirements.txt
+      - run: python scripts/build_economy.py
+      - run: python -c "import json;d=json.load(open('site/economy/data.json'));print(json.dumps({c['id']:{k:(v['v'],v['at'],len(v['pts'])) for k,v in c['ind'].items()} for c in d['countries']},indent=0));print({k:(len(v) if isinstance(v,(list,dict)) else v) for k,v in d['us'].items()});print(d['signals']);print(json.dumps(d['outlook'])[:1500])"
+      - uses: actions/upload-artifact@v4
+        with: {name: economy, path: site/economy}
