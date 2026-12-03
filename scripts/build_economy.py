@@ -411,8 +411,19 @@ def imf() -> dict:
     for ed in eds:
         if ed[4].isdigit() and ed[4:11] > NOW.strftime("%Y-%m"):
             continue
-        r = get(f"https://api.db.nomics.world/v22/series/IMF/{ed}?dimensions={quote_plus(dims)}&observations=1&limit=200", tries=1, timeout=90)
-        body = r.json() if r else {}
+        r = None
+        for wait in (0, 15, 40):          # DBnomics answers 429 when it is busy; wait and ask again
+            time.sleep(wait)
+            try:
+                r = requests.get(f"https://api.db.nomics.world/v22/series/IMF/{ed}?dimensions={quote_plus(dims)}&observations=1&limit=200",
+                                 headers=BROWSER, timeout=(15, 90))
+            except requests.RequestException as e:
+                log(f"  DBnomics {ed}: {e}")
+                continue
+            log(f"  DBnomics {ed}: HTTP {r.status_code}")
+            if r.status_code != 429:
+                break
+        body = r.json() if r is not None and r.status_code == 200 else {}
         if ((body.get("series") or {}).get("docs")):
             break
     vintage = ((body.get("_meta") or {}).get("args") or {}).get("dataset_code", "") or (body.get("dataset") or {}).get("code", "")
@@ -633,15 +644,20 @@ def parse_feed(text: str, source: str | None, country: str | None, max_age=timed
         return []
     items = []
     ns = {"a": "http://www.w3.org/2005/Atom"}
-    for it in root.iter("item"):
-        title, link = clean(it.findtext("title")), (it.findtext("link") or "").strip()
-        when = it.findtext("pubDate") or it.findtext("{http://purl.org/dc/elements/1.1/}date") or ""
+    local = lambda el: el.tag.rsplit("}", 1)[-1]  # noqa: E731
+    # RSS 2.0 and RSS 1.0 (RDF, used by the Federal Reserve and Bank of Canada) items, whatever their namespace
+    for it in (el for el in root.iter() if local(el) == "item"):
+        f = {}
+        for ch in it:
+            f.setdefault(local(ch), ch)
+        txt = lambda k: (f[k].text or "") if k in f else ""  # noqa: E731
+        title, link = clean(txt("title")), txt("link").strip()
+        when = txt("pubDate") or txt("date") or ""
         src = source
-        s_el = it.find("source")
-        if s_el is not None and s_el.text:
-            src = clean(s_el.text)
+        if "source" in f and f["source"].text:
+            src = clean(f["source"].text)
             title = re.sub(r"\s+-\s+" + re.escape(src) + r"$", "", title)
-        items.append((title, link, when, src, clean(it.findtext("description"))[:240]))
+        items.append((title, link, when, src, clean(txt("description"))[:240]))
     for it in root.iter("{http://www.w3.org/2005/Atom}entry"):
         l = it.find("a:link", ns)
         items.append((clean(it.findtext("a:title", namespaces=ns)), l.get("href") if l is not None else "",
