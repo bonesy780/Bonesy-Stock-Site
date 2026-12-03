@@ -35,6 +35,7 @@
   const fmtV = (v, ind, withUnit = true) => {
     if (v == null) return "–";
     const d = ind ? ind.d : 1;
+    if (Math.abs(v) < 0.5 / 10 ** d) v = 0;   // no "-0.0"
     if (ind && ind.u === "K") return (v >= 0 ? "+" : "") + Math.round(v).toLocaleString() + (withUnit ? "K" : "");
     const s = v.toLocaleString(undefined, { minimumFractionDigits: d, maximumFractionDigits: d });
     if (!withUnit || !ind) return s;
@@ -57,7 +58,11 @@
     if (ind.good === "target") return Math.abs(to - 2) < Math.abs(from - 2) ? "good" : "bad";
     return "meh";
   }
-  const signed = (v, d = 1) => v == null ? "–" : (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(d);
+  const signed = (v, d = 1) => {
+    if (v == null) return "–";
+    if (Math.abs(v) < 0.5 / 10 ** d) return (0).toFixed(d);
+    return (v > 0 ? "+" : "−") + Math.abs(v).toFixed(d);
+  };
   const tms = (l) => Date.parse(l.length > 7 ? l + "T00:00:00Z" : l + "-01T00:00:00Z");
 
   // ---- line and bar charts. series: [{ name, color, pts: [[label, v]], dash, bars }]
@@ -157,6 +162,7 @@
     const last = pts.at(-1)[0], cut = `${+last.slice(0, 4) - years}${last.slice(4)}`;
     return pts.filter((p) => p[0] >= cut);
   };
+  const avg3 = (pts) => pts.map((p, i) => i >= 2 ? [p[0], (pts[i][1] + pts[i - 1][1] + pts[i - 2][1]) / 3] : null).filter(Boolean);
   const yoy = (pts, lag = 12) => pts.map((p, i) => i >= lag && pts[i - lag][1] ? [p[0], (p[1] / pts[i - lag][1] - 1) * 100] : null).filter(Boolean);
   // Redraw charts when the width changes enough to matter
   const redraws = [];
@@ -191,7 +197,7 @@
       return `<button class="ec-tile" type="button" data-k="${k}" aria-pressed="${k === S.k}" title="${esc(ind.why)}">
         <span class="lab">${esc(ind.n)}</span>
         <span class="row"><span class="val">${esc(fmtV(s.v, ind, false))}<small>${ind.u === "K" ? "K" : ind.u.startsWith("%") ? "%" : ""}</small></span>${spark(pts)}</span>
-        <span class="chg">${d1 != null ? `<span>${q ? "q/q" : "m/m"} <b class="${cls1}">${signed(d1, ind.u === "K" ? 0 : ind.d)}</b></span>` : ""}${d2 != null ? `<span>y/y <b class="${cls2}">${signed(d2, ind.u === "K" ? 0 : ind.d)}</b></span>` : ""}</span>
+        <span class="chg">${k === "jobs" && s.pts.length > 3 ? `<span>3-month average <b>${signed(s.pts.slice(-3).reduce((a, p) => a + p[1], 0) / 3, 0)}K</b></span>` : d1 != null ? `<span>${q ? "q/q" : "m/m"} <b class="${cls1}">${signed(d1, ind.u === "K" ? 0 : ind.d)}</b></span>` : ""}${d2 != null ? `<span>y/y <b class="${cls2}">${signed(d2, ind.u === "K" ? 0 : ind.d)}</b></span>` : ""}</span>
         <span class="when">${esc(period(s.at, q))}${unitNote(ind) ? " · " + esc(unitNote(ind)) : ""}</span>
       </button>`;
     }).join("");
@@ -274,7 +280,7 @@
   // ---- U.S. detail and cross-country small multiples
   function details() {
     const U = D.us || {}, us = C("us") || { ind: {} };
-    const multi = (k, yrs = 5) => D.countries.filter((c) => c.ind[k]).map((c) => ({ name: c.short, color: COLORS[c.id], pts: since(c.ind[k].pts, yrs) }));
+    const multi = (k, yrs = 5, smooth = false) => D.countries.filter((c) => c.ind[k]).map((c) => ({ name: c.short, color: COLORS[c.id], pts: since(smooth ? avg3(c.ind[k].pts) : c.ind[k].pts, yrs) }));
     const pct = (d = 1) => (v) => v.toFixed(d) + "%";
 
     draw(() => chart($("g-jobs"), [{ name: "Jobs added", color: "var(--up)", bars: true, pts: since((us.ind.jobs || {}).pts || [], 3) }], { fmt: (v) => Math.round(v) + "K" }));
@@ -295,12 +301,12 @@
     const DQ = U.delinq || {};
     draw(() => chart($("g-delinq"), [["cards", "Credit cards", "var(--down)"], ["consumer_other", "Other consumer loans (incl. auto)", "var(--cmp-4)"], ["mortgage", "Home mortgages", "var(--cmp-2)"],
       ["cre", "Commercial property", "var(--cmp-5)"], ["business", "Business loans", "var(--cmp-3)"]].filter(([k]) => DQ[k]).map(([k, n, c]) => ({ name: n, color: c, pts: since(DQ[k], 10) })), { fmt: pct(1), quarterly: true }));
-    draw(() => chart($("g-retail"), multi("retail", 5), { fmt: pct(0), zero: true }));
+    draw(() => chart($("g-retail"), multi("retail", 5, true), { fmt: pct(0), zero: true }));
     draw(() => chart($("g-cconf"), multi("cconf", 5), { fmt: (v) => v.toFixed(0), base: 100 }));
 
     const F = U.freight || {};
     draw(() => chart($("g-freight"), [["freight", "Freight index", "var(--accent)"], ["rail", "Rail carloads", "var(--cmp-4)"], ["intermodal", "Intermodal", "var(--cmp-3)"], ["trucks", "Truck tonnage", "var(--cmp-5)"]]
-      .filter(([k]) => F[k]).map(([k, n, c]) => ({ name: n, color: c, thin: k !== "freight", pts: since(yoy(F[k]), 5) })), { fmt: pct(0), zero: true }));
+      .filter(([k]) => F[k]).map(([k, n, c]) => ({ name: n, color: c, thin: k !== "freight", pts: since(avg3(yoy(F[k])), 5) })), { fmt: pct(0), zero: true }));
     draw(() => chart($("g-empire"), [{ name: "Empire State business conditions", color: "var(--accent)", pts: since(U.empire || [], 5) }], { fmt: (v) => v.toFixed(0), zero: true, area: true }));
     const bc = D.countries.filter((c) => c.ind.bconf).map((c) => `<span>${c.flag} ${esc(c.short)} <b>${c.ind.bconf.v.toFixed(1)}</b></span>`).join("");
     if (bc) $("g-empire").insertAdjacentHTML("afterend", `<div class="ec-stat-row" id="bconf-row"><span>OECD business confidence (100 = average):</span>${bc}</div>`);

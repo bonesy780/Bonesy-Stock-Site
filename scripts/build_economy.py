@@ -150,8 +150,10 @@ def sdmx_rows(url: str) -> list[dict]:
 
 # measure -> (transformation wanted, our key). Levels use _Z; growth rates GY (on a year before).
 KEI_M = {"CP": ("GY", "cpi_oecd"), "UNEMP": ("_Z", "unemp"), "PRVM": ("GY", "indprod"), "TOVM": ("GY", "retail"),
-         "BCICP": ("_Z", "bconf"), "CCICP": ("_Z", "cconf"), "IRLT": ("_Z", "y10"), "IR3TIB": ("_Z", "y3m"),
-         "H_EARN": ("GY", "wages"), "NODW": ("GY", "permits"), "TOCAPA": ("GY", "cars"), "LI": ("_Z", "cli")}
+         "IRLT": ("_Z", "y10"), "IR3TIB": ("_Z", "y3m"),
+         "H_EARN": ("GY", "wages"), "NODW": ("GY", "permits"), "TOCAPA": ("GY", "cars")}
+# From the OECD's leading indicator set: amplitude-adjusted (100 = each country's long-run average) confidence and the CLI
+CLI_M = {"BCICP": ("IX", "bconf"), "CCICP": ("IX", "cconf"), "LI": ("IX", "cli")}
 KEI_Q = {"B1GQ_Q": None, "CA_GDP": ("_Z", "cabal")}
 
 
@@ -170,8 +172,11 @@ def oecd():
     base = "https://sdmx.oecd.org/public/rest/data/OECD.SDD.STES,DSD_KEI@DF_KEI,4.0/"
     tail = f"?startPeriod={START_YEAR}-01&dimensionAtObservation=AllDimensions&format=csvfilewithlabels"
     out: dict[str, dict[str, list]] = {}
-    for freq, measures in (("M", KEI_M), ("Q", KEI_Q)):
-        rows = sdmx_rows(base + f"{areas}.{freq}.{'+'.join(measures)}......" + tail.replace("-01&", "-Q1&" if freq == "Q" else "-01&"))
+    cli = "https://sdmx.oecd.org/public/rest/data/OECD.SDD.STES,DSD_STES@DF_CLI,4.1/"
+    for flow, freq, measures in ((base, "M", KEI_M), (base, "Q", KEI_Q), (cli, "M", CLI_M)):
+        rows = sdmx_rows(flow + f"{areas}.{freq}.{'+'.join(measures)}......" + tail.replace("-01&", "-Q1&" if freq == "Q" else "-01&"))
+        if flow == cli:
+            rows = [r for r in rows if r.get("ADJUSTMENT") == "AA"]
         groups: dict[tuple, dict] = {}
         for r in rows:
             c = BY_OECD.get(r.get("REF_AREA"))
@@ -349,11 +354,13 @@ def boc_curve() -> dict:
     labels = {k: (v.get("label") or "") for k, v in (body.get("seriesDetail") or {}).items()}
     tenors = []
     for k, lab in labels.items():
+        if re.search(r"real|RRB", lab, re.I):
+            continue
         m = re.search(r"(\d+)[- ]year", lab, re.I)
         yrs = int(m.group(1)) if m else (30 if "long" in lab.lower() else None)
         if yrs:
             tenors.append((yrs, k))
-    tenors.sort()
+    tenors = sorted({y: k for y, k in sorted(tenors, reverse=True)}.items())
     obs = [o for o in body.get("observations") or [] if o.get("d")]
     if not obs or not tenors:
         return {}
@@ -450,13 +457,13 @@ def imf() -> dict:
 # Indicator catalogue: key, group, name, unit, decimals, which way is good ("up", "down" or None), what it tells you
 IND = [
     ("gdp", "Growth", "GDP growth", "% y/y", 1, "up", "Real (inflation-adjusted) output against the same quarter a year earlier. Two quarters of shrinking output is the rough rule of thumb for a recession."),
-    ("gdpq", "Growth", "GDP, quarter on quarter", "% q/q", 1, "up", "Real output against the quarter before (not annualised). The quickest read on whether the economy is speeding up or slowing."),
+    ("gdpq", "Growth", "GDP, latest quarter", "% q/q", 1, "up", "Real output against the quarter before (not annualised). The quickest read on whether the economy is speeding up or slowing."),
     ("cpi", "Prices", "Inflation (CPI)", "% y/y", 1, "target", "How much consumer prices rose over the past year. Most central banks aim for about 2%; well above that keeps interest rates high."),
-    ("core", "Prices", "Core inflation (ex food & energy)", "% y/y", 1, "target", "Inflation without volatile food and energy prices: what central banks watch for the underlying trend."),
+    ("core", "Prices", "Core inflation", "% y/y", 1, "target", "Inflation without volatile food and energy prices (U.S. only here): what central banks watch for the underlying trend."),
     ("policy", "Rates", "Policy interest rate", "%", 2, None, "The overnight rate the central bank sets. Cuts make borrowing cheaper and usually help stocks and housing; hikes do the opposite."),
-    ("y10", "Rates", "10-year government bond yield", "%", 2, None, "What the government pays to borrow for 10 years. Mortgage rates and stock valuations follow it closely."),
+    ("y10", "Rates", "10-year bond yield", "%", 2, None, "What the government pays to borrow for 10 years. Mortgage rates and stock valuations follow it closely."),
     ("unemp", "Jobs", "Unemployment rate", "%", 1, "down", "Share of people looking for work who can't find it. A quick rise (half a point or more from the low) has come before every U.S. recession since 1970."),
-    ("jobs", "Jobs", "Jobs added (nonfarm payrolls)", "K", 0, "up", "How many jobs U.S. employers added last month, in thousands. Under about 100K a month is too slow to keep unemployment from creeping up."),
+    ("jobs", "Jobs", "Jobs added", "K", 0, "up", "Nonfarm payrolls: how many jobs U.S. employers added last month, in thousands. Under about 100K a month is too slow to keep unemployment from creeping up."),
     ("wages", "Jobs", "Wage growth", "% y/y", 1, "up", "How fast hourly pay is rising. Above inflation means real raises; very fast wage growth can keep inflation sticky."),
     ("retail", "Spending", "Retail sales volume", "% y/y", 1, "up", "Shoppers' spending in stores and online after inflation, against a year ago. Consumers drive about two-thirds of the U.S. economy."),
     ("indprod", "Business", "Industrial production", "% y/y", 1, "up", "Output of factories, mines and utilities against a year ago."),
@@ -476,6 +483,9 @@ def summary(pts, dec=2):
     if not pts:
         return None
     last = pts[-1]
+    # A series that stopped being updated (Korea's building permits end in 2018) is left out
+    if (NOW.date() - date(int(last[0][:4]), int(last[0][5:7]), 1)).days > 540:
+        return None
     prev = pts[-2] if len(pts) > 1 else None
     ly = f"{int(last[0][:4]) - 1}{last[0][4:]}"
     ago = next((p for p in reversed(pts) if p[0] <= ly), None)
@@ -680,6 +690,8 @@ def parse_feed(text: str, source: str | None, country: str | None, max_age=timed
         places = [k for k, rx in COUNTRY_RE if re.search(rx, title, re.I)]
         if country and country not in places:
             places.insert(0, country)
+        if not topics and not country and source:
+            continue                     # general feeds carry some off-topic stories
         if desc and (desc.lower().startswith(title.lower()[:40]) or "news.google" in link):
             desc = ""
         out.append({"t": title, "u": link, "s": src or "", "at": t.isoformat(timespec="minutes") if t else None,

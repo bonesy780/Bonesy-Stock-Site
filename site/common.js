@@ -30,6 +30,7 @@
     ["account.html", "Account", null, "My stuff"],
     ["daily/", "Daily News ↗"],
     ["re/", "Real Estate ↗"],
+    ["economy/", "Economy ↗"],
   ];
 
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));

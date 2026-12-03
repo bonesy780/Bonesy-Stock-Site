@@ -150,6 +150,8 @@
   .ec-chart-tools { width: 100%; }
   .ec-chart-tools select { max-width: none; width: 100%; }
   .ec-sec { margin-top: 32px; }
+  .ec-table th:first-child, .ec-table td:first-child { white-space: normal; min-width: 120px; max-width: 140px; }
+  .ec-table th, .ec-table td { padding: 8px 10px; }
 }
 /* Country switch shown under the hero on narrow screens */
 .ec-country-m { display: none; margin: 0 0 12px; }
