@@ -409,7 +409,7 @@ def imf() -> dict:
     body = {}
     eds = [f"WEO:{y}-{m}" for y in (NOW.year, NOW.year - 1) for m in ("10", "04")] + ["WEO:latest"]
     for ed in eds:
-        if ed[4:11] > NOW.strftime("%Y-%m"):
+        if ed[4].isdigit() and ed[4:11] > NOW.strftime("%Y-%m"):
             continue
         r = get(f"https://api.db.nomics.world/v22/series/IMF/{ed}?dimensions={quote_plus(dims)}&observations=1&limit=200", tries=1, timeout=90)
         body = r.json() if r else {}
