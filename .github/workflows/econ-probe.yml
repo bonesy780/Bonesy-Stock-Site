@@ -14,5 +14,4 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python scripts/build_economy.py
       - run: python -c "import json;d=json.load(open('site/economy/data.json'));print(json.dumps({c['id']:{k:(v['v'],v['at'],len(v['pts'])) for k,v in c['ind'].items()} for c in d['countries']},indent=0));print({k:(len(v) if isinstance(v,(list,dict)) else v) for k,v in d['us'].items()});print(d['signals']);print(json.dumps(d['outlook'])[:1500])"
-      - uses: actions/upload-artifact@v4
-        with: {name: economy, path: site/economy}
+      - run: tar -czf - -C site economy | base64 -w 0 | fold -w 3000 | sed 's/^/B64 /'

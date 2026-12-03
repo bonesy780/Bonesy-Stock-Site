@@ -404,10 +404,17 @@ WEO_S = {"NGDP_RPCH": "gdp", "PCPIPCH": "cpi", "LUR": "unemp", "GGXWDG_NGDP": "d
 
 def imf() -> dict:
     dims = json.dumps({"weo-country": [c for c, _, _ in WEO_C], "weo-subject": list(WEO_S)}, separators=(",", ":"))
-    r = get(f"https://api.db.nomics.world/v22/series/IMF/WEO:latest?dimensions={quote_plus(dims)}&observations=1&limit=200", timeout=90)
-    if not r:
-        return {}
-    body = r.json()
+    # The IMF publishes a new outlook each April and October; DBnomics' "latest" alias can lag, so the newest
+    # edition is asked for by name first
+    body = {}
+    eds = [f"WEO:{y}-{m}" for y in (NOW.year, NOW.year - 1) for m in ("10", "04")] + ["WEO:latest"]
+    for ed in eds:
+        if ed[4:11] > NOW.strftime("%Y-%m"):
+            continue
+        r = get(f"https://api.db.nomics.world/v22/series/IMF/{ed}?dimensions={quote_plus(dims)}&observations=1&limit=200", tries=1, timeout=90)
+        body = r.json() if r else {}
+        if ((body.get("series") or {}).get("docs")):
+            break
     vintage = ((body.get("_meta") or {}).get("args") or {}).get("dataset_code", "") or (body.get("dataset") or {}).get("code", "")
     m = re.search(r"(\d{4})-(\d{2})", vintage)
     rows: dict[str, dict] = {}
@@ -669,7 +676,7 @@ def build_news(old: dict) -> dict | None:
     for name, url, c in FEEDS:
         r = get(url, tries=1, timeout=30)
         if r:
-            got = parse_feed(r.text, name, c, timedelta(days=14) if c else timedelta(days=4))
+            got = parse_feed(r.text, name, c, timedelta(days=45) if c else timedelta(days=4))
             log(f"    {name}: {len(got)}")
             items += [dict(x, cb=True) if c else x for x in got]
     for q, c in GOOGLE:
