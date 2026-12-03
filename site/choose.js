@@ -60,6 +60,24 @@
     if (chips.length) $("re-chips").innerHTML = chips.map((c) => `<span class="hm-chip">${c}</span>`).join("");
   });
 
+  // ---- economy: U.S. inflation, unemployment and the recession lights
+  get("economy/data.json").then((d) => {
+    if (!d || !d.countries) return;
+    const us = (d.countries.find((c) => c.id === "us") || {}).ind || {};
+    const bits = [];
+    if (us.cpi) bits.push(`<span><b>U.S. inflation</b> <span class="num">${us.cpi.v.toFixed(1)}%</span></span>`);
+    if (us.unemp) bits.push(`<span><b>Jobless</b> <span class="num">${us.unemp.v.toFixed(1)}%</span></span>`);
+    if (us.policy) bits.push(`<span><b>Fed</b> <span class="num">${us.policy.v.toFixed(2)}%</span></span>`);
+    $("live-econ").innerHTML = bits.join("");
+    const sig = d.signals || [];
+    const n = { green: 0, amber: 0, red: 0 };
+    for (const s of sig) n[s.s]++;
+    const chips = [];
+    if (us.gdp) chips.push(`📈 GDP <span class="${us.gdp.v >= 0 ? "up" : "down"}">${us.gdp.v >= 0 ? "+" : ""}${us.gdp.v.toFixed(1)}%</span>`);
+    if (sig.length) chips.push(`🚦 ${n.green}/${sig.length} calm`);
+    if (chips.length) $("ec-chips").innerHTML = chips.map((c) => `<span class="hm-chip">${c}</span>`).join("");
+  });
+
   // ---- news: rotate the stories everyone is covering
   get("daily/news.json").then((d) => {
     if (!d || !d.stories) return;

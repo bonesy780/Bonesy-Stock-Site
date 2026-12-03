@@ -35,11 +35,12 @@
 .hm-hero p { margin: 0 auto; max-width: 660px; color: var(--muted); font-size: 17px; }
 
 /* the three cards */
-.hm-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.hm-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
 .hm-card { --c: #22c55e; display: flex; flex-direction: column; border-radius: 20px; overflow: hidden; background: var(--surface); border: 1px solid var(--border); color: inherit; text-decoration: none;
   box-shadow: 0 1px 2px rgba(16, 24, 40, .06); transition: transform .25s cubic-bezier(.2, .8, .2, 1), box-shadow .25s, border-color .25s; }
 .hm-re { --c: #a78bfa; }
 .hm-news { --c: #fb7185; }
+.hm-econ { --c: #38bdf8; }
 .hm-card:hover, .hm-card:focus-visible { transform: translateY(-6px); border-color: var(--c); outline: none;
   box-shadow: 0 22px 50px -18px color-mix(in srgb, var(--c) 65%, transparent), 0 0 0 1px var(--c); }
 .hm-art { position: relative; aspect-ratio: 400 / 220; overflow: hidden; background: #0b1020; }
@@ -121,13 +122,19 @@
 }
 :root[data-theme="dark"] .hm-glow i { opacity: .2; }
 :root[data-theme="dark"] .hm-card { background: color-mix(in srgb, var(--surface) 92%, transparent); }
-@media (max-width: 1000px) and (min-width: 721px) {
+@media (max-width: 1200px) and (min-width: 721px) {
   .hm-grid { grid-template-columns: 1fr 1fr; }
-  .hm-news { grid-column: span 2; flex-direction: row; }
-  .hm-news .hm-art { flex: 1.1; aspect-ratio: auto; min-height: 260px; }
-  .hm-news .hm-body { flex: 1; }
+}
+@media (max-width: 1000px) and (min-width: 721px) {
   .hm-quick-grid { grid-template-columns: repeat(2, 1fr); }
 }
+/* economy art */
+.ec-bars rect { fill: #38bdf8; fill-opacity: .7; transform-box: fill-box; transform-origin: center bottom; animation: hm-rise .6s var(--d) cubic-bezier(.2, .8, .2, 1) both; }
+.ec-line { stroke-dasharray: 1; stroke-dashoffset: 1; animation: hm-draw 1.8s .4s ease-out forwards; }
+.ec-needle { transform-origin: 0 0; animation: ec-swing 5s ease-in-out infinite alternate; }
+@keyframes ec-swing { from { transform: rotate(-70deg); } to { transform: rotate(8deg); } }
+.ec-pct text { animation: hm-bob 4s var(--d) ease-in-out infinite; opacity: .7; }
+.hm-econ:hover .ec-needle { animation-duration: 1.6s; }
 @media (max-width: 720px) {
   .hm-head { padding-top: 14px; }
   .hm-brand { font-size: 20px; }
@@ -142,9 +149,10 @@
   .hm-remember { text-align: left; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hm-glow i, .hm-grad, .hm-tape-track.run, .re-win rect, .re-lit, .re-sun, .re-stars circle, .nw-land, .nw-cards .nc, .st-ping, .hm-onair i, .hm-live-pill i { animation: none; }
+  .hm-glow i, .hm-grad, .hm-tape-track.run, .ec-needle, .ec-pct text, .re-win rect, .re-lit, .re-sun, .re-stars circle, .nw-land, .nw-cards .nc, .st-ping, .hm-onair i, .hm-live-pill i { animation: none; }
   .st-candles .c { animation: none; opacity: .55; }
-  .st-line { animation: none; stroke-dashoffset: 0; }
+  .st-line, .ec-line { animation: none; stroke-dashoffset: 0; }
+  .ec-bars rect { animation: none; }
   .hm-card, .hm-art svg, .hm-quick-grid a { transition: none; }
   .hm-card:hover, .hm-card:hover .hm-art svg { transform: none; }
   .hm-tape { overflow-x: auto; }

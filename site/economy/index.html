@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>try{var t=localStorage.getItem("theme");if(t&&!matchMedia("(max-width: 640px)").matches)document.documentElement.dataset.theme=t}catch(e){}</script>
+<meta name="theme-color" content="#0e1116" media="(max-width: 640px)">
+<title>TopTicker Economy · GDP, Inflation, Jobs, Rates and Recession Signals</title>
+<meta name="description" content="The big economic numbers for the United States, Canada, Japan and Korea in one place: GDP, inflation, jobs, interest rates, consumer and business confidence, plus layoffs, credit card delinquencies, freight, recession warning lights, the IMF outlook and economics news.">
+<link rel="icon" href="../logo.svg" type="image/svg+xml">
+<link rel="canonical" href="https://www.topticker.ca/economy/">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TopTicker">
+<meta property="og:title" content="TopTicker Economy · GDP, Inflation, Jobs, Rates and Recession Signals">
+<meta property="og:description" content="GDP, inflation, jobs and interest rates for the U.S., Canada, Japan and Korea, with recession warning lights, layoffs, credit card delinquencies, freight and economics news.">
+<meta property="og:url" content="https://www.topticker.ca/economy/">
+<meta property="og:image" content="https://www.topticker.ca/img/share-stocks.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TopTicker">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css?v=__V__">
+<link rel="stylesheet" href="economy.css?v=__V__">
+</head>
+<body class="ec">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="../?choose" aria-label="TopTicker home" title="Home: choose stocks, real estate, news or the economy"><span class="logo" aria-hidden="true"><svg class="logo-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><defs><linearGradient id="lgo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2b5e"/><stop offset="1" stop-color="#0b1330"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#lgo)"/><path d="M7 24a9 9 0 0 1 18 0" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round"/><path d="M16 24l5-6.5" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round"/><circle cx="16" cy="24" r="2" fill="#38bdf8"/><path d="M19.6 9.2 20.4 4l2.8 2.6L25.9 4l.8 5.2z" fill="#f5b301" stroke="#f5b301" stroke-width=".8" stroke-linejoin="round"/></svg></span> <span class="brand-text"><b>Top</b>Ticker <span class="brand-tag">Economy</span></span></a>
+    <div class="ec-country seg" role="tablist" aria-label="Country" id="ec-country"></div>
+    <div class="updated" id="updated">Loading data…</div>
+  </div>
+  <nav class="menu wrap" id="menu" aria-label="Sections">
+    <div class="menu-wide" id="menu-row"></div>
+    <div class="menu-flat" id="menu-flat"></div>
+  </nav>
+</header>
+
+<main id="main" class="wrap">
+  <section class="hero ec-hero" id="overview">
+    <div>
+      <div class="seg ec-country-m" role="tablist" aria-label="Country" id="ec-country-m"></div>
+      <h1 id="ec-title">The economy at a glance</h1>
+      <p id="ec-sub">Growth, prices, jobs and interest rates for the United States, Canada, Japan and South Korea, plus the smaller numbers that tend to turn first: layoffs, late credit card payments, freight and factory surveys.</p>
+    </div>
+    <div class="ec-verdict panel" id="ec-verdict" hidden></div>
+  </section>
+
+  <section aria-label="Headline numbers">
+    <div class="ec-tiles" id="ec-tiles"></div>
+  </section>
+
+  <section class="ec-sec" id="chart-sec" aria-label="Chart">
+    <div class="panel ec-chart-box">
+      <div class="ec-chart-head">
+        <div><h2 id="ch-title">Chart</h2><p class="muted ec-small" id="ch-why"></p></div>
+        <div class="ec-chart-tools">
+          <select class="field" id="ch-pick" aria-label="Indicator"></select>
+          <div class="seg" role="tablist" aria-label="Compare" id="ch-mode"></div>
+          <div class="seg" role="tablist" aria-label="Period" id="ch-range"></div>
+        </div>
+      </div>
+      <div id="ch"></div>
+      <p class="muted ec-small" id="ch-src"></p>
+    </div>
+  </section>
+
+  <section class="ec-sec" id="signals">
+    <div class="section-head">
+      <h2>Recession watch</h2>
+      <p>Warning lights that have flashed before past U.S. downturns. No single one is a forecast; several turning red at once is worth paying attention to.</p>
+    </div>
+    <div class="ec-signals" id="ec-signals"></div>
+  </section>
+
+  <section class="ec-sec" id="compare">
+    <div class="section-head">
+      <h2>Country scorecard</h2>
+      <p>The latest reading for each economy, with the month or quarter it covers. Green is better than a year ago, red is worse. Tap a row to chart all four.</p>
+    </div>
+    <div class="panel table-wrap" id="ec-compare"></div>
+  </section>
+
+  <section class="ec-sec" id="jobs">
+    <div class="section-head">
+      <h2>Jobs and layoffs</h2>
+      <p>The U.S. job market in detail: hiring, weekly jobless claims, job openings and layoffs. Jobs are usually the last thing to crack, so a turn here matters.</p>
+    </div>
+    <div class="ec-grid">
+      <div class="panel ec-card"><h3>Jobs added each month</h3><p class="muted ec-small">Nonfarm payrolls, thousands. Bureau of Labor Statistics.</p><div id="g-jobs"></div></div>
+      <div class="panel ec-card"><h3>Weekly jobless claims</h3><p class="muted ec-small">First-time unemployment claims, 4-week average, against the same weeks a year earlier (not seasonally adjusted). Department of Labor.</p><div id="g-claims"></div></div>
+      <div class="panel ec-card"><h3>Job openings, quits and layoffs</h3><p class="muted ec-small">Millions a month (JOLTS). Fewer openings and quits with more layoffs means a cooling job market. Bureau of Labor Statistics.</p><div id="g-jolts"></div></div>
+      <div class="panel ec-card"><h3>Unemployment, two ways</h3><p class="muted ec-small">The headline rate and the broad U-6 rate, which adds part-timers who want more hours and people who gave up looking.</p><div id="g-unemp"></div></div>
+    </div>
+  </section>
+
+  <section class="ec-sec" id="consumers">
+    <div class="section-head">
+      <h2>Consumers and credit</h2>
+      <p>How households feel and whether they are keeping up with their bills. Consumer spending is about two-thirds of the U.S. economy.</p>
+    </div>
+    <div class="ec-grid">
+      <div class="panel ec-card"><h3>Consumer sentiment</h3><p class="muted ec-small">University of Michigan survey. The long-run average is about 85.</p><div id="g-sent"></div></div>
+      <div class="panel ec-card"><h3>Late payments at banks</h3><p class="muted ec-small">Share of balances 30 or more days past due, seasonally adjusted. Federal Reserve Board.</p><div id="g-delinq"></div></div>
+      <div class="panel ec-card"><h3>Retail sales volume</h3><p class="muted ec-small">After inflation, against a year ago, 3-month average, all four economies. OECD.</p><div id="g-retail"></div></div>
+      <div class="panel ec-card"><h3>Consumer confidence</h3><p class="muted ec-small">OECD composite, 100 = long-run average for each country.</p><div id="g-cconf"></div></div>
+    </div>
+  </section>
+
+  <section class="ec-sec" id="business">
+    <div class="section-head">
+      <h2>Business, earnings and freight</h2>
+      <p>Signals from companies and the goods they move: factory surveys, freight volumes, copper and this season's earnings.</p>
+    </div>
+    <div class="ec-grid">
+      <div class="panel ec-card"><h3>Freight on the move</h3><p class="muted ec-small">Against a year ago, 3-month average: the government's freight index, rail carloads, intermodal containers and truck tonnage. Bureau of Transportation Statistics.</p><div id="g-freight"></div></div>
+      <div class="panel ec-card"><h3>Factory surveys</h3><p class="muted ec-small">New York Fed's Empire State survey (above zero means more firms say business is improving) and OECD business confidence.</p><div id="g-empire"></div></div>
+      <div class="panel ec-card"><h3>Corporate earnings this season</h3><p class="muted ec-small">Share of companies on this site that beat analysts' profit estimates in their latest report, by sector.</p><div id="g-earn"></div></div>
+      <div class="panel ec-card"><h3>Copper and oil</h3><p class="muted ec-small">Weekly prices, two years ago = 100. Copper tracks world industrial demand; oil feeds straight into inflation.</p><div id="g-cmd"></div></div>
+    </div>
+  </section>
+
+  <section class="ec-sec" id="rates">
+    <div class="section-head">
+      <h2>Interest rates and the yield curve</h2>
+      <p>Central bank rates set the cost of short-term money; bond yields set the cost of mortgages and long-term loans. When short rates sit above long ones (an inverted curve), markets expect cuts, usually because they expect a slowdown.</p>
+    </div>
+    <div class="ec-grid">
+      <div class="panel ec-card"><h3>Policy rates</h3><p class="muted ec-small">Each central bank's main rate, monthly. Bank for International Settlements.</p><div id="g-policy"></div></div>
+      <div class="panel ec-card"><h3>U.S. yield curve spread</h3><p class="muted ec-small">10-year Treasury yield minus the 3-month bill, weekly. Below zero is an inverted curve.</p><div id="g-spread"></div></div>
+      <div class="panel ec-card"><h3>U.S. Treasury curve</h3><p class="muted ec-small">Yields by maturity, today and a year ago.</p><div id="g-uscurve"></div></div>
+      <div class="panel ec-card"><h3>Canada bond curve</h3><p class="muted ec-small">Government of Canada benchmark yields, today and a year ago. Bank of Canada.</p><div id="g-cacurve"></div></div>
+    </div>
+  </section>
+
+  <section class="ec-sec" id="outlook">
+    <div class="section-head">
+      <h2>World outlook</h2>
+      <p id="outlook-sub">The International Monetary Fund's forecasts for growth, inflation and unemployment, Taiwan included.</p>
+    </div>
+    <div class="toolbar"><div class="seg" role="tablist" aria-label="Measure" id="ol-pick"></div></div>
+    <div class="panel table-wrap" id="ec-outlook"></div>
+  </section>
+
+  <section class="ec-sec" id="calendar">
+    <div class="section-head">
+      <h2>Economic calendar</h2>
+      <p>The releases and central bank decisions that move markets, with forecasts and the actual figures once they are out. <a href="../calendar.html">Full calendar ↗</a></p>
+    </div>
+    <div class="toolbar"><div class="seg" role="tablist" aria-label="When" id="cal-when"></div></div>
+    <div class="ec-cal" id="ec-cal"></div>
+  </section>
+
+  <section class="ec-sec" id="news">
+    <div class="section-head">
+      <h2>Economics news</h2>
+      <p>Headlines on the economy from Bloomberg, CNBC, central banks and outlets found through Google News, tagged by topic and country.</p>
+    </div>
+    <div class="ec-news-tools">
+      <div class="chips" id="nw-topic" role="group" aria-label="Topic"></div>
+      <div class="chips" id="nw-country" role="group" aria-label="Country"></div>
+    </div>
+    <div class="ec-news" id="ec-news"></div>
+    <div class="ec-more"><button class="btn" type="button" id="nw-more" hidden>Show more headlines</button></div>
+  </section>
+
+  <p class="disclaimer" id="sources">Sources, all free and public: OECD, Bank for International Settlements, U.S. Bureau of Labor Statistics, U.S. Department of Labor, Federal Reserve Board, Federal Reserve Bank of New York, U.S. Bureau of Transportation Statistics, University of Michigan, Bank of Canada, the IMF World Economic Outlook (through DBnomics), and Yahoo Finance for market yields and prices. Official figures are often revised after they first come out, and the OECD and BIS publish some countries' numbers a few weeks after the national agencies. Headlines link to their publishers. Not financial advice.</p>
+</main>
+
+<footer class="wrap foot">Not financial advice.</footer>
+<script src="economy.js?v=__V__"></script>
+<script src="../theme.js?v=__V__" defer></script>
+</body>
+</html>

@@ -40,7 +40,7 @@
     const pick = localStorage.getItem("home-pick");
     let fromHere = false;
     try { fromHere = !!document.referrer && new URL(document.referrer).host === location.host; } catch {}
-    if (pick && !fromHere && !/[?&]choose/.test(location.search)) location.replace(pick === "re" ? "re/" : pick === "daily" ? "daily/" : "news.html");
+    if (pick && !fromHere && !/[?&]choose/.test(location.search)) location.replace(pick === "re" ? "re/" : pick === "daily" ? "daily/" : pick === "economy" ? "economy/" : "news.html");
   } catch {}
 </script>
 </head>
@@ -63,7 +63,7 @@
 <main id="main" class="wrap">
   <section class="hm-hero">
     <h1>Stocks, homes and headlines.<br><span class="hm-grad">One place to start your day.</span></h1>
-    <p>Track the top stocks across eight markets, see where home prices are heading in North America, and catch up on the news from about 90 outlets. It's free and updated all day.</p>
+    <p>Track the top stocks across eight markets, see where home prices are heading in North America, check the pulse of the economy, and catch up on the news from about 90 outlets. It's free and updated all day.</p>
   </section>
 
   <section class="hm-grid" aria-label="Choose where to go">
@@ -203,6 +203,44 @@
         <span class="hm-go">Read the news <b aria-hidden="true">→</b></span>
       </div>
     </a>
+    <!-- 4. Economy -->
+    <a class="hm-card hm-econ" href="economy/" data-pick="economy">
+      <div class="hm-art" aria-hidden="true">
+        <svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="ec-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#03263b"/><stop offset=".55" stop-color="#0b1f3f"/><stop offset="1" stop-color="#071226"/></linearGradient>
+            <linearGradient id="ec-arc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f87171"/><stop offset=".5" stop-color="#fbbf24"/><stop offset="1" stop-color="#4ade80"/></linearGradient>
+          </defs>
+          <rect width="400" height="220" fill="url(#ec-bg)"/>
+          <g stroke="#ffffff" stroke-opacity=".06"><path d="M0 55h400M0 110h400M0 165h400"/><path d="M80 0v220M160 0v220M240 0v220M320 0v220"/></g>
+          <g class="ec-bars">
+            <rect x="24" y="150" width="16" height="50" rx="3" style="--d:0s"/><rect x="48" y="130" width="16" height="70" rx="3" style="--d:.1s"/>
+            <rect x="72" y="140" width="16" height="60" rx="3" style="--d:.2s"/><rect x="96" y="112" width="16" height="88" rx="3" style="--d:.3s"/>
+            <rect x="120" y="124" width="16" height="76" rx="3" style="--d:.4s"/><rect x="144" y="96" width="16" height="104" rx="3" style="--d:.5s"/>
+          </g>
+          <path class="ec-line" pathLength="1" d="M24 132 L56 118 L80 126 L104 96 L128 104 L152 78 L176 70" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <g transform="translate(284 150)">
+            <path d="M-84 0a84 84 0 0 1 168 0" fill="none" stroke="#ffffff" stroke-opacity=".1" stroke-width="16" stroke-linecap="round"/>
+            <path d="M-84 0a84 84 0 0 1 168 0" fill="none" stroke="url(#ec-arc)" stroke-width="16" stroke-linecap="round" stroke-opacity=".9"/>
+            <g class="ec-needle"><path d="M0 0L52 -46" stroke="#e0f2fe" stroke-width="5" stroke-linecap="round"/></g>
+            <circle r="10" fill="#e0f2fe"/><circle r="4" fill="#0b1f3f"/>
+            <text y="40" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#bae6fd" letter-spacing="1.5">GDP · CPI · JOBS</text>
+          </g>
+          <g class="ec-pct" font-family="Inter, sans-serif" font-weight="800" fill="#7dd3fc"><text x="210" y="44" font-size="22" style="--d:0s">%</text><text x="352" y="40" font-size="16" style="--d:1.2s">%</text><text x="190" y="190" font-size="14" style="--d:2.1s">%</text></g>
+        </svg>
+        <div class="hm-chips" id="ec-chips"><span class="hm-chip">📈 GDP</span><span class="hm-chip">🧾 Inflation</span></div>
+      </div>
+      <div class="hm-body">
+        <div class="hm-badge">
+          <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#03263b"/><path d="M7 24a9 9 0 0 1 18 0" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round"/><path d="M16 24l5-6.5" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round"/><circle cx="16" cy="24" r="2" fill="#38bdf8"/><path d="M19.6 9.2 20.4 4l2.8 2.6L25.9 4l.8 5.2z" fill="#f5b301"/></svg>
+          <span>TopTicker Economy</span>
+        </div>
+        <h2>The economy</h2>
+        <p>GDP, inflation, jobs and interest rates for the U.S., Canada, Japan and Korea, with recession warning lights, layoffs, credit card delinquencies, freight and economics news.</p>
+        <div class="hm-live" id="live-econ"></div>
+        <span class="hm-go">See the economy <b aria-hidden="true">→</b></span>
+      </div>
+    </a>
   </section>
 
   <section class="hm-quick" aria-label="Jump straight in">
@@ -216,6 +254,10 @@
       <a href="re/tools.html" data-pick="re"><span>🧮</span><b>Mortgage calculator</b><i>U.S., Canada, Mexico</i></a>
       <a href="today.html" data-pick="stocks"><span>⚡</span><b>Today in markets</b><i>brief, news and the week</i></a>
       <a href="portfolio.html" data-pick="stocks"><span>🎮</span><b>Paper trading</b><i>practice with pretend cash</i></a>
+      <a href="economy/#signals" data-pick="economy"><span>🚦</span><b>Recession watch</b><i>eight warning lights</i></a>
+      <a href="economy/#news" data-pick="economy"><span>🏛️</span><b>Economics news</b><i>central banks and more</i></a>
+      <a href="economy/#outlook" data-pick="economy"><span>🌐</span><b>World outlook</b><i>IMF growth forecasts</i></a>
+      <a href="economy/#calendar" data-pick="economy"><span>🗓️</span><b>Economic calendar</b><i>this week's big releases</i></a>
     </div>
   </section>
 

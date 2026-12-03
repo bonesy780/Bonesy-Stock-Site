@@ -18,7 +18,7 @@ PAGES = [
     "", "news.html", "today.html", "weekend.html", "scorecard.html", "markets.html", "stock.html", "screener.html",
     "heatmap.html", "aerospace.html", "analysts.html", "dividends.html", "earnings.html",
     "compare.html", "plan.html", "backtest.html", "options.html", "tools.html", "watchlist.html", "portfolio.html",
-    "about.html", "funds.html", "insiders.html", "account.html", "daily/",
+    "about.html", "funds.html", "insiders.html", "account.html", "daily/", "economy/",
     "re/", "re/world.html", "re/markets.html", "re/market.html", "re/listings.html", "re/compare.html",
     "re/tools.html", "re/news.html",
 ]

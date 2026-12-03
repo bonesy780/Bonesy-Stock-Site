@@ -155,6 +155,12 @@ jobs:
         timeout-minutes: 4
         continue-on-error: true
         run: python scripts/build_econ.py
+      - name: Gather economic indicators and economics news for the Economy page
+        id: economy
+        # Indicators are fetched again every 6 hours at most (they change monthly); the news every run
+        timeout-minutes: 10
+        continue-on-error: true
+        run: python scripts/build_economy.py
       - name: Add new IPOs so they can be looked up the day they list
         id: ipos
         timeout-minutes: 4
@@ -262,7 +268,7 @@ jobs:
             "IPOs": "${{ steps.ipos.outcome }}", "price history": "${{ steps.history.outcome }}",
             "market facts": "${{ steps.market.outcome }}", "analyst ratings": "${{ steps.ratings.outcome }}",
             "real estate": "${{ steps.realestate.outcome }}", "real estate investing": "${{ steps.re_invest.outcome }}", "rates and funds": "${{ steps.macro.outcome }}", "aerospace": "${{ steps.aerospace.outcome }}",
-            "economic calendar": "${{ steps.econ.outcome }}", "weekly recap": "${{ steps.recap.outcome }}",
+            "economic calendar": "${{ steps.econ.outcome }}", "economy page": "${{ steps.economy.outcome }}", "weekly recap": "${{ steps.recap.outcome }}",
             "stock pages": "${{ steps.pages.outcome }}"}
         run: python scripts/check_site.py
       - name: Keep this run's data for the next run
@@ -291,7 +297,7 @@ jobs:
           [ -n "$tags" ] && sed -i "s#<!-- site-verification -->#$tags#" site/index.html || true
       - name: Bust browser cache for CSS and JS
         run: |
-          sed -i "s/__V__/${GITHUB_SHA::7}/g" site/*.html site/re/*.html site/daily/*.html
+          sed -i "s/__V__/${GITHUB_SHA::7}/g" site/*.html site/re/*.html site/daily/*.html site/economy/*.html
           [ -d site/stocks ] && find site/stocks -name '*.html' -print0 | xargs -0 -r sed -i "s/__V__/${GITHUB_SHA::7}/g" || true
       - name: Save refreshed member lists and this week's listings
         run: |
