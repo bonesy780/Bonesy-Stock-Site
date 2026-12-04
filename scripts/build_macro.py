@@ -1,7 +1,10 @@
-"""Build site/macro.json (rates, commodities, the dollar and Bitcoin) and site/funds.json (ETFs and crypto).
+"""Build site/macro.json (rates, commodities, the dollar and Bitcoin), site/futures.json (stock index futures)
+and site/funds.json (ETFs and crypto).
 
 macro.json feeds the strip on the Markets page, the ticker tape and the Daily Brief: the VIX, the US
 10-year Treasury yield, oil, gold, the US dollar index, the Canadian dollar and Bitcoin.
+futures.json feeds the futures strip on the Today and Markets pages: S&P 500, Nasdaq-100, Dow, Russell 2000
+and Nikkei 225 futures, which trade nearly around the clock and hint at how stocks will open.
 funds.json feeds the ETFs and Crypto page: popular US and Canadian ETFs (price moves, fees, yield, size
 and top holdings) and the ten biggest cryptocurrencies by market value (stablecoins left out).
 
@@ -47,6 +50,22 @@ MACRO = [
      "How many Canadian dollars one US dollar buys. Higher means a weaker loonie."],
     ["BTC-USD", "Bitcoin", "Bitcoin", "$",
      "The biggest cryptocurrency, in US dollars. Trades around the clock, every day."],
+]
+
+# Stock index futures (CME, free on Yahoo). They trade Sunday 6 p.m. to Friday 5 p.m. New York time with a
+# one-hour break each day, so they keep moving overnight while the stock markets are shut.
+# [symbol, short label, name, cash index it follows, what it tells you]
+FUTURES = [
+    ["ES=F", "S&P 500", "S&P 500 futures (E-mini)", "^GSPC",
+     "The most watched futures contract in the world. Its move before 9:30 a.m. New York time is the usual guide to how US stocks will open."],
+    ["NQ=F", "Nasdaq-100", "Nasdaq-100 futures (E-mini)", "^NDX",
+     "Tracks the 100 biggest Nasdaq companies, so it shows how big tech is set to open."],
+    ["YM=F", "Dow", "Dow Jones futures (E-mini)", "^DJI",
+     "Tracks the 30 Dow stocks: older industrial, financial and consumer names."],
+    ["RTY=F", "Russell 2000", "Russell 2000 futures (E-mini)", "^RUT",
+     "Tracks small US companies, which lean on borrowing and the US economy more than the giants do."],
+    ["NIY=F", "Nikkei 225", "Nikkei 225 futures (yen, CME)", "^N225",
+     "Japan's main index, traded in Chicago while Tokyo is closed. A guide to how Asia may open."],
 ]
 
 # Popular ETFs: [symbol, group]
@@ -232,7 +251,7 @@ def build():
         coins = [{k: v for k, v in c.items() if k in ("t", "n", "mcap", "vol24", "supply")} for c in old_crypto] \
             or [{"t": s, "n": s.split("-")[0]} for s in CRYPTO_FALLBACK]
 
-    symbols = [m[0] for m in MACRO] + [e[0] for e in ETFS] + [c["t"] for c in coins]
+    symbols = [m[0] for m in MACRO] + [f[0] for f in FUTURES] + [e[0] for e in ETFS] + [c["t"] for c in coins]
     symbols = list(dict.fromkeys(symbols))
     series = closes(symbols)
     log(f"prices for {len(series)} of {len(symbols)} symbols")
@@ -251,6 +270,21 @@ def build():
         log(f"macro.json: {len(items)} items")
     else:
         log("too few macro prices came back; keeping the last macro.json")
+
+    # ---- stock index futures
+    old_fut = {m["t"]: m for m in (read_json(SITE / "futures.json", {}) or {}).get("items", [])}
+    futs = []
+    for sym, short, name, idx, why in FUTURES:
+        base = {"t": sym, "s": short, "n": name, "idx": idx, "why": why}
+        if sym in series:
+            futs.append({**base, **moves(series[sym])})
+        elif sym in old_fut:
+            futs.append({**old_fut[sym], **base, "stale": True})
+    if sum(1 for f in futs if not f.get("stale")) >= 2:
+        write_json(SITE / "futures.json", {"generated": now.isoformat(timespec="minutes"), "items": futs}, allow_nan=False)
+        log(f"futures.json: {len(futs)} contracts")
+    else:
+        log("too few futures prices came back; keeping the last futures.json")
 
     # ---- ETFs
     etfs = []
