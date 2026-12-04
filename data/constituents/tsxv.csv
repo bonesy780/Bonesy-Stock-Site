@@ -58,8 +58,8 @@ SM,Sierra Madre Gold And Silver Lt
 CUU,Copper Fox Metals Inc
 IFOS,Itafos Inc
 PGLD,P2 Gold Inc
-WGO,White Gold Corp
 PML,Panoro Minerals Ltd
+WGO,White Gold Corp
 UCU,Ucore Rare Metals Inc
 HITI,High Tide Inc
 NEXG,Nexgold Mining Corp
@@ -91,7 +91,6 @@ EM,Errington Metals Corp
 MOG,Mogotes Metals Inc
 CAMB,Cambria Gold Mines Inc
 ASE,Asante Gold Corporation
-BMM,Black Mammoth Metals Corp
 TDG,Tdg Gold Corp
 HME,Hemisphere Energy Corporation
 LRA,Lara Exploration Ltd
@@ -99,17 +98,18 @@ TECT,Tectonic Metals Inc
 NURS,Hydreight Technologies Inc
 RX,Biosyent Inc.
 GMG,Graphene Manufacturing Group Lt
+PPX,Ppx Mining Corp
 LCX,Lycos Energy Inc
 PLSR,Pulsar Helium Inc
-PPX,Ppx Mining Corp
 MKA,Mkango Magnetic Materials Limit
 GSVR,Guanajuato Silver Company Ltd
 CKG,Chesapeake Gold Corp.
 HHH,Helius Minerals Limited
-CGNT,Copper Giant Resources Corp
 CVW,Cvw Sustainable Royalties Inc
 FLCN,Falcon Energy Materials Plc
 GSI,Gatekeeper Systems Inc
+BMM,Black Mammoth Metals Corp
+CGNT,Copper Giant Resources Corp
 SCOT,Scottie Resources Corp
 KLD,Kenorland Minerals Ltd
 AAG,Aftermath Silver Ltd
@@ -127,6 +127,7 @@ PESO,Pesorama Inc
 KTO,K2 Gold Corporation
 SSV,Southern Silver Exploration Cor
 EU,Encore Energy Corp
+BLU,Bluenergies Ltd
 SFR,Sandfire Resources America Inc
 ROCK,Trident Resources Corp
 FTZ,Fitzroy Minerals Inc
@@ -134,14 +135,13 @@ AXL,Arrow Exploration Corp
 ENA,Enablence Technologies Inc
 AURO,Auro Metals Inc
 SVE,Silver One Resources Inc
-AE,American Eagle Gold Corp
 MGM,Maple Gold Mines Ltd
+AE,American Eagle Gold Corp
 GG,Golconda Gold Ltd
 ZNG,Group Eleven Resources Corp
 TUF,Honey Badger Silver Inc
 KCP,King Copper Discovery Corp
 BRAU,Big Ridge Gold Corp
-BLU,Bluenergies Ltd
 FPC,Falco Resources Ltd
 GLAD,Gladiator Metals Corp
 GRSL,Gr Silver Mining Ltd
@@ -193,8 +193,9 @@ VIMY,Vimy Pharmaceuticals Corp
 FAN,First Atlantic Nickel And Cobal
 AUUA,Aluula Composites Inc
 PTF,Pender Growth Fund Inc
-TNR,Tnr Gold Corp
 ONYX,Onyx Gold Corp
+MJS,Majestic Gold Corp.
+TNR,Tnr Gold Corp
 OCO,Oroco Resource Corp.
 PPP,Prospector Metals Corp
 NSE,New Stratus Energy Inc
@@ -248,4 +249,3 @@ AZS,Arizona Gold And Silver Inc
 ZEN,Zentek Ltd
 ECR,Cartier Resources Inc.
 SYH,Skyharbour Resources Ltd.
-CENT,Centauri Minerals Inc
