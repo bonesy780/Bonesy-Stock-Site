@@ -71,7 +71,7 @@ const PAGE_T = (document.body && document.body.dataset.t) || "";
     list.innerHTML = (showingRecent && matches.length ? `<li role="presentation" class="res-head">Recently viewed</li>` : "") + matches.map((s, n) => `
       <li role="option" id="opt${n}" aria-selected="${n === active}" data-t="${esc(s.t)}">
         <span class="nm">${esc(s.n)}</span>
-        <span class="tk">${esc(s.s)}${UI.where(s) ? " · " + esc(UI.where(s)) : ""}</span>
+        <span class="tk">${esc(s.s)}${UI.where(s) ? " · " + esc(UI.where(s)) : ""}${s.cur ? " · " + esc(s.cur) : ""}</span>
       </li>`).join("");
     if (active >= 0) q.setAttribute("aria-activedescendant", "opt" + active); else q.removeAttribute("aria-activedescendant");
   }
@@ -80,11 +80,25 @@ const PAGE_T = (document.body && document.body.dataset.t) || "";
   q.addEventListener("input", async () => {
     showingRecent = false; matches = search(q.value); active = matches.length ? 0 : -1; showResults();
     const mine = ++liveSeq, text = q.value, have = matches;
-    if (have.length >= 8 || !(window.Live && Live.on)) return;
+    // A typed ticker can belong to more than one listing (BB is BlackBerry in Toronto in CA$ and on the
+    // NYSE in US$), so ask the price service even when the site's own list fills the drop-down
+    const typed = text.trim().toUpperCase(), tickerLike = /^[A-Z][A-Z0-9.\-]{0,9}$/.test(typed);
+    if ((have.length >= 8 && !tickerLike) || !(window.Live && Live.on)) return;
     await new Promise((r) => setTimeout(r, 250));
     if (mine !== liveSeq) return;
-    const more = await UI.searchLive(text, have);
+    let more = await UI.searchLive(text, have);
     if (mine !== liveSeq) return;
+    if (have.length >= 8) {
+      // Only the exact symbol is worth adding to a full list; it goes right after the site's own exact matches
+      more = more.filter((m) => m.t.toUpperCase() === typed);
+      if (!more.length) return;
+      for (const m of more) found[m.t] = m;
+      const exact = have.filter((h) => h.s.toUpperCase() === typed || h.t.toUpperCase() === typed);
+      matches = exact.concat(more, have.filter((h) => !exact.includes(h))).slice(0, 10);
+      if (active < 0) active = 0;
+      showResults();
+      return;
+    }
     // Nothing anywhere yet (a ticker so new that search doesn't know it): offer to look the symbol up directly
     if (!have.length && !more.length) more.push(...UI.typedTicker(text));
     if (!more.length) return;
@@ -321,6 +335,13 @@ const PAGE_T = (document.body && document.body.dataset.t) || "";
     el.hidden = !l.length;
     el.innerHTML = l.length ? `<span class="muted">Recent:</span>` + l.map((x) => `<a class="chip" href="?t=${encodeURIComponent(x.t)}" data-t="${esc(x.t)}">${esc(x.s)}</a>`).join("") : "";
   }
+  // The other-listing links open in place (they work as plain links too, e.g. opened in a new tab)
+  $("quote").addEventListener("click", (e) => {
+    const a = e.target.closest(".other-listings a[data-t]");
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    pick(a.dataset.t);
+  });
   $("recent")?.addEventListener("click", (e) => {
     const a = e.target.closest("a[data-t]");
     if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
@@ -342,7 +363,7 @@ const PAGE_T = (document.body && document.body.dataset.t) || "";
       // A stock that started trading within the last few months shows as a new listing
       ...(first && Date.now() - Date.parse(first) < 183 * 86400000 ? { ipo: { d: first } } : {}) };
     stocks.push(s);
-    await pick(t, push, { d: h.d, i: h.i || [], post: h.post || null, hi52: h.hi52, lo52: h.lo52 });
+    await pick(t, push, { d: h.d, df: h.df, i: h.i || [], post: h.post || null, hi52: h.hi52, lo52: h.lo52 });
     return true;
   }
 
@@ -526,6 +547,31 @@ const PAGE_T = (document.body && document.body.dataset.t) || "";
       ? ` · ${days} trading day${days === 1 ? "" : "s"} of history so far` : ""}</div>`;
   }
 
+  // The same company's other listings (BlackBerry trades as BB.TO in Toronto in CA$ and as BB on the NYSE
+  // in US$), so a reader who knows the price in one currency can find it. Asked of the price service once per stock.
+  const listings = {};
+  const coName = (n) => norm(String(n || "")).replace(/\b(inc|corp|corporation|ltd|limited|plc|co|company|class [a-z]|the)\b/g, " ").replace(/\s+/g, " ").trim();
+  function otherListings(s) {
+    if (s.index || !(window.Live && Live.on)) return "";
+    const l = listings[s.t];
+    if (l === undefined) {
+      listings[s.t] = null;
+      const want = coName(s.n), base = s.t.split(".")[0].toUpperCase();
+      Live.search(s.n).then((res) => {
+        listings[s.t] = (res || []).filter((r) => r.t !== s.t && r.type !== "ETF"
+          // the same company: its name matches, or it shares the ticker's root on another exchange
+          && (coName(r.n) === want || r.t.split(".")[0].toUpperCase() === base)
+          // keep to the main US and Canadian exchanges (no OTC or foreign duplicates in other currencies)
+          && /^(NYSE|NasdaqGS|NasdaqGM|NasdaqCM|Nasdaq|NYSEArca|NYSE American|Toronto|TSXV|NEO|Cboe CA)$/i.test(r.x || "")).slice(0, 3);
+        if (current === s) renderQuote();
+      }).catch(() => { listings[s.t] = []; });
+      return "";
+    }
+    if (!l || !l.length) return "";
+    const cur = (r) => (/\.(TO|V|NE|CN)$/i.test(r.t) ? "CA$" : r.t.includes(".") ? "" : "US$");
+    return `<div class="tk other-listings">Also trades as ${l.map((r) => `<a href="stock.html?t=${encodeURIComponent(r.t)}" data-t="${esc(r.t)}">${esc(r.t)}</a> on ${esc(r.x)}${cur(r) ? ` (${cur(r)})` : ""}`).join(", ")}</div>`;
+  }
+
   function renderQuote() {
     const s = current, x = details[s.t] || {};
     const head = `
@@ -534,6 +580,7 @@ const PAGE_T = (document.body && document.body.dataset.t) || "";
           <h2>${esc(x.name || s.n)}${s.index || s.live ? "" : " " + UI.star(s.t, "Watch")} ${UI.shareBtn()}</h2>
           <div class="region">${esc(s.s)} · ${esc(s.index ? s.region + " market index" : UI.where({ ...s, ipo: null }) || "Outside TopTicker's markets")} · ${esc(s.cur)}</div>
           ${ipoNote(s)}
+          ${otherListings(s)}
         </div>
         <div class="quote-price" id="qp"></div>
       </div>`;

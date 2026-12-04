@@ -6,8 +6,8 @@
 //   GET /chart?symbol=AAPL&range=1d          -> { t, i: [[unixSeconds, close, volume], ...], prevClose, price, post }
 //     post is the after-hours trade since the last close, { price, chg, time }, or null
 //     (most exchanges outside the US have no after-hours session)
-//   GET /history?symbol=ANT                  -> { t, n, x, cur, type, first, hi52, lo52, d: [[day, close, volume], ...], i, post }
-//     every daily close back to the listing plus the last 5 days of 5-minute prices (as /chart),
+//   GET /history?symbol=ANT                  -> { t, n, x, cur, type, first, hi52, lo52, d: [[day, close, volume], ...], df, i, post }
+//     every daily close back to the listing (thinned before the last ~2 years, df = where daily starts) plus the last 5 days of 5-minute prices (as /chart),
 //     so the lookup page can chart a stock that isn't in the site's own lists, such as a new IPO
 //   GET /search?q=anthropic                  -> [{ t, n, x, type }] stocks and funds matching a name or symbol
 //   GET /news?symbol=AAPL                    -> [{ title, url, source, time }] the stock's latest headlines (newest first)
@@ -64,8 +64,12 @@ function json(body, status = 200, ttl = 0) {
 // for an hour) for every visitor.
 const cacheOk = (ttl) => ({ cacheTtlByStatus: { "200-299": ttl, "404": 60, "400-599": 0 }, cacheEverything: true });
 
+// range "full" asks for every bar since the listing by date (period1/period2). range=max looks the same but
+// Yahoo quietly answers it with monthly bars, which left looked-up stocks with one price a month.
 async function yahoo(symbol, range, interval, ttl, prePost = false) {
-  const path = `${encodeURIComponent(symbol)}?range=${range}&interval=${interval}&includePrePost=${prePost}`;
+  // period2 a day or two ahead, on the hour, so today's bar is in and the cache key holds for an hour
+  const span = range === "full" ? `period1=0&period2=${(Math.floor(Date.now() / 3600000) + 48) * 3600}` : `range=${range}`;
+  const path = `${encodeURIComponent(symbol)}?${span}&interval=${interval}&includePrePost=${prePost}`;
   let err = null;
   for (const host of YAHOO_HOSTS) {
     try {
@@ -146,14 +150,57 @@ async function chart(symbol, range) {
   return { t: symbol, i, prevClose: m.chartPreviousClose ?? m.previousClose, price: m.regularMarketPrice, post };
 }
 
+// Thin a daily series as build_history.py does for the saved files: every day for the last DAILY_DAYS,
+// then groups of 5 trading days back to 6 years and 21 before that, keeping each group's highest,
+// lowest and last close so real peaks and troughs survive. Returns the rows and where the daily stretch starts.
+const DAILY_DAYS = 800;
+function thinDaily(d) {
+  if (!d.length) return { d, df: 0 };
+  const end = d[d.length - 1][0];
+  const recentFrom = end - DAILY_DAYS * 86400, midFrom = end - 6 * 365 * 86400;
+  const every = (rows, n) => {
+    const out = [];
+    for (let g = 0; g < rows.length; g += n) {
+      const grp = rows.slice(g, g + n);
+      let hi = 0, lo = 0;
+      grp.forEach((p, k) => { if (p[1] > grp[hi][1]) hi = k; if (p[1] < grp[lo][1]) lo = k; });
+      const last = grp.length - 1;
+      const vol = grp.reduce((a, p) => (p[2] == null ? a : (a ?? 0) + p[2]), null);
+      for (const k of [...new Set([hi, lo, last])].sort((a, b) => a - b)) out.push([grp[k][0], grp[k][1], k === last ? vol : null]);
+    }
+    return out;
+  };
+  const old = d.filter((p) => p[0] < midFrom), mid = d.filter((p) => p[0] >= midFrom && p[0] < recentFrom);
+  const recent = d.filter((p) => p[0] >= recentFrom);
+  const out = every(old, 21).concat(every(mid, 5));
+  return { d: out.concat(recent), df: out.length };
+}
+
+// Sanity check on a daily history: drop impossible prices (zero or below), and refuse a series that
+// isn't really daily (median gap of more than 4 days over its last year), since the chart would then
+// skip whole weeks and miss real highs and lows.
+function saneDaily(rows) {
+  const d = rows.filter((p) => p[1] > 0);
+  const last = d.slice(-250);
+  if (last.length > 20) {
+    const gaps = last.slice(1).map((p, k) => p[0] - last[k][0]).sort((a, b) => a - b);
+    if (gaps[gaps.length >> 1] > 4 * 86400) throw new Error("history is not daily");
+  }
+  return d;
+}
+
 // Everything the lookup page needs for a symbol it has no saved file for
 async function history(symbol) {
   const [daily, recent] = await Promise.all([
-    // Yahoo refuses range=max for a stock in its first days of trading, so fall back to 5 days
-    yahoo(symbol, "max", "1d", HISTORY_TTL).catch(() => yahoo(symbol, "5d", "1d", HISTORY_TTL)),
+    // Every daily bar since the listing; Yahoo refuses long spans for a stock in its first days of trading,
+    // so fall back to 5 days
+    yahoo(symbol, "full", "1d", HISTORY_TTL)
+      .then((r) => (r.meta?.dataGranularity && r.meta.dataGranularity !== "1d" ? yahoo(symbol, "10y", "1d", HISTORY_TTL) : r))
+      .catch(() => yahoo(symbol, "5d", "1d", HISTORY_TTL)),
     chart(symbol, "5d").catch(() => null),
   ]);
   const m = daily.meta;
+  const { d, df } = thinDaily(saneDaily(bars(daily)));
   return {
     t: symbol,
     n: m.longName || m.shortName || symbol,
@@ -163,7 +210,8 @@ async function history(symbol) {
     first: m.firstTradeDate ?? null,
     hi52: m.fiftyTwoWeekHigh ?? null,
     lo52: m.fiftyTwoWeekLow ?? null,
-    d: bars(daily),
+    d,
+    df,
     i: recent ? recent.i : [],
     post: recent ? recent.post : null,
     price: m.regularMarketPrice ?? null,
