@@ -67,6 +67,34 @@ def bars(tickers: list[str], **kw) -> dict[str, pd.DataFrame]:
     return out
 
 
+def sane(t: str, f: pd.DataFrame) -> pd.DataFrame | None:
+    """Sanity check on a stock's daily prices before they're saved for the lookup chart.
+
+    Drops impossible closes (zero or below). Returns None when the series isn't really daily (Yahoo
+    has answered long requests with weekly or monthly bars, which skip real highs and lows) or when the
+    latest close is wildly off the one before it in a way that reverses the next day (a bad tick), so
+    the caller keeps the last good file instead of publishing wrong prices.
+    """
+    f = f[f["c"] > 0]
+    if not len(f):
+        return None
+    last = f.index[-250:]
+    if len(last) > 20:
+        gap = pd.Series(last).diff().dropna().median()
+        if gap > pd.Timedelta(days=4):
+            log(f"::warning::{t}: price history isn't daily (median gap {gap}), keeping the saved file")
+            return None
+    c = f["c"].values
+    # A single close more than 3x (or under a third of) both neighbours is a data error, not a trade
+    if len(c) >= 3:
+        mid = c[1:-1]
+        bad = ((mid > 3 * c[:-2]) & (mid > 3 * c[2:])) | ((mid < c[:-2] / 3) & (mid < c[2:] / 3))
+        if bad.any():
+            log(f"{t}: dropped {int(bad.sum())} bad price tick(s)")
+            f = f.drop(f.index[1:-1][bad])
+    return f
+
+
 def range52(d: pd.DataFrame) -> dict:
     """The 52-week high and low from each day's intraday high and low, as broker
     sites show them (closing prices alone can miss a sharp dip that recovered the
@@ -242,6 +270,14 @@ def build():
         # A stock on its first day of trading has a single daily bar; keep it
         if d is None or not len(d):
             continue
+        d = sane(t, d)
+        if d is None:
+            # Keep the last good file, and the stock in the search list
+            daily.pop(t, None)
+            if (HIST / f"{t.replace('^', '_')}.json").exists():
+                listed.append(stocks[t])
+            continue
+        daily[t] = d
         i = intraday.get(t)
         rows, daily_n = thin(d)
         f = HIST / f"{t.replace('^', '_')}.json"
