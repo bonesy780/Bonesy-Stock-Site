@@ -1100,6 +1100,12 @@ body::before {
 @media (max-width: 640px) { .macro-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .tape .tk.mac b { color: #67e8f9; }
 
+/* ---- Stock index futures (futures.js, Today and Markets pages) */
+.fut-read { margin: 12px 0 0; padding: 12px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); font-size: 14px; line-height: 1.55; }
+.fut .fut-why { margin: 10px 0 0; }
+.fut .explain-grid { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+@media (max-width: 640px) { .fut .explain-grid { grid-template-columns: 1fr; } }
+
 /* ---- Economic calendar (calendar.js, Economy tab) */
 .cal-day li.econ-li > span { display: flex; flex-direction: column; gap: 1px; padding: 3px 0; color: var(--text); white-space: normal; font-size: 13px; min-width: 0; }
 .cal-day li.econ-li b { font-weight: 600; line-height: 1.25; }
