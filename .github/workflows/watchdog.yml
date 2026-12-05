@@ -1,0 +1,33 @@
+name: Site watchdog
+
+# Checks the live site from the outside every hour, independent of the update runs. If the news or the
+# site's health check is stale, it starts a refresh and waits for it; only if the site is still stale does
+# it open an issue and fail. See scripts/watchdog.py.
+on:
+  schedule:
+    - cron: "41 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write   # to start (or cancel a stuck) "Update data and deploy" run
+  issues: write    # to open or close the watchdog issue
+
+concurrency:
+  group: watchdog
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/watchdog.py
+          sparse-checkout-cone-mode: false
+      - name: Check the live site and repair it if it is stale
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: python3 scripts/watchdog.py
