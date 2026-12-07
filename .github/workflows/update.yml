@@ -366,8 +366,12 @@ jobs:
           started=$(gh api "repos/$REPO/actions/runs/$GITHUB_RUN_ID" --jq .run_started_at)
           wait=$(( $(date -u -d "$started" +%s) + 14 * 60 - $(date -u +%s) ))
           [ $wait -gt 0 ] && { echo "Waiting $wait seconds"; sleep $wait; }
-          others=$(gh run list --repo "$REPO" --workflow update.yml --limit 20 --json databaseId,status \
-            --jq "[.[] | select(.status != \"completed\" and .databaseId != $GITHUB_RUN_ID)] | length")
+          # A run that has waited over 30 minutes without starting was stranded (a GitHub outage on Dec 7 left
+          # one queued for over an hour, and the chain stopped because it looked like the next run): ignore it
+          cutoff=$(date -u -d "-30 min" +%Y-%m-%dT%H:%M:%SZ)
+          others=$(gh run list --repo "$REPO" --workflow update.yml --limit 20 --json databaseId,status,createdAt \
+            --jq "[.[] | select(.status != \"completed\" and .databaseId != $GITHUB_RUN_ID
+                  and (.status == \"in_progress\" or .createdAt > \"$cutoff\"))] | length")
           if [ "$others" -gt 0 ]; then
             echo "Another run is already queued or running, it will keep the news fresh"
           else

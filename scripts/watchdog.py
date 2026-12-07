@@ -30,6 +30,9 @@ MAX_NEWS_MIN = int(os.environ.get("MAX_NEWS_MIN") or 75)
 WAIT_MIN = int(os.environ.get("WAIT_MIN") or 35)
 # A build that has been going longer than this is treated as stuck (full refreshes take about 20-40 minutes)
 STUCK_MIN = 150
+# A run still waiting to start after this long was stranded (a GitHub outage can leave one queued for hours);
+# it is ignored, so it can't stop a fresh refresh from being started
+STRANDED_MIN = 30
 WORKFLOW = "update.yml"
 
 
@@ -96,8 +99,20 @@ def live_problems() -> list[str]:
 
 
 def active_runs() -> list[dict]:
+    """Runs that are going or about to start. A run queued for over STRANDED_MIN minutes never got a runner
+    and is left out (an outage on Dec 7 left one queued while nothing else started)."""
+    now = datetime.now(timezone.utc)
     runs = github("GET", f"/actions/workflows/{WORKFLOW}/runs?per_page=20").get("workflow_runs") or []
-    return [r for r in runs if r.get("status") != "completed"]
+    active = []
+    for r in runs:
+        if r.get("status") == "completed":
+            continue
+        made = when(r.get("created_at"))
+        if r.get("status") != "in_progress" and made and (now - made).total_seconds() > STRANDED_MIN * 60:
+            log(f"run {r['id']} has been waiting {(now - made).total_seconds() / 60:.0f} minutes without starting; ignoring it")
+            continue
+        active.append(r)
+    return active
 
 
 def kick() -> None:
