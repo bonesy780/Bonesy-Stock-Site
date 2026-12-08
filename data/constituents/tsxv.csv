@@ -109,13 +109,13 @@ SEI,Sintana Energy Inc
 SCOT,Scottie Resources Corp
 GGO,Galleon Gold Corp
 CVW,Cvw Sustainable Royalties Inc
-PPX,Ppx Mining Corp
 TUF,Honey Badger Silver Inc
 GSI,Gatekeeper Systems Inc
 AMT,Ameritrust Financial Technologi
 FLCN,Falcon Energy Materials Plc
 HHH,Helius Minerals Limited
 KFR,Kingfisher Metals Corp
+PPX,Ppx Mining Corp
 WRLG,West Red Lake Gold Mines Ltd
 CKG,Chesapeake Gold Corp.
 KLD,Kenorland Minerals Ltd
@@ -125,7 +125,6 @@ ZNG,Group Eleven Resources Corp
 DE,Decisive Dividend Corporation
 VALX,Valiente Resources Inc
 PESO,Pesorama Inc
-BLU,Bluenergies Ltd
 KTO,K2 Gold Corporation
 ROCK,Trident Resources Corp
 SFR,Sandfire Resources America Inc
@@ -141,6 +140,7 @@ AE,American Eagle Gold Corp
 MGM,Maple Gold Mines Ltd
 GRSL,Gr Silver Mining Ltd
 KCP,King Copper Discovery Corp
+BLU,Bluenergies Ltd
 SKP,Strikepoint Gold Inc
 BRAU,Big Ridge Gold Corp
 MGG,Minaurum Silver Inc
@@ -183,7 +183,6 @@ NAU,Nevgold Corp
 SERV,Elevate Service Group Inc
 SGQ,Southgobi Resources Ltd
 ADE,Adex Mining Inc.
-MJS,Majestic Gold Corp.
 BUFF,Buffalo Potash Corporation
 WPG,West Point Gold Corp
 VIMY,Vimy Pharmaceuticals Corp
@@ -230,6 +229,7 @@ OMI,Orosur Mining Inc
 PGE,Stillwater Critical Minerals Co
 AGLD,Austral Gold Limited
 LI,American Lithium Corp
+MJS,Majestic Gold Corp.
 AZS,Arizona Gold And Silver Inc
 FL,Frontier Lithium Inc
 CENT,Centauri Minerals Inc
