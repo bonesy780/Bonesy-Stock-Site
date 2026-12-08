@@ -375,5 +375,11 @@ jobs:
           if [ "$others" -gt 0 ]; then
             echo "Another run is already queued or running, it will keep the news fresh"
           else
-            gh workflow run update.yml --repo "$REPO" --ref main -f mode=quick && echo "Started the next quick refresh"
+            # GitHub sometimes answers a dispatch with a server error (HTTP 500 on Dec 8 stopped the chain), so try
+            # a few times before giving up; the hourly watchdog restarts the chain if every try fails
+            for i in 1 2 3 4 5; do
+              gh workflow run update.yml --repo "$REPO" --ref main -f mode=quick && { echo "Started the next quick refresh"; exit 0; }
+              sleep $(( i * 20 ))
+            done
+            echo "::error::could not start the next quick refresh"; exit 1
           fi

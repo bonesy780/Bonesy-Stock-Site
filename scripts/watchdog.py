@@ -131,8 +131,15 @@ def kick() -> None:
     if active:
         log(f"{len(active)} refresh run(s) already running or waiting; waiting for them instead of starting another")
         return
-    github("POST", f"/actions/workflows/{WORKFLOW}/dispatches", {"ref": "main", "inputs": {"mode": "quick"}})
-    log("started a quick refresh")
+    # GitHub sometimes answers a dispatch with a server error (HTTP 500 on Dec 8), so try a few times
+    for i in range(1, 6):
+        try:
+            github("POST", f"/actions/workflows/{WORKFLOW}/dispatches", {"ref": "main", "inputs": {"mode": "quick"}})
+            log("started a quick refresh")
+            return
+        except urllib.error.HTTPError as e:
+            log(f"::warning::starting a refresh failed ({e}), try {i} of 5")
+            time.sleep(i * 20)
 
 
 def issue(problems: list[str], run_url: str) -> None:
