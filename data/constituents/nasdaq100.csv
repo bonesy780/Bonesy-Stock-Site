@@ -4,9 +4,9 @@ MSFT,Microsoft Corporation
 NVDA,NVIDIA Corporation
 AMZN,"Amazon.com, Inc."
 MU,"Micron Technology, Inc."
+AMD,"Advanced Micro Devices, Inc."
 META,"Meta Platforms, Inc."
 TSLA,"Tesla, Inc."
-AMD,"Advanced Micro Devices, Inc."
 WMT,Walmart Inc.
 GOOGL,Alphabet Inc.
 SPCX,Space Exploration Technologies Corp.
@@ -17,86 +17,86 @@ CSCO,"Cisco Systems, Inc."
 PLTR,Palantir Technologies Inc.
 PANW,"Palo Alto Networks, Inc."
 INTC,Intel Corporation
-CRWD,"CrowdStrike Holdings, Inc."
 AMGN,Amgen Inc.
 TXN,Texas Instruments Incorporated
 AMAT,"Applied Materials, Inc."
+CRWD,"CrowdStrike Holdings, Inc."
 NFLX,"Netflix, Inc."
-LIN,Linde plc
 LRCX,Lam Research Corporation
+LIN,Linde plc
 GILD,"Gilead Sciences, Inc."
-PEP,"PepsiCo, Inc."
 KLAC,KLA Corporation
+PEP,"PepsiCo, Inc."
 SHOP,Shopify Inc.
 TMUS,"T-Mobile US, Inc."
 QCOM,QUALCOMM Incorporated
 ADI,"Analog Devices, Inc."
 ISRG,"Intuitive Surgical, Inc."
 VRTX,Vertex Pharmaceuticals Incorporated
-FTNT,"Fortinet, Inc."
-APP,AppLovin Corporation
 MRVL,"Marvell Technology, Inc."
+APP,AppLovin Corporation
+FTNT,"Fortinet, Inc."
 ADP,"Automatic Data Processing, Inc."
-ASML,ASML Holding N.V.
 SBUX,Starbucks Corporation
+ASML,ASML Holding N.V.
 STX,Seagate Technology Holdings plc
 BKNG,Booking Holdings Inc.
-MAR,"Marriott International, Inc."
 WDC,Western Digital Corporation
-REGN,"Regeneron Pharmaceuticals, Inc."
+MAR,"Marriott International, Inc."
 SNDK,Sandisk Corporation
+REGN,"Regeneron Pharmaceuticals, Inc."
 MRNA,"Moderna, Inc."
 CMCSA,Comcast Corporation
 CSX,CSX Corporation
 CTAS,Cintas Corporation
-ADBE,Adobe Inc.
-MNST,Monster Beverage Corporation
-MDLZ,"Mondelez International, Inc."
-CEG,Constellation Energy Corporation
-CDNS,"Cadence Design Systems, Inc."
 SNPS,"Synopsys, Inc."
+MNST,Monster Beverage Corporation
+CDNS,"Cadence Design Systems, Inc."
+CEG,Constellation Energy Corporation
+MDLZ,"Mondelez International, Inc."
+ADBE,Adobe Inc.
 ABNB,"Airbnb, Inc."
 INTU,Intuit Inc.
-MELI,"MercadoLibre, Inc."
 HON,Honeywell International Inc.
+MELI,"MercadoLibre, Inc."
 ORLY,"O'Reilly Automotive, Inc."
 DASH,"DoorDash, Inc."
-AEP,"American Electric Power Company, Inc."
 ARM,Arm Holdings plc
-NXPI,NXP Semiconductors N.V.
+AEP,"American Electric Power Company, Inc."
 MPWR,"Monolithic Power Systems, Inc."
-DDOG,"Datadog, Inc."
+NXPI,NXP Semiconductors N.V.
 ROST,"Ross Stores, Inc."
+DDOG,"Datadog, Inc."
 FAST,Fastenal Company
 PDD,PDD Holdings Inc.
 PCAR,PACCAR Inc
 IDXX,"IDEXX Laboratories, Inc."
-CCEP,Coca-Cola Europacific Partners PLC
 HONA,Honeywell Aerospace Inc.
+CCEP,Coca-Cola Europacific Partners PLC
+LITE,Lumentum Holdings Inc.
 FANG,"Diamondback Energy, Inc."
 ADSK,"Autodesk, Inc."
-LITE,Lumentum Holdings Inc.
 XEL,Xcel Energy Inc.
 PYPL,"PayPal Holdings, Inc."
-ROP,"Roper Technologies, Inc."
 BKR,Baker Hughes Company
-KDP,Keurig Dr Pepper Inc.
+ROP,"Roper Technologies, Inc."
 EXC,Exelon Corporation
-TTWO,"Take-Two Interactive Software, Inc."
+KDP,Keurig Dr Pepper Inc.
 FER,Ferrovial N.V.
+TTWO,"Take-Two Interactive Software, Inc."
 TRI,Thomson Reuters Corporation
 PAYX,"Paychex, Inc."
-GEHC,GE HealthCare Technologies Inc.
 ODFL,"Old Dominion Freight Line, Inc."
+GEHC,GE HealthCare Technologies Inc.
 TER,"Teradyne, Inc."
-WDAY,"Workday, Inc."
 RKLB,Rocket Lab Corporation
+WDAY,"Workday, Inc."
+ALAB,"Astera Labs, Inc."
 AXON,"Axon Enterprise, Inc."
 MCHP,Microchip Technology Incorporated
-ALAB,"Astera Labs, Inc."
 DXCM,"DexCom, Inc."
 CPRT,"Copart, Inc."
-ALNY,"Alnylam Pharmaceuticals, Inc."
 MSTR,Strategy Inc
+ALNY,"Alnylam Pharmaceuticals, Inc."
 NBIS,Nebius Group N.V.
 CRWV,"CoreWeave, Inc."
