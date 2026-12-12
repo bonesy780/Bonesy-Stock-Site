@@ -42,6 +42,7 @@ MOON,Blue Moon Metals Inc
 PCU,Pecoy Copper Corp
 KRY,Koryx Copper S A
 EOG,Eco Atlantic Oil And Gas Ltd
+PAIN,Vector Science And Therapeutics
 CDPR,Cerro De Pasco Resources Inc
 SLI,Standard Lithium Ltd
 CAD,Colonial Coal International Cor
@@ -77,13 +78,13 @@ GQC,Goldquest Mining Corp.
 LRA,Lara Exploration Ltd
 BRVO,Bravo Mining Corp
 ROCK,Trident Resources Corp
+RVG,Revival Gold Inc
 ANDC,Andina Copper Corporation
 TUD,Tudor Gold Corp
 AHR,Amarc Resources Ltd.
 LUCA,Luca Mining Corp
 LTC,Lotus Creek Exploration Inc
 BMM,Black Mammoth Metals Corp
-RVG,Revival Gold Inc
 CNC,Canada Nickel Company Inc
 TDG,Tdg Gold Corp
 HME,Hemisphere Energy Corporation
@@ -108,16 +109,17 @@ SFR,Sandfire Resources America Inc
 GSI,Gatekeeper Systems Inc
 NURS,Hydreight Technologies Inc
 FLCN,Falcon Energy Materials Plc
+PPX,Ppx Mining Corp
 SCOT,Scottie Resources Corp
 AMT,Ameritrust Financial Technologi
 GSVR,Guanajuato Silver Company Ltd
 HHH,Helius Minerals Limited
-PPX,Ppx Mining Corp
 KLD,Kenorland Minerals Ltd
 CGNT,Copper Giant Resources Corp
 GG,Golconda Gold Ltd
 SEI,Sintana Energy Inc
 ZNG,Group Eleven Resources Corp
+BLU,Bluenergies Ltd
 KFR,Kingfisher Metals Corp
 CVW,Cvw Sustainable Royalties Inc
 SKP,Strikepoint Gold Inc
@@ -135,7 +137,6 @@ SSV,Southern Silver Exploration Cor
 MGM,Maple Gold Mines Ltd
 ENA,Enablence Technologies Inc
 AXL,Arrow Exploration Corp
-BLU,Bluenergies Ltd
 AE,American Eagle Gold Corp
 BRAU,Big Ridge Gold Corp
 SVE,Silver One Resources Inc
@@ -180,6 +181,7 @@ BUFF,Buffalo Potash Corporation
 SOI,Sirios Mining Inc
 AUMB,1911 Gold Corporation
 SERV,Elevate Service Group Inc
+MJS,Majestic Gold Corp.
 APGO,Apollo Silver Corp
 WPG,West Point Gold Corp
 TPL,Tethys Petroleum Limited
@@ -216,7 +218,6 @@ HAM,Highwood Asset Management Ltd
 CGD,Carlin Gold Corp
 FL,Frontier Lithium Inc
 ARGH,Argo Corporation
-MJS,Majestic Gold Corp.
 YGT,Gold Terra Resource Corp
 KLDC,Kirkland Lake Discoveries Corp
 CENT,Centauri Minerals Inc
@@ -239,7 +240,6 @@ SGO,Sonoro Gold Corp
 PWM,Power Metals Corp
 LG,Lahontan Gold Corp
 TUO,Teuton Resources Corp
-BRO,Barksdale Resources Corp
 AZT,Aztec Minerals Corp
 RCK,Rock Tech Lithium Inc
 SHL,Homeland Nickel Inc

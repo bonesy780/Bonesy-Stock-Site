@@ -2,7 +2,7 @@ symbol,name
 090430,Amorepacific
 002790,Amorepacific Holdings
 278470,APR
-002030,Asia Holdings
+006110,Sama Aluminium
 282330,BGF Retail
 138930,BNK Financial
 068270,Celltrion
@@ -12,11 +12,11 @@ symbol,name
 097950,CJ CheilJedang
 000120,CJ Logistics
 192820,Cosmax
-005420,Cosmo Chemical
+002960,Hankook Shell Oil
 021240,Coway
 112610,CS Wind
 483650,d'Alba Global
-001680,Daesang
+336260,Doosan Fuel Cell
 047040,Daewoo E&C
 003090,Daewoong
 069620,Daewoong Pharmaceutical
@@ -51,7 +51,7 @@ symbol,name
 042700,Hanmi Semiconductor
 018880,Hanon Systems
 014680,Hansol Chemical
-009240,Hanssem
+178920,PI Advanced Materials
 000880,Hanwha
 012450,Hanwha Aerospace
 082740,Hanwha Engine
@@ -105,10 +105,10 @@ symbol,name
 161890,Kolmar Korea
 120110,Kolon Industries
 047810,Korea Aerospace
-071320,Korea District Heating
+000500,Gaon Cable
 036460,Korea Gas
 071050,Korea Investment
-006650,Korea Petrochemical
+001740,SK Networks
 010130,Korea Zinc
 003490,Korean Air
 259960,Krafton
@@ -145,7 +145,7 @@ symbol,name
 251270,Netmarble
 005940,NH Investment & Securities
 004370,Nongshim
-456040,OCI
+103590,Iljin Electric
 010060,OCI Holdings
 271560,Orion
 001800,Orion Holdings
@@ -183,7 +183,7 @@ symbol,name
 302440,SK Bioscience
 285130,SK Chemicals
 000660,SK Hynix
-361610,SK IE Technology
+353200,Daeduck Electronics
 096770,SK Innovation
 402340,SK Square
 017670,SK Telecom
@@ -192,10 +192,10 @@ symbol,name
 010950,S-Oil
 003240,Taekwang Industrial
 001440,Taihan Cable & Solution
-069260,TKG Huchems
+004800,Hyosung Corp
 316140,Woori Financial
-008730,Youlchon Chemical
-000670,Young Poong
+031210,Seoul Guarantee Insurance
+005440,Hyundai GF Holdings
 111770,Youngone
 009970,Youngone Holdings
 000100,Yuhan
