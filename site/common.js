@@ -588,7 +588,8 @@
   const Push = {
     supported() { return !!(window.Live && Live.on && "serviceWorker" in navigator && "PushManager" in window && "Notification" in window); },
     on() { return !!store.get("pushOn", false); },
-    async reg() { return navigator.serviceWorker.register("sw.js?api=" + encodeURIComponent(Live.api)); },
+    // The same worker theme.js registers on every page (it also keeps the app quick to open); it knows the service address
+    async reg() { return navigator.serviceWorker.register("sw.js"); },
     async enable() {
       if (!this.supported()) throw new Error("This browser can't receive push notifications");
       const perm = await Notification.requestPermission();

@@ -1431,3 +1431,35 @@ body::before {
 .recap-two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 @media (max-width: 640px) { .recap-two { grid-template-columns: minmax(0, 1fr); } }
 .sc-why { display: block; white-space: normal; max-width: 360px; font-size: 12px; color: var(--muted); line-height: 1.35; }
+
+/* installable app: "Add to home screen" offer and the iPhone steps (theme.js) */
+.app-card { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 40; display: flex; align-items: center; gap: 12px; max-width: 520px; margin: 0 auto; padding: 12px 10px 12px 12px; border-radius: 16px; border: 1px solid var(--border); background: var(--surface); color: var(--text); box-shadow: 0 10px 30px rgba(0, 0, 0, .35); animation: app-up .35s ease-out; }
+.app-card img { flex: none; border-radius: 10px; }
+.app-txt { flex: 1; min-width: 0; display: grid; gap: 2px; font-size: 13px; line-height: 1.3; }
+.app-txt b { font-size: 14px; }
+.app-txt span { color: var(--muted); }
+.app-btn { flex: none; padding: 9px 16px; border: 0; border-radius: 999px; background: var(--accent); color: var(--on-color, #fff); font: inherit; font-weight: 700; font-size: 14px; cursor: pointer; }
+.app-btn:focus-visible, .app-x:focus-visible, .app-head:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.app-x { flex: none; display: grid; place-items: center; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--muted); cursor: pointer; }
+.app-x:hover { color: var(--text); background: var(--surface-2); }
+.app-head { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; margin-right: 8px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--muted); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.app-head:hover { color: var(--text); border-color: var(--accent); }
+.app-head[hidden] { display: none; }
+@media (max-width: 640px) { .app-head { display: none; } }
+.app-sheet { position: fixed; inset: 0; z-index: 60; display: flex; align-items: flex-end; justify-content: center; background: rgba(0, 0, 0, .55); }
+.app-sheet-box { width: 100%; max-width: 480px; padding: 20px 18px calc(18px + env(safe-area-inset-bottom, 0px)); border-radius: 20px 20px 0 0; background: var(--surface); color: var(--text); animation: app-up .3s ease-out; }
+.app-row { display: flex; gap: 12px; align-items: center; }
+.app-row img { border-radius: 11px; }
+.app-row div { display: grid; gap: 2px; }
+.app-row span { color: var(--muted); font-size: 14px; }
+.app-sheet ol { list-style: none; margin: 18px 0; padding: 0; display: grid; gap: 14px; }
+.app-sheet li { display: flex; align-items: center; gap: 12px; font-size: 15px; line-height: 1.35; }
+.app-sheet li i { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; background: var(--surface-2); color: var(--accent); font-style: normal; font-size: 13px; }
+.app-wide { width: 100%; padding: 12px; }
+/* some pages lift every direct child of <body> into place (choose.css); these float above the page instead */
+.app-card, .app-sheet { position: fixed !important; }
+.app-card { z-index: 40 !important; }
+.app-sheet { z-index: 60 !important; }
+@keyframes app-up { from { transform: translateY(16px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .app-card, .app-sheet-box { animation: none; } }
+@media print { .app-card, .app-sheet, .app-head { display: none !important; } }
