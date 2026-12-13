@@ -8,6 +8,7 @@
     ["news.html", "News"],
     ["today.html", "Today's Charts", ["brief.html"]],
     ["weekend.html", "Weekend", ["recap.html"]],
+    ["games.html", "ClaudeGames"],
     ["markets.html", "Top 10"],
     ["heatmap.html", "Heatmap"],
     ["screener.html", "Screener", ["movers.html", "signals.html"]],

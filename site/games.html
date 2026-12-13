@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>try{var t=localStorage.getItem("theme");if(t&&!matchMedia("(max-width: 640px)").matches)document.documentElement.dataset.theme=t}catch(e){}</script>
+<meta name="theme-color" content="#0e1116" media="(max-width: 640px)">
+<title>ClaudeGames · TopTicker</title>
+<meta name="description" content="ClaudeGames: every Sunday Claude picks one S&P 500 or TSX stock. $1,000 goes in at Monday's open and comes out at Friday's close, and the trade has to beat a $10 fee. Live countdown, the week's pick and a running scorecard.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="canonical" href="https://www.topticker.ca/games.html">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TopTicker">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TopTicker">
+<meta property="og:title" content="ClaudeGames · TopTicker">
+<meta property="og:description" content="ClaudeGames: every Sunday Claude picks one S&P 500 or TSX stock. $1,000 goes in at Monday's open and comes out at Friday's close, and the trade has to beat a $10 fee. Live countdown, the week's pick and a running scorecard.">
+<meta property="og:url" content="https://www.topticker.ca/games.html">
+<meta property="og:image" content="https://www.topticker.ca/img/share-stocks.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TopTicker">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=__V__">
+<link rel="stylesheet" href="games.css?v=__V__">
+</head>
+<body class="cg-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="./" aria-label="TopTicker home"><span class="logo" aria-hidden="true"><svg class="logo-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><defs><linearGradient id="lgo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2b5e"/><stop offset="1" stop-color="#0b1330"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#lgo)"/><rect x="6.5" y="19" width="5" height="7" rx="1.2" fill="#22c55e" fill-opacity=".55"/><rect x="13.5" y="15" width="5" height="11" rx="1.2" fill="#22c55e" fill-opacity=".8"/><rect x="20.5" y="11" width="5" height="15" rx="1.2" fill="#22c55e"/><path d="M19.6 9.2 20.4 4l2.8 2.6L25.9 4l.8 5.2z" fill="#f5b301" stroke="#f5b301" stroke-width=".8" stroke-linejoin="round"/></svg></span> <span class="brand-text"><b>Top</b>Ticker</span></a>
+    <div class="jump lookup"><input id="jump" type="search" placeholder="Go to a stock…" aria-label="Go to a stock" spellcheck="false"></div>
+    <div class="updated" id="updated">Loading…</div>
+  </div>
+  <nav class="menu wrap" id="menu" aria-label="Pages"></nav>
+</header>
+
+<main id="main" class="cg">
+  <div class="cg-sky" aria-hidden="true">
+    <svg class="cg-float f1" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40"/></svg>
+    <svg class="cg-float f2" viewBox="0 0 100 100"><polygon points="50,8 94,88 6,88"/></svg>
+    <svg class="cg-float f3" viewBox="0 0 100 100"><rect x="12" y="12" width="76" height="76"/></svg>
+    <svg class="cg-float f4" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40"/></svg>
+    <svg class="cg-float f5" viewBox="0 0 100 100"><polygon points="50,8 94,88 6,88"/></svg>
+    <svg class="cg-float f6" viewBox="0 0 100 100"><rect x="12" y="12" width="76" height="76"/></svg>
+  </div>
+
+  <section class="cg-hero wrap">
+    <div class="cg-glyphs" aria-hidden="true">
+      <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="38"/></svg>
+      <svg viewBox="0 0 100 100"><polygon points="50,10 92,86 8,86"/></svg>
+      <svg viewBox="0 0 100 100"><rect x="14" y="14" width="72" height="72"/></svg>
+    </div>
+    <p class="cg-kicker" id="cg-round">Round 1</p>
+    <h1 class="cg-title"><span class="cg-c">Claude</span><span class="cg-g">Games</span></h1>
+    <p class="cg-tag">One stock. One week. <b>$1,000</b> in at Monday's bell, out by Friday's close. Clear the <b>$10</b> fee or the round is lost.</p>
+    <div class="cg-players">
+      <div class="cg-badge"><span class="cg-num">780</span><span><small>Player</small>Bonesy</span></div>
+      <span class="cg-vs">vs</span>
+      <div class="cg-badge pink"><span class="cg-num">AI</span><span><small>Picker</small>Claude</span></div>
+    </div>
+  </section>
+
+  <section class="cg-stage wrap" aria-live="polite">
+    <div class="cg-clock" id="cg-clock">
+      <p class="cg-clock-label" id="cg-clock-label">Loading the arena…</p>
+      <div class="cg-digits" id="cg-digits"></div>
+      <p class="cg-clock-sub" id="cg-clock-sub"></p>
+    </div>
+    <div id="cg-pick"><div class="cg-card cg-empty">Loading this week's pick…</div></div>
+  </section>
+
+  <section class="cg-sec wrap" id="cg-score-sec">
+    <h2 class="cg-h2"><span>The scorecard</span></h2>
+    <div id="cg-score"></div>
+  </section>
+
+  <section class="cg-sec wrap" id="cg-history-sec">
+    <h2 class="cg-h2"><span>Every round</span></h2>
+    <div id="cg-history"></div>
+  </section>
+
+  <section class="cg-sec wrap">
+    <h2 class="cg-h2"><span>The rules</span></h2>
+    <ol class="cg-rules">
+      <li><i class="sh circle" aria-hidden="true"></i><b>Sunday: the pick.</b> Claude picks one stock from the S&amp;P 500 or the TSX. Once it's posted it can't be changed.</li>
+      <li><i class="sh tri" aria-hidden="true"></i><b>Monday: the buy.</b> $1,000 buys as many whole shares as it can at Monday's opening price (US$ for an S&amp;P 500 pick, CA$ for a TSX pick).</li>
+      <li><i class="sh sq" aria-hidden="true"></i><b>Friday: the sell.</b> The shares are sold at the week's last close. If a holiday closes the market on Friday, the round ends a day early.</li>
+      <li><i class="sh circle" aria-hidden="true"></i><b>The fee.</b> Trading costs $10, so the shares have to gain more than $10 for the round to count as a win.</li>
+      <li><i class="sh tri" aria-hidden="true"></i><b>Three endings.</b> <span class="cg-out won">Beat the fee</span> <span class="cg-out under">Made money, under $10</span> <span class="cg-out lost">Lost money</span></li>
+    </ol>
+    <details class="cg-how">
+      <summary>How Claude picks</summary>
+      <p>Every Sunday the site's data run looks at each S&amp;P 500 and TSX stock that $1,000 can buy whole shares of and that trades at least US$25 million a day. It drops any stock with an earnings report or ex-dividend date during the week, then keeps the ones in a steady uptrend (above the 50-day average, which is above the 200-day), up over the past month, not overbought (RSI 45 to 70), near their 52-week high and rated a buy by analysts. Those are scored on momentum, trend, RSI, analyst targets, fresh chart signals and a weekly swing big enough to clear the fee. The top 15 are then tested on the past year: how often a Monday-open to Friday-close trade in that stock beat the $10 fee. The highest total is the pick.</p>
+    </details>
+  </section>
+
+  <p class="cg-disc wrap"><strong>Not financial advice.</strong> ClaudeGames is a game. The pick comes from automatic rules run on data from Yahoo Finance, which can be delayed or wrong, and past results don't predict future ones. Results are price changes on whole shares before taxes and currency conversion, with a flat $10 fee. Only trade money you can afford to lose.</p>
+</main>
+
+<footer class="wrap foot">Data: Yahoo Finance via yfinance. Prices update about every 15 minutes while markets are open.</footer>
+
+<script src="common.js?v=__V__"></script>
+<script src="games.js?v=__V__"></script>
+<script src="theme.js?v=__V__" defer></script>
+</body>
+</html>
