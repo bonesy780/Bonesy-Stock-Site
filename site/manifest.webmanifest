@@ -1,15 +1,119 @@
 {
+  "id": "./",
   "name": "TopTicker",
   "short_name": "TopTicker",
-  "description": "Stocks, real estate and the day's news in one place.",
-  "start_url": "./",
+  "description": "Stocks, real estate and the day's news in one place: top stocks across eight markets, buy ideas, stocks to watch and live prices.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "./?source=app",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0b1020",
-  "theme_color": "#0b1020",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "any",
+  "background_color": "#0e1116",
+  "theme_color": "#0e1116",
+  "categories": [
+    "finance",
+    "business",
+    "news"
+  ],
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Today in the markets",
+      "short_name": "Today",
+      "url": "today.html?source=app",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Stock screener",
+      "short_name": "Screener",
+      "url": "screener.html?source=app",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Watchlists and alerts",
+      "short_name": "Watchlist",
+      "url": "watchlist.html?source=app",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "The day's news",
+      "short_name": "News",
+      "url": "daily/?source=app",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "img/app-shot-1.jpg",
+      "sizes": "1080x1800",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Stocks, homes and headlines in one place"
+    },
+    {
+      "src": "img/app-shot-2.jpg",
+      "sizes": "1080x1800",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Market heatmap"
+    },
+    {
+      "src": "img/app-shot-3.jpg",
+      "sizes": "1080x1800",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "The economy at a glance"
+    },
+    {
+      "src": "img/app-shot-wide.jpg",
+      "sizes": "1600x1000",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "TopTicker on a computer"
+    }
   ]
 }
