@@ -35,3 +35,4 @@ site/insiders.json
 worker/.wrangler/
 site/economy/data.json
 site/economy/news.json
+site/games.json
