@@ -1,0 +1,432 @@
+{
+ "week":"2026-12-14",
+ "savedAt":"2026-12-13T04:50+00:00",
+ "bench":{
+  "tsx":34712.0,
+  "tsxv":747.0,
+  "sp500":7066.169921875,
+  "nasdaq100":26312.849609375,
+  "dow":48993.87890625,
+  "nikkei225":57564.609375,
+  "kospi200":776.219970703125,
+  "twse50":36814.390625
+ },
+ "picks":[
+  {
+   "t":"MA",
+   "s":"MA",
+   "n":"Mastercard Incorporated",
+   "k":"buy",
+   "p":661.33,
+   "cur":"USD",
+   "why":[
+    "up 15% in 3 months",
+    "40 analysts rate it Strong Buy",
+    "average target 11% above today's price"
+   ]
+  },
+  {
+   "t":"PCU.V",
+   "s":"PCU",
+   "n":"PECOY COPPER CORP",
+   "k":"buy",
+   "p":1.82,
+   "cur":"CAD",
+   "why":[
+    "up 16% in 3 months",
+    "5 analysts rate it Buy",
+    "average target 71% above today's price"
+   ]
+  },
+  {
+   "t":"4578.T",
+   "s":"4578",
+   "n":"OTSUKA HLDGS CO LTD",
+   "k":"buy",
+   "p":12480.0,
+   "cur":"JPY",
+   "why":[
+    "up 6% in 3 months",
+    "12 analysts rate it Buy",
+    "average target 19% above today's price"
+   ]
+  },
+  {
+   "t":"068270.KS",
+   "s":"068270",
+   "n":"Celltrion",
+   "k":"buy",
+   "p":217500.0,
+   "cur":"KRW",
+   "why":[
+    "up 19% in 3 months",
+    "22 analysts rate it Buy",
+    "average target 32% above today's price"
+   ]
+  },
+  {
+   "t":"EW",
+   "s":"EW",
+   "n":"Edwards Lifesciences Corporatio",
+   "k":"buy",
+   "p":105.83,
+   "cur":"USD",
+   "why":[
+    "up 24% in 3 months",
+    "27 analysts rate it Strong Buy",
+    "average target 12% above today's price",
+    "trading near its 52-week high"
+   ]
+  },
+  {
+   "t":"FDR.V",
+   "s":"FDR",
+   "n":"FOUNDERS METALS INC",
+   "k":"buy",
+   "p":8.76,
+   "cur":"CAD",
+   "why":[
+    "up 46% in 3 months",
+    "7 analysts rate it Strong Buy",
+    "average target 50% above today's price"
+   ]
+  },
+  {
+   "t":"CAH",
+   "s":"CAH",
+   "n":"Cardinal Health, Inc.",
+   "k":"buy",
+   "p":267.29,
+   "cur":"USD",
+   "why":[
+    "up 14% in 3 months",
+    "15 analysts rate it Buy",
+    "average target 13% above today's price"
+   ]
+  },
+  {
+   "t":"WMT",
+   "s":"WMT",
+   "n":"Walmart Inc.",
+   "k":"buy",
+   "p":124.17,
+   "cur":"USD",
+   "why":[
+    "up 14% in 3 months",
+    "41 analysts rate it Buy",
+    "average target 10% above today's price"
+   ]
+  },
+  {
+   "t":"EIF.TO",
+   "s":"EIF",
+   "n":"EXCHANGE INCOME CORPORATION",
+   "k":"buy",
+   "p":128.61,
+   "cur":"CAD",
+   "why":[
+    "up 10% in 3 months",
+    "12 analysts rate it Strong Buy",
+    "average target 22% above today's price"
+   ]
+  },
+  {
+   "t":"META",
+   "s":"META",
+   "n":"Meta Platforms, Inc.",
+   "k":"buy",
+   "p":687.34,
+   "cur":"USD",
+   "why":[
+    "up 3% in 3 months",
+    "59 analysts rate it Strong Buy",
+    "average target 23% above today's price"
+   ]
+  },
+  {
+   "t":"3402.T",
+   "s":"3402",
+   "n":"TORAY INDUSTRIES INC",
+   "k":"buy",
+   "p":1389.0,
+   "cur":"JPY",
+   "why":[
+    "up 10% in 3 months",
+    "10 analysts rate it Buy",
+    "average target 13% above today's price"
+   ]
+  },
+  {
+   "t":"021240.KS",
+   "s":"021240",
+   "n":"COWAY",
+   "k":"buy",
+   "p":106800.0,
+   "cur":"KRW",
+   "why":[
+    "up 9% in 3 months",
+    "11 analysts rate it Strong Buy",
+    "average target 26% above today's price"
+   ]
+  },
+  {
+   "t":"9501.T",
+   "s":"9501",
+   "n":"TOKYO ELEC POWER CO HLDGS INC",
+   "k":"sell",
+   "p":408.7,
+   "cur":"JPY",
+   "why":[
+    "down 28% in 3 months",
+    "trading below its 50-day and 200-day averages",
+    "3 analysts rate it Sell",
+    "price is 21% above the average analyst target"
+   ]
+  },
+  {
+   "t":"SKYD",
+   "s":"SKYD",
+   "n":"Skydance Corporation",
+   "k":"sell",
+   "p":7.06,
+   "cur":"USD",
+   "why":[
+    "down 35% in 3 months",
+    "trading below its 50-day and 200-day averages",
+    "18 analysts rate it Hold"
+   ]
+  },
+  {
+   "t":"SPB.TO",
+   "s":"SPB",
+   "n":"SUPERIOR PLUS CORP.",
+   "k":"sell",
+   "p":4.97,
+   "cur":"CAD",
+   "why":[
+    "down 28% in 3 months",
+    "trading below its 50-day and 200-day averages",
+    "11 analysts rate it Hold"
+   ]
+  },
+  {
+   "t":"7201.T",
+   "s":"7201",
+   "n":"NISSAN MOTOR CO",
+   "k":"sell",
+   "p":236.9,
+   "cur":"JPY",
+   "why":[
+    "down 25% in 3 months",
+    "trading below its 50-day and 200-day averages",
+    "17 analysts rate it Hold"
+   ]
+  },
+  {
+   "t":"ADBE",
+   "s":"ADBE",
+   "n":"Adobe Inc.",
+   "k":"sell",
+   "p":207.89,
+   "cur":"USD",
+   "why":[
+    "down 22% in 3 months",
+    "trading below its 50-day and 200-day averages",
+    "33 analysts rate it Hold"
+   ]
+  },
+  {
+   "t":"NKE",
+   "s":"NKE",
+   "n":"Nike, Inc.",
+   "k":"sell",
+   "p":34.16,
+   "cur":"USD",
+   "why":[
+    "down 8% in 3 months",
+    "trading below its 50-day and 200-day averages",
+    "38 analysts rate it Hold"
+   ]
+  },
+  {
+   "t":"7272.T",
+   "s":"7272",
+   "n":"YAMAHA MOTOR CO",
+   "k":"sell",
+   "p":1723.0,
+   "cur":"JPY",
+   "why":[
+    "down 7% in 3 months",
+    "trading below its 50-day average",
+    "10 analysts rate it Hold"
+   ]
+  },
+  {
+   "t":"BZ.V",
+   "s":"BZ",
+   "n":"BENZ MINING CORP",
+   "k":"watch",
+   "p":4.35,
+   "cur":"CAD",
+   "why":[
+    "reports earnings Mon Dec 14",
+    "moved +16% last week"
+   ]
+  },
+  {
+   "t":"NTLX.V",
+   "s":"NTLX",
+   "n":"NEUROTHERA LABS INC",
+   "k":"watch",
+   "p":6.15,
+   "cur":"CAD",
+   "why":[
+    "breaking out near its 52-week high",
+    "moved +28% last week"
+   ]
+  },
+  {
+   "t":"CTAS",
+   "s":"CTAS",
+   "n":"Cintas Corporation",
+   "k":"watch",
+   "p":223.09,
+   "cur":"USD",
+   "why":[
+    "reports earnings Thu Dec 17"
+   ]
+  },
+  {
+   "t":"ADE.V",
+   "s":"ADE",
+   "n":"ADEX MINING INC.",
+   "k":"watch",
+   "p":0.16,
+   "cur":"CAD",
+   "why":[
+    "reports earnings Mon Dec 14"
+   ]
+  },
+  {
+   "t":"BB.TO",
+   "s":"BB",
+   "n":"BLACKBERRY LIMITED",
+   "k":"watch",
+   "p":15.15,
+   "cur":"CAD",
+   "why":[
+    "reports earnings Thu Dec 17"
+   ]
+  },
+  {
+   "t":"PESO.V",
+   "s":"PESO",
+   "n":"PESORAMA INC",
+   "k":"watch",
+   "p":0.73,
+   "cur":"CAD",
+   "why":[
+    "moved +14% last week"
+   ]
+  },
+  {
+   "t":"SALT.V",
+   "s":"SALT",
+   "n":"ATLAS SALT INC",
+   "k":"watch",
+   "p":1.66,
+   "cur":"CAD",
+   "why":[
+    "moved +26% last week"
+   ]
+  },
+  {
+   "t":"018260.KS",
+   "s":"018260",
+   "n":"SAMSUNG SDS",
+   "k":"watch",
+   "p":277000.0,
+   "cur":"KRW",
+   "why":[
+    "moved +16% last week"
+   ]
+  },
+  {
+   "t":"180640.KS",
+   "s":"180640",
+   "n":"HANJINKAL",
+   "k":"watch",
+   "p":182800.0,
+   "cur":"KRW",
+   "why":[
+    "moved -18% last week"
+   ]
+  },
+  {
+   "t":"COV.V",
+   "s":"COV",
+   "n":"COVALON TECHNOLOGIES LTD",
+   "k":"watch",
+   "p":4.35,
+   "cur":"CAD",
+   "why":[
+    "moved +10% last week"
+   ]
+  },
+  {
+   "t":"ROCK.V",
+   "s":"ROCK",
+   "n":"TRIDENT RESOURCES CORP",
+   "k":"watch",
+   "p":4.5,
+   "cur":"CAD",
+   "why":[
+    "moved +15% last week"
+   ]
+  },
+  {
+   "t":"CRWD",
+   "s":"CRWD",
+   "n":"CrowdStrike Holdings, Inc.",
+   "k":"watch",
+   "p":231.4,
+   "cur":"USD",
+   "why":[
+    "moved -13% last week"
+   ]
+  },
+  {
+   "t":"9202.T",
+   "s":"9202",
+   "n":"ANA HOLDINGS INC",
+   "k":"watch",
+   "p":3399.0,
+   "cur":"JPY",
+   "why":[
+    "breaking out near its 52-week high"
+   ]
+  },
+  {
+   "t":"CJT.TO",
+   "s":"CJT",
+   "n":"CARGOJET INC.",
+   "k":"watch",
+   "p":123.39,
+   "cur":"CAD",
+   "why":[
+    "breaking out near its 52-week high"
+   ]
+  },
+  {
+   "t":"207940.KS",
+   "s":"207940",
+   "n":"SAMSUNG BIOLOGICS",
+   "k":"watch",
+   "p":1447000.0,
+   "cur":"KRW",
+   "why":[
+    "moved +10% last week"
+   ]
+  }
+ ]
+}
