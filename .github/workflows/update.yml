@@ -195,7 +195,10 @@ jobs:
         # Every run: it only calls Yahoo when a pick, a buy price or a sell price is due
         timeout-minutes: 4
         continue-on-error: true
-        run: python scripts/build_games.py
+        # Start from main's copy of the rounds, so a fill recorded while this run was going isn't overwritten
+        run: |
+          git fetch -q origin main && git checkout origin/main -- data/games 2>/dev/null || true
+          python scripts/build_games.py
       - name: Build a search-friendly page for every stock
         id: pages
         if: steps.mode.outputs.full == 'true'

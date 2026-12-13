@@ -4,8 +4,11 @@ Every Sunday (any run from Saturday noon UTC until the Monday open) Claude's rul
 S&P 500 or the TSX for the week ahead and save it in data/games/<Monday>.json, committed to the repo by the
 workflow so the record survives cache clears. Once picked, a week's stock never changes.
 
-After the week's first session opens, the run records the opening price (the buy) and how many whole shares
-$1,000 buys. After the week's last close it records the closing price (the sell) and scores the round:
+After the week's first session opens, the run records the opening price. The buy is that opening price, or
+Bonesy's real fill when one is recorded (never Friday's close, so a gap up at the open doesn't count toward the
+win). Record a fill with the "Record a ClaudeGames fill" workflow, or:
+    python scripts/build_games.py --buy 20.41 [--shares 49] [--sell 20.80] [--week 2026-12-14]
+$1,000 buys as many whole shares as it can at the buy price, unless the real number of shares is given. After the week's last close it records the closing price (the sell) and scores the round:
   lost      the shares are worth less than they cost (or the same)
   under     they made money, but $10 or less, so the fee ate it
   won       they made more than $10, so the trade paid for its fee
@@ -26,6 +29,8 @@ pick or a price is due):
 """
 from __future__ import annotations
 
+import argparse
+import json
 import math
 import sys
 from datetime import date, datetime, time, timedelta, timezone
@@ -283,31 +288,69 @@ def bars(t: str, first: date, last: date):
         return []
 
 
+def rescore(g: dict) -> None:
+    """Work out the buy and the result from the market's prices and, where Bonesy recorded one, the real fill.
+
+    The buy is never Friday's close: it is the real fill when one was recorded, otherwise the week's opening
+    price. A gap up at the open therefore doesn't count toward the 1% the trade needs."""
+    e, f = g.get("entry"), g.get("fill") or {}
+    if not e and not f.get("buy"):
+        return
+    e = dict(e or {"day": g["buyDay"]})
+    e.setdefault("open", e.get("price"))
+    price = f.get("buy") or e["open"]
+    shares = int(f.get("shares") or math.floor(STAKE / price))
+    e.update(price=num(price, 4), shares=shares, cost=num(shares * price), src="fill" if f.get("buy") else "open")
+    g["entry"] = e
+    x = g.get("exit")
+    if x:
+        sell = f.get("sell") or x.get("close") or x["price"]
+        x.setdefault("close", x["price"])
+        x.update(price=num(sell, 4), value=num(shares * sell), src="fill" if f.get("sell") else "close")
+        gain = shares * (sell - price)
+        g["result"] = {"gross": num(gain), "net": num(gain - FEE), "pct": num((sell / price - 1) * 100),
+                       "outcome": "won" if gain > FEE else "under" if gain > 0 else "lost"}
+
+
 def settle(g: dict, market: dict, now: datetime) -> bool:
-    """Fill in the buy once the week's first session has opened and the sell once its last has closed."""
-    changed = False
+    """Record the week's opening price once its first session has opened and the closing price once its last
+    has closed, then score the round."""
+    before = json.dumps(g, sort_keys=True)
     first, last = date.fromisoformat(g["buyDay"]), date.fromisoformat(g["sellDay"])
     m = next((s for s in market.get("stocks") or [] if s["t"] == g["t"]), {})
-    if not g.get("entry") and now >= datetime.fromisoformat(g["buyAt"].replace("Z", "+00:00")) + timedelta(minutes=20):
+    if not (g.get("entry") or {}).get("open") and now >= datetime.fromisoformat(g["buyAt"].replace("Z", "+00:00")) + timedelta(minutes=20):
         b = bars(g["t"], first, last)
         o = b[0][1] if b and b[0][0] == first else (m.get("o") if m.get("asOf") == first.isoformat() else None)
         if o:
-            n = math.floor(STAKE / o)
-            g["entry"] = {"day": first.isoformat(), "price": num(o, 4), "shares": n, "cost": num(n * o)}
-            changed = True
-            log(f"games: bought {n} {g['s']} at {o:.2f}")
+            g["entry"] = {**(g.get("entry") or {}), "day": first.isoformat(), "open": num(o, 4)}
+            log(f"games: {g['s']} opened at {o:.2f}")
     if g.get("entry") and not g.get("exit") and now >= datetime.fromisoformat(g["sellBy"].replace("Z", "+00:00")) + timedelta(minutes=30):
         b = [x for x in bars(g["t"], first, last) if x[0] <= last]
         c = b[-1][2] if b and b[-1][0] == last else (m.get("p") if m.get("asOf") == last.isoformat() else None)
         if c:
-            e = g["entry"]
-            gain = e["shares"] * (c - e["price"])
-            g["exit"] = {"day": last.isoformat(), "price": num(c, 4), "value": num(e["shares"] * c)}
-            g["result"] = {"gross": num(gain), "net": num(gain - FEE), "pct": num((c / e["price"] - 1) * 100),
-                           "outcome": "won" if gain > FEE else "under" if gain > 0 else "lost"}
-            changed = True
-            log(f"games: sold {g['s']} at {c:.2f}: {g['result']['outcome']} ({gain:+.2f})")
-    return changed
+            g["exit"] = {"day": last.isoformat(), "close": num(c, 4), "price": num(c, 4)}
+            log(f"games: {g['s']} closed the week at {c:.2f}")
+    rescore(g)
+    if g.get("result") and '"result"' not in before:
+        log(f"games: {g['s']} round scored: {g['result']['outcome']} ({g['result']['gross']:+.2f})")
+    return json.dumps(g, sort_keys=True) != before
+
+
+def record_fill(week: str | None, buy: float | None, shares: int | None, sell: float | None) -> None:
+    """Save the real fill for a week (the latest week if none is given) and score it again."""
+    files = sorted(GAMES.glob("*.json"))
+    f = GAMES / f"{week}.json" if week else (files[-1] if files else None)
+    g = read_json(f, None) if f else None
+    if not g:
+        sys.exit(f"games: no round for week {week or '(latest)'}")
+    fill = dict(g.get("fill") or {})
+    for k, v in (("buy", buy), ("shares", shares), ("sell", sell)):
+        if v:
+            fill[k] = v
+    g["fill"] = fill
+    rescore(g)
+    write_json(f, g, indent=1, ensure_ascii=False)
+    log(f"games: recorded the fill for the week of {g['week']}: {fill}")
 
 
 # ------------------------------------------------------------------------------------------------ build
@@ -343,7 +386,7 @@ def build():
         g = read_json(f, None)
         if not g or not g.get("t"):
             continue
-        if not g.get("exit") and market.get("stocks") and settle(g, market, now):
+        if not g.get("exit") and settle(g, market, now):
             write_json(f, g, indent=1, ensure_ascii=False)
         m = next((s for s in market.get("stocks") or [] if s["t"] == g["t"]), {})
         if not g.get("exit") and m.get("p"):
@@ -378,4 +421,12 @@ def build():
 
 
 if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--week", help="Monday of the week, e.g. 2026-12-14 (default: the latest round)")
+    ap.add_argument("--buy", type=float, help="the price the shares were really bought at")
+    ap.add_argument("--shares", type=int, help="how many shares were really bought")
+    ap.add_argument("--sell", type=float, help="the price the shares were really sold at")
+    a = ap.parse_args()
+    if a.buy or a.shares or a.sell:
+        record_fill(a.week, a.buy, a.shares, a.sell)
     build()

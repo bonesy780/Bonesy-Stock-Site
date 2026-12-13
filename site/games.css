@@ -197,3 +197,5 @@
 .cg-table th, .cg-table td { background: transparent; text-align: left; color: inherit; }
 .cg-table th { color: var(--cg-dim); position: static; }
 .cg-table tr:hover td { background: rgba(255, 255, 255, .03); }
+.cg-fill { margin: 14px 0 0; color: var(--cg-dim); font-size: 14px; }
+.cg-fill a { color: var(--cg-teal); font-weight: 700; }
