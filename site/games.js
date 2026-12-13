@@ -63,11 +63,13 @@
     const big = g.entry || g.result
       ? `<span class="cg-big ${s.outcome}">${signed(s.gain, g.cur)}</span>`
       : `<span class="cg-big">${s.shares} shares</span>`;
+    const src = (e) => e.src === "fill" ? "Bonesy's real fill" : "the opening price";
+    const openNote = (e) => e.src === "fill" && e.open ? ` (the open was ${money(e.open, g.cur)})` : "";
     const note = g.result
-      ? `Bought ${g.entry.shares} shares at ${money(g.entry.price, g.cur)} on ${day(g.entry.day)}, sold at ${money(g.exit.price, g.cur)} on ${day(g.exit.day)} (${g.result.pct >= 0 ? "+" : ""}${g.result.pct.toFixed(2)}%). After the $${fee} fee: <b>${signed(g.result.net, g.cur)}</b>.`
+      ? `Bought ${g.entry.shares} shares at ${money(g.entry.price, g.cur)}, ${src(g.entry)}${openNote(g.entry)}, on ${day(g.entry.day)}. Sold at ${money(g.exit.price, g.cur)} on ${day(g.exit.day)} (${g.result.pct >= 0 ? "+" : ""}${g.result.pct.toFixed(2)}%). After the $${fee} fee: <b>${signed(g.result.net, g.cur)}</b>.`
       : g.entry
-        ? `Bought ${s.shares} shares at ${money(s.buyP, g.cur)} (${money(g.entry.cost, g.cur)}). Now ${money(s.now, g.cur)}, ${s.pct >= 0 ? "+" : ""}${s.pct.toFixed(2)}%. To beat the fee it has to close above <b>${money(s.target, g.cur)}</b> on ${day(g.sellDay, { weekday: "long" })}.`
-        : `About ${s.shares} shares at Friday's close of ${money(g.ref, g.cur)}. The real buy is at Monday's open. It has to gain more than <b>${g.hurdle.toFixed(2)}%</b> by ${day(g.sellDay, { weekday: "long" })}'s close to beat the $${fee} fee.`;
+        ? `Bought ${s.shares} shares at ${money(s.buyP, g.cur)}, ${src(g.entry)}${openNote(g.entry)}. Now ${money(s.now, g.cur)}, ${s.pct >= 0 ? "+" : ""}${s.pct.toFixed(2)}%. To beat the fee it has to close above <b>${money(s.target, g.cur)}</b> on ${day(g.sellDay, { weekday: "long" })}.`
+        : `Friday's close was ${money(g.ref, g.cur)}, but that doesn't count: the round is scored from the price really paid on Monday (Bonesy's fill, or the opening price), so a jump at the open doesn't count toward the win. From there it has to gain about <b>${g.hurdle.toFixed(2)}%</b> by ${day(g.sellDay, { weekday: "long" })}'s close to beat the $${fee} fee.`;
     return `<div class="cg-meter">
       <div class="cg-meter-head"><div><p class="cg-label">${head}</p>${big}</div>
         ${g.entry || g.result ? `<span class="cg-out ${g.result ? s.outcome : "live"}">${g.result ? OUT[s.outcome] : "Live · " + OUT[s.outcome]}</span>` : ""}</div>
@@ -167,16 +169,17 @@
         <td>${rounds.length - i}</td>
         <td>${esc(day(g.week, { month: "short", day: "numeric", year: "numeric" }))}</td>
         <td><a href="${stockUrl(g.t)}">${esc(g.s)}</a> <span class="hide-sm" style="color:var(--cg-dim)">${esc(g.n)}</span></td>
-        <td class="n hide-sm">${g.entry ? money(g.entry.price, g.cur) : "–"}</td>
+        <td class="n hide-sm">${g.entry ? money(g.entry.price, g.cur) + (g.entry.src === "fill" ? "†" : "") : "–"}</td>
         <td class="n hide-sm">${g.exit ? money(g.exit.price, g.cur) : g.entry ? money(s.now, g.cur) + "*" : "–"}</td>
         <td class="n hide-sm">${g.entry ? g.entry.shares : "–"}</td>
         <td class="n ${g.entry ? (s.gain > 0 ? "up" : "down") : ""}">${g.entry ? signed(s.gain, g.cur) : "–"}</td>
         <td>${res}</td></tr>`;
     }).join("");
+    const fills = rounds.some((g) => g.entry && g.entry.src === "fill") ? " † Bonesy's real fill." : "";
     $("cg-history").innerHTML = `<div style="overflow-x:auto"><table class="cg-table">
       <thead><tr><th>#</th><th>Week of</th><th>Stock</th><th class="n hide-sm">Buy</th><th class="n hide-sm">Sell</th><th class="n hide-sm">Shares</th><th class="n">Gain</th><th>Result</th></tr></thead>
       <tbody>${rows}</tbody></table></div>
-      ${rounds.some((g) => g.entry && !g.exit) ? `<p class="cg-meter-note">* Latest price while the round is still on. Gains are before the $${fee} fee.</p>` : `<p class="cg-meter-note">Gains are before the $${fee} fee.</p>`}`;
+      ${rounds.some((g) => g.entry && !g.exit) ? `<p class="cg-meter-note">* Latest price while the round is still on. Gains are before the $${fee} fee.${fills}</p>` : `<p class="cg-meter-note">Gains are before the $${fee} fee.${fills}</p>`}`;
   }
 
   drawPick(); drawScore(); drawHistory(); tick();
