@@ -1,0 +1,92 @@
+{
+ "week":"2026-12-14",
+ "pickedAt":"2026-12-13T18:21Z",
+ "t":"TA.TO",
+ "s":"TA",
+ "n":"TRANSALTA CORPORATION",
+ "ix":"tsx",
+ "cur":"CAD",
+ "sector":"Utilities",
+ "industry":"Utilities - Independent Power Producers",
+ "ref":20.33,
+ "refDate":"2026-12-11",
+ "estShares":49,
+ "hurdle":1.0,
+ "buyAt":"2026-12-14T14:30Z",
+ "sellBy":"2026-12-18T21:00Z",
+ "buyDay":"2026-12-14",
+ "sellDay":"2026-12-18",
+ "score":72.5,
+ "pool":17,
+ "facts":{
+  "m1":7.4,
+  "m3":24.04,
+  "rsi":61.5,
+  "upside":14.47,
+  "volat":38.95,
+  "beta":0.44,
+  "fromHi":-7.21,
+  "recMean":1.82
+ },
+ "record":{
+  "weeks":52,
+  "won":26,
+  "under":5,
+  "lost":21,
+  "median":1.13
+ },
+ "why":[
+  "Up 24% in 3 months and 7.4% in the last month",
+  "Trading above its 50-day average, which is above its 200-day: a steady uptrend",
+  "RSI 62: buyers in charge without being overbought",
+  "11 analysts rate it Buy, average target 14% above the price",
+  "Just made a golden cross",
+  "Typical weekly swing of about 5.4%, against the 1.00% it needs to clear the $10 fee",
+  "In the last year, a Monday-to-Friday trade beat the fee in 26 of 52 weeks",
+  "No earnings report or ex-dividend date this week"
+ ],
+ "spark":[
+  18.93,
+  18.82,
+  18.61,
+  18.31,
+  18.33,
+  18.5,
+  17.5,
+  17.95,
+  18.16,
+  18.44,
+  18.56,
+  18.57,
+  18.96,
+  19.49,
+  19.58,
+  21.24,
+  20.76,
+  20.63,
+  20.42,
+  20.63,
+  20.38,
+  20.33
+ ],
+ "runnersUp":[
+  {
+   "t":"EW",
+   "s":"EW",
+   "n":"Edwards Lifesciences Corporatio",
+   "score":67.0
+  },
+  {
+   "t":"MG.TO",
+   "s":"MG",
+   "n":"MAGNA INTERNATIONAL INC",
+   "score":66.7
+  },
+  {
+   "t":"X.TO",
+   "s":"X",
+   "n":"TMX GROUP LIMITED",
+   "score":64.7
+  }
+ ]
+}
