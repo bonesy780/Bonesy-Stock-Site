@@ -29,8 +29,10 @@
   try { pulse = (await UI.load("pulse.json")).s || {}; } catch {}
 
   // ---------------------------------------------------------------- this week's pick
+  let liveQ = null, liveBars = null, liveAt = null;   // the live price service's latest quote and today's 5-minute prices
   function livePrice(g) {
     if (g.exit) return g.exit.price;
+    if (g === cur && liveQ && liveQ.price) return liveQ.price;
     const p = pulse[g.t];
     return (p && p[0]) || (g.last && g.last.price) || g.ref;
   }
@@ -81,6 +83,68 @@
     </div>`;
   }
 
+
+  // ---- live tracker: the price now against the buy and the win line, with the moves since the buy
+  function trackChart(g, s, win) {
+    const since = Date.parse(g.buyAt) / 1000;
+    const pts = (liveBars || []).filter((b) => b[0] >= since && b[1] > 0);
+    if (pts.length < 2) return `<p class="cg-meter-note">The chart since the buy fills in as the week trades.</p>`;
+    const w = 800, h = 190, pad = 8;
+    const ys = pts.map((b) => b[1]).concat([s.buyP, win, s.now]);
+    const lo = Math.min(...ys), hi = Math.max(...ys), span = (hi - lo) || 1;
+    const t0 = pts[0][0], t1 = pts[pts.length - 1][0], tspan = (t1 - t0) || 1;
+    const X = (t) => pad + (t - t0) / tspan * (w - 2 * pad), Y = (v) => h - pad - (v - lo) / span * (h - 2 * pad);
+    const line = pts.map((b) => `${X(b[0]).toFixed(1)},${Y(b[1]).toFixed(1)}`).join(" ");
+    const last = pts[pts.length - 1];
+    const color = s.gain > fee ? "#12e3c2" : s.gain > 0 ? "#ffc23d" : "#ff4d5e";
+    return `<svg class="cg-trackchart" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" role="img" aria-label="Price since the buy">
+      <rect x="0" y="0" width="${w}" height="${Y(win).toFixed(1)}" fill="rgba(18,227,194,.07)"/>
+      <line x1="0" x2="${w}" y1="${Y(win).toFixed(1)}" y2="${Y(win).toFixed(1)}" stroke="#12e3c2" stroke-dasharray="6 5" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+      <line x1="0" x2="${w}" y1="${Y(s.buyP).toFixed(1)}" y2="${Y(s.buyP).toFixed(1)}" stroke="#ff2e88" stroke-dasharray="3 5" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+      <polyline fill="none" stroke="${color}" stroke-width="2.5" vector-effect="non-scaling-stroke" points="${line}"/>
+      <circle cx="${X(last[0]).toFixed(1)}" cy="${Y(last[1]).toFixed(1)}" r="5" fill="${color}"/>
+    </svg>
+    <div class="cg-trackleg"><span><i style="background:#12e3c2"></i>Win line ${money(win, g.cur)}</span><span><i style="background:#ff2e88"></i>Buy ${money(s.buyP, g.cur)}</span><span>5-minute prices since the buy</span></div>`;
+  }
+  function tracker(g) {
+    const s = state(g);
+    const win = s.target, d = win - s.buyP;
+    const net = s.gain - fee;
+    // The track runs from three "fee distances" below the buy to three above it, wider if the price is outside
+    const lo = Math.min(s.buyP - 3 * d, s.now - d * .5), hi = Math.max(s.buyP + 3 * d, s.now + d * .5);
+    const at = (v) => ((v - lo) / (hi - lo) * 100).toFixed(2);
+    const toGo = win - s.now;
+    const progress = s.now >= win ? `Past the win line by <b>${money(-toGo, g.cur)}</b> a share right now.`
+      : s.now > s.buyP ? `<b>${Math.round((s.now - s.buyP) / d * 100)}%</b> of the way to the win line: <b>${money(toGo, g.cur)}</b> a share to go.`
+      : `<b>${money(toGo, g.cur)}</b> a share below the win line, and ${money(s.buyP - s.now, g.cur)} under the buy.`;
+    const src = g.entry.src === "fill" ? "your fill" : "the open";
+    const q = liveQ && liveQ.price ? liveQ : null;
+    const when = q ? `Live · ${Live.stamp(liveAt)}` : `Delayed · as of ${UI.esc(new Date(G.generated).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" }))}`;
+    return `<div class="cg-meter cg-tracker">
+      <div class="cg-meter-head">
+        <div><p class="cg-label">Live tracker <span class="cg-livedot ${q ? "on" : ""}"></span> <span class="cg-when">${when}</span></p>
+          <span class="cg-big">${money(s.now, g.cur)}</span> <span class="cg-pct ${s.pct >= 0 ? "up" : "down"}">${s.pct >= 0 ? "+" : ""}${s.pct.toFixed(2)}% since the buy</span></div>
+        <span class="cg-out live">Live · ${OUT[s.outcome]}</span>
+      </div>
+      <div class="cg-trackstats">
+        <div class="cg-fact"><small>Bought</small><b>${s.shares} @ ${money(s.buyP, g.cur)}</b><em>${src}</em></div>
+        <div class="cg-fact"><small>Gain before fee</small><b class="${s.gain >= 0 ? "teal" : "pink"}">${signed(s.gain, g.cur)}</b><em>${money(s.shares * s.now, g.cur)} now</em></div>
+        <div class="cg-fact"><small>After the $${fee} fee</small><b class="${net > 0 ? "teal" : "pink"}">${signed(net, g.cur)}</b><em>${net > 0 ? "winning" : "not there yet"}</em></div>
+        <div class="cg-fact"><small>Win line</small><b>${money(win, g.cur)}</b><em>+${(d / s.buyP * 100).toFixed(2)}% from the buy</em></div>
+      </div>
+      <div class="cg-track" role="img" aria-label="Price ${money(s.now, g.cur)}; buy ${money(s.buyP, g.cur)}; win line ${money(win, g.cur)}">
+        <span class="cg-zone lost" style="left:0;width:${at(s.buyP)}%"></span>
+        <span class="cg-zone under" style="left:${at(s.buyP)}%;width:${(at(win) - at(s.buyP)).toFixed(2)}%"></span>
+        <span class="cg-zone won" style="left:${at(win)}%;right:0"></span>
+        <span class="cg-tick" style="left:${at(s.buyP)}%"><small>Buy</small></span>
+        <span class="cg-tick win" style="left:${at(win)}%"><small>Win line</small></span>
+        <span class="cg-mark" style="left:${at(s.now)}%"></span>
+      </div>
+      <p class="cg-meter-note">${progress} The round ends at ${day(g.sellDay, { weekday: "long" })}'s close.</p>
+      ${trackChart(g, s, win)}
+    </div>`;
+  }
+
   function drawPick() {
     if (!cur) {
       $("cg-pick").innerHTML = `<div class="cg-card cg-empty">No pick yet. The first one is made in Sunday's data run.</div>`;
@@ -110,7 +174,7 @@
         <ul class="cg-why">${(g.why || []).map((w) => `<li>${esc(w)}</li>`).join("")}</ul>
         ${runners ? `<p class="cg-runners">Runners-up: ${runners}. Out of ${g.pool} stocks that passed every rule.</p>` : ""}
       </div>
-      ${meter(g)}
+      ${g.entry && !g.result ? tracker(g) : meter(g)}
     </article>`;
   }
 
@@ -184,9 +248,21 @@
 
   drawPick(); drawScore(); drawHistory(); tick();
   setInterval(tick, 1000);
-  // New prices every 5 minutes while a round is live
-  setInterval(async () => {
-    if (!cur || !cur.entry || cur.result) return;
-    try { pulse = (await fetch("pulse.json", { cache: "no-cache" }).then((r) => r.json())).s || pulse; drawPick(); drawHistory(); } catch {}
-  }, 5 * 60 * 1000);
+  // While a round is live: the live price service every 30 seconds (with today's 5-minute prices every
+  // 2 minutes), or the site's own prices every 5 minutes when the service isn't set up
+  if (cur && cur.entry && !cur.result) {
+    if (window.Live && Live.on) {
+      let n = 0;
+      Live.every(30 * 1000, async () => {
+        const q = (await Live.quotes([cur.t]))[cur.t];
+        if (q) { liveQ = q; liveAt = new Date(); }
+        if (n++ % 4 === 0) { try { liveBars = (await Live.chart(cur.t, "5d")).i || liveBars; } catch {} }
+        drawPick(); drawHistory();
+      });
+    } else {
+      setInterval(async () => {
+        try { pulse = (await fetch("pulse.json", { cache: "no-cache" }).then((r) => r.json())).s || pulse; drawPick(); drawHistory(); } catch {}
+      }, 5 * 60 * 1000);
+    }
+  }
 })();

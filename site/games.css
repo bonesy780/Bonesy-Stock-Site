@@ -199,3 +199,25 @@
 .cg-table tr:hover td { background: rgba(255, 255, 255, .03); }
 .cg-fill { margin: 14px 0 0; color: var(--cg-dim); font-size: 14px; }
 .cg-fill a { color: var(--cg-teal); font-weight: 700; }
+
+/* live tracker */
+.cg-label .cg-when { color: var(--cg-dim); letter-spacing: .08em; text-transform: none; }
+.cg-livedot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--cg-dim); vertical-align: middle; }
+.cg-livedot.on { background: var(--cg-pink); box-shadow: 0 0 10px var(--cg-pink); animation: cg-blink 1.2s steps(1) infinite; }
+.cg-pct { font: 600 18px/1 "Space Grotesk", sans-serif; margin-left: 8px; }
+.cg-trackstats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 4px 0 26px; }
+.cg-trackstats em { display: block; margin-top: 4px; font-style: normal; font-size: 12px; color: var(--cg-dim); }
+.cg-track { position: relative; height: 18px; margin: 30px 0 4px; }
+.cg-zone { position: absolute; top: 0; bottom: 0; }
+.cg-zone.lost { background: linear-gradient(90deg, rgba(255, 77, 94, .2), rgba(255, 77, 94, .6)); border-radius: 999px 0 0 999px; }
+.cg-zone.under { background: rgba(255, 194, 61, .5); }
+.cg-zone.won { background: linear-gradient(90deg, rgba(18, 227, 194, .6), rgba(18, 227, 194, .25)); border-radius: 0 999px 999px 0; }
+.cg-tick { position: absolute; top: -8px; bottom: -8px; width: 2px; margin-left: -1px; background: var(--cg-pink); }
+.cg-tick.win { background: var(--cg-teal); }
+.cg-tick small { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); white-space: nowrap; font: 500 10px/1.6 "JetBrains Mono", monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--cg-dim); }
+.cg-trackchart { display: block; width: 100%; height: 190px; margin-top: 18px; border-radius: 12px; background: rgba(255, 255, 255, .02); }
+.cg-trackleg { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 8px; font-size: 12px; color: var(--cg-dim); }
+.cg-trackleg i { display: inline-block; width: 14px; height: 2px; margin-right: 6px; vertical-align: middle; }
+@media (max-width: 760px) { .cg-trackstats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cg-pct { display: block; margin: 6px 0 0; } }
+.cg-tick:not(.win) small { bottom: auto; top: 100%; }
+.cg-track { margin-bottom: 22px; }
