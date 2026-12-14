@@ -90,14 +90,15 @@
   }
  ],
  "fill":{
-  "buy":20.92
+  "buy":20.92,
+  "shares":50
  },
  "entry":{
   "day":"2026-12-14",
   "open":20.92,
   "price":20.92,
-  "shares":47,
-  "cost":983.24,
+  "shares":50,
+  "cost":1046.0,
   "src":"fill"
  }
 }
