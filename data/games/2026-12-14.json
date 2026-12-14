@@ -88,5 +88,16 @@
    "n":"TMX GROUP LIMITED",
    "score":64.7
   }
- ]
+ ],
+ "fill":{
+  "buy":20.92
+ },
+ "entry":{
+  "day":"2026-12-14",
+  "open":null,
+  "price":20.92,
+  "shares":47,
+  "cost":983.24,
+  "src":"fill"
+ }
 }
