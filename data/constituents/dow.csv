@@ -2,15 +2,15 @@ symbol,name
 GS,"The Goldman Sachs Group, Inc."
 CAT,Caterpillar Inc.
 AMGN,Amgen Inc.
-V,Visa Inc.
 MSFT,Microsoft Corporation
+V,Visa Inc.
 TRV,"The Travelers Companies, Inc."
-SHW,The Sherwin-Williams Company
 UNH,UnitedHealth Group Incorporated
+SHW,The Sherwin-Williams Company
 HD,"The Home Depot, Inc."
 AAPL,Apple Inc.
-AXP,American Express Company
 JPM,JPMorgan Chase & Co.
+AXP,American Express Company
 MCD,McDonald's Corporation
 IBM,International Business Machines Corporation
 GOOGL,Alphabet Inc.
@@ -24,8 +24,8 @@ CRM,"Salesforce, Inc."
 BA,The Boeing Company
 MRK,"Merck & Co., Inc."
 DIS,The Walt Disney Company
-NVDA,NVIDIA Corporation
 WMT,Walmart Inc.
+NVDA,NVIDIA Corporation
 CSCO,"Cisco Systems, Inc."
 KO,The Coca-Cola Company
 NKE,"NIKE, Inc."
