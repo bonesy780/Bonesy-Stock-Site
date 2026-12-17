@@ -30,6 +30,11 @@ HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/
            "Accept": "application/json, text/plain, */*", "Origin": "https://www.nasdaq.com", "Referer": "https://www.nasdaq.com/"}
 BACK, AHEAD = 7, 14
 FULL_EVERY = 3 * 3600
+# The workflow step is stopped after 4 minutes, which throws away anything fetched so far. Stop asking well
+# before that, and give up once Nasdaq has failed two days in a row (it is down, not just slow on one day),
+# so the run ends cleanly and keeps what it has.
+BUDGET = 150
+GIVE_UP_AFTER = 2
 
 # Nasdaq's country names -> [code, flag]
 COUNTRIES = {
@@ -60,10 +65,12 @@ def clean(s) -> str:
     return TAG.sub(" ", s).strip()
 
 
-def day(d: str) -> list[dict] | None:
+def day(d: str, deadline: float) -> list[dict] | None:
     for attempt in range(3):
+        if time.monotonic() > deadline:
+            return None
         try:
-            r = requests.get(URL, params={"date": d}, headers=HEADERS, timeout=20)
+            r = requests.get(URL, params={"date": d}, headers=HEADERS, timeout=(5, 12))
             if r.status_code == 200:
                 rows = ((r.json() or {}).get("data") or {}).get("rows") or []
                 return rows
@@ -114,17 +121,27 @@ def build():
     days = [(today + timedelta(days=i)).isoformat() for i in range(-BACK, AHEAD + 1)]
     ask = days if full else [(today - timedelta(days=1)).isoformat(), today.isoformat()]
     keep = {d: [e for e in old.get("events", []) if e.get("d") == d] for d in days}
-    got = 0
+    got = misses = 0
+    deadline = time.monotonic() + BUDGET
     for d in ask:
-        rows = day(d)
+        if time.monotonic() > deadline:
+            log(f"::warning::out of time after {got} days; keeping the last data for the rest")
+            break
+        rows = day(d, deadline)
         if rows is None:
+            misses += 1
+            if misses >= GIVE_UP_AFTER and not got:
+                log("::warning::Nasdaq's economic calendar isn't answering; stopping early")
+                break
             continue
+        misses = 0
         keep[d] = tidy(d, rows)
         got += 1
         time.sleep(0.4)
     if not got:
         log("::warning::Nasdaq's economic calendar couldn't be reached; keeping the last econ.json")
-        return
+        # Fail the step (the run carries on) so the site health check notices if this lasts
+        sys.exit(1)
     events = [e for d in days for e in keep.get(d, [])]
     events.sort(key=lambda e: (e["d"], e.get("at") or e["d"] + "T99"))
     body = {"generated": now.isoformat(timespec="minutes"),
