@@ -83,6 +83,7 @@
 
   function render() {
     store.set("earningsPage", state);
+    renderMonth();
     const r = RANGES.find((x) => x.id === state.range);
     $("range").innerHTML = RANGES.map((x) => `<button role="tab" aria-selected="${x.id === r.id}" data-r="${x.id}">${x.label}</button>`).join("");
     const list = pool(r);
@@ -136,6 +137,89 @@
       }
     }
   }
+
+
+  // ---- month calendar: one box per day, hover or tap a day to see who reports. Upcoming dates come from
+  // market.json; past days come from surprises.json (beat or miss), placed on the day the stock reacted.
+  let past = [];
+  UI.load("surprises.json").then((R) => { past = (R.stocks || []).filter((r) => r.rd); renderMonth(); }).catch(() => {});
+  const mon = { y: now.getFullYear(), m: now.getMonth() };
+  const opened = { day: null };
+  const POP_MAX = 14;
+
+  function monthPool() {
+    const mine = state.mine ? new Set(Watch.all().lists.flatMap((l) => l.tickers)) : null;
+    const min = +state.size * 1e9, today = dayIso(0);
+    const keep = (s) => (!state.market || (s.ix || []).includes(state.market)) && (s.mcapUsd || 0) >= min && (!mine || mine.has(s.t));
+    const byDay = {};
+    for (const s of M.stocks) if (s.earnings && s.earnings >= today && keep(s)) (byDay[s.earnings] ||= []).push({ s, up: true });
+    for (const r of past) if (r.rd < today && keep(r)) (byDay[r.rd] ||= []).push({ s: r, up: false });
+    for (const k in byDay) byDay[k].sort((a, b) => (b.s.mcapUsd || 0) - (a.s.mcapUsd || 0));
+    return byDay;
+  }
+  const chipCls = (e) => e.up ? "up" : e.s.sp > 0 ? "beat" : "miss";
+  const popRow = (e) => {
+    const s = e.s, live = e.up ? M.byTicker[s.t] || s : s;
+    const tag = e.up ? whenHtml(live)
+      : `<span class="er-res ${chipCls(e)}">${s.sp > 0 ? "Beat" : "Missed"} ${s.sp > 0 ? "+" : ""}${s.sp.toFixed(0)}%</span>${s.mv != null ? ` ${pct(s.mv)}` : ""}`;
+    return `<li><a href="${stockUrl(s.t)}"><b class="tk">${esc(s.s || s.t)}</b><span class="nm">${esc(s.n)}</span></a><span class="er-pop-tag">${tag}</span><span class="num muted">${big(s.mcapUsd)}</span></li>`;
+  };
+
+  function renderMonth() {
+    if (!$("m-grid")) return;
+    const byDay = monthPool(), today = dayIso(0);
+    const first = new Date(Date.UTC(mon.y, mon.m, 1)), lead = first.getUTCDay();
+    const weeks = Math.ceil((lead + new Date(Date.UTC(mon.y, mon.m + 1, 0)).getUTCDate()) / 7);
+    $("m-title").textContent = first.toLocaleDateString(undefined, { timeZone: "UTC", month: "long", year: "numeric" });
+    const isNow = mon.y === now.getFullYear() && mon.m === now.getMonth();
+    $("m-today").hidden = isNow;
+    const heads = [...Array(7)].map((_, i) => new Date(Date.UTC(2026, 1, 1 + i)).toLocaleDateString(undefined, { timeZone: "UTC", weekday: "short" }));
+    const cells = [...Array(weeks * 7)].map((_, i) => {
+      const d = new Date(Date.UTC(mon.y, mon.m, 1 - lead + i)), k = d.toISOString().slice(0, 10);
+      const out = d.getUTCMonth() !== mon.m, list = byDay[k] || [], n = list.length;
+      const col = i % 7, row = Math.floor(i / 7);
+      const cls = ["er-mday", out ? "out" : "", k === today ? "today" : "", k < today ? "past" : "", n ? "has" : "", col >= 4 ? "right" : "", row >= weeks - 2 && weeks > 3 ? "up-pop" : "", opened.day === k ? "open" : ""].filter(Boolean).join(" ");
+      const chips = list.slice(0, 3).map((e) => `<span class="er-chip ${chipCls(e)}">${esc(e.s.s || e.s.t)}</span>`).join("");
+      const pop = n ? `<div class="er-pop" role="dialog" aria-label="${esc(longDay(k))}">
+          <div class="er-pop-head"><strong>${esc(longDay(k))}</strong><span class="muted">${n} ${k < today ? "reported" : n === 1 ? "company reports" : "companies report"}</span><button class="er-pop-x" data-close aria-label="Close">×</button></div>
+          <ul>${list.slice(0, POP_MAX).map(popRow).join("")}</ul>
+          ${n > POP_MAX ? `<p class="hint">and ${n - POP_MAX} more${k >= today && k <= dayIso(29) ? ` · <button class="linkish" data-goto="${k}">See them all</button>` : ""}</p>` : ""}
+        </div>` : "";
+      return `<div class="${cls}" data-mday="${k}" ${n ? `tabindex="0" aria-label="${esc(longDay(k))}: ${n} ${k < today ? "reported" : "reporting"}"` : ""}>
+        <div class="er-mtop"><span class="er-mnum">${d.getUTCDate()}</span>${n ? `<span class="er-mcount">${n}</span>` : ""}</div>
+        ${n ? `<div class="er-chips">${chips}${n > 3 ? `<span class="er-more">+${n - 3}</span>` : ""}<span class="er-chip er-mbadge ${k < today ? "done" : "up"}">${n}</span></div>` : ""}
+        ${pop}</div>`;
+    }).join("");
+    $("m-grid").innerHTML = heads.map((h) => `<div class="er-mhead">${esc(h)}</div>`).join("") + cells;
+  }
+  function moveMonth(by) { const d = new Date(mon.y, mon.m + by, 1); mon.y = d.getFullYear(); mon.m = d.getMonth(); opened.day = null; renderMonth(); }
+  $("m-prev").addEventListener("click", () => moveMonth(-1));
+  $("m-next").addEventListener("click", () => moveMonth(1));
+  $("m-today").addEventListener("click", () => { mon.y = now.getFullYear(); mon.m = now.getMonth(); opened.day = null; renderMonth(); });
+  const setOpen = (k) => {
+    opened.day = k;
+    $("m-grid").querySelectorAll(".er-mday.open").forEach((c) => c.classList.remove("open"));
+    if (k) { const c = $("m-grid").querySelector(`[data-mday="${k}"]`); if (c) c.classList.add("open"); }
+  };
+  $("m-grid").addEventListener("click", (e) => {
+    const go = e.target.closest("[data-goto]");
+    if (go) {
+      state.range = "month"; open.add(go.dataset.goto); setOpen(null); render();
+      const sec = $("d-" + go.dataset.goto);
+      if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+    if (e.target.closest("[data-close]")) { setOpen(null); return; }
+    if (e.target.closest(".er-pop")) return; // links inside the list work as usual
+    const c = e.target.closest(".er-mday.has");
+    setOpen(c && opened.day !== c.dataset.mday ? c.dataset.mday : null);
+  });
+  $("m-grid").addEventListener("keydown", (e) => {
+    const c = e.target.closest(".er-mday.has");
+    if (c && e.target === c && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); setOpen(opened.day === c.dataset.mday ? null : c.dataset.mday); }
+    if (e.key === "Escape") setOpen(null);
+  });
+  document.addEventListener("click", (e) => { if (opened.day && !e.target.closest("#m-grid")) setOpen(null); });
 
   $("range").addEventListener("click", (e) => { const b = e.target.closest("[data-r]"); if (b) { state.range = b.dataset.r; render(); } });
   $("market").addEventListener("change", () => { state.market = $("market").value; render(); });
