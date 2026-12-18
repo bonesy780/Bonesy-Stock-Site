@@ -73,10 +73,10 @@ def priced_deals(today: date) -> list[dict]:
         return []
     out = []
     for row in ([] if df is None or df.empty else df.to_dict("records")):
-        # Yahoo marks some deals "Priced"; others keep "Expected" after their date, with the offer price filled in
-        action = str(row.get("Action") or "").lower()
-        priced = "pric" in action or ("expect" in action and money(row.get("Price")))
-        if not priced or str(row.get("Currency") or "USD").strip() not in ("USD", "", "nan"):
+        # Only deals with an offer price. Yahoo marks every row "Expected", and the rows with no price include
+        # funds, structured notes and exchange transfers of long-listed companies, which aren't IPOs.
+        price = money(row.get("Price"))
+        if not price or price != price or price <= 0 or str(row.get("Currency") or "USD").strip() not in ("USD", "", "nan"):
             continue
         sym = str(row.get("Symbol") or "").strip().upper()
         name = str(row.get("Company") or "").strip()
@@ -84,11 +84,9 @@ def priced_deals(today: date) -> list[dict]:
         if when is None or str(when) == "NaT":
             continue
         listed = when.date()
-        price = money(row.get("Price"))
-        price = price if price and price == price else None
         shares = money(row.get("Shares"))
         raise_usd = price * shares if price and shares and shares == shares else None
-        if not SYMBOL.match(sym) or not name or SPAC.search(name) or FUND.search(name) or listed > today or listed < start:
+        if not SYMBOL.match(sym) or not name or name.lower() == "nan" or SPAC.search(name) or FUND.search(name) or listed > today or listed < start:
             continue
         if raise_usd is not None and raise_usd < MIN_RAISE:
             continue
