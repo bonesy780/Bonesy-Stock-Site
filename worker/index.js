@@ -251,6 +251,24 @@ async function news(symbol) {
     .map((n) => ({ title: String(n.title).slice(0, 300), url: n.link, source: n.publisher || null, time: n.providerPublishTime || null }));
 }
 
+// GitHub's build machines can't reach Nasdaq's calendar API (from Dec 17 every request timed out), so the build
+// asks through here. Only these two calendars, by date or month, and only GET.
+const NASDAQ_PATHS = { econ: "calendar/economicevents", ipo: "ipo/calendar" };
+async function nasdaq(kind, date) {
+  const path = NASDAQ_PATHS[kind];
+  if (!path || !/^\d{4}-\d{2}(-\d{2})?$/.test(date)) throw new Error("bad request");
+  const res = await fetch(`https://api.nasdaq.com/api/${path}?date=${date}`, {
+    headers: {
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
+      Accept: "application/json, text/plain, */*", "Accept-Language": "en-US,en;q=0.9",
+      Origin: "https://www.nasdaq.com", Referer: "https://www.nasdaq.com/",
+    },
+    cf: cacheOk(600),
+  });
+  if (!res.ok) throw new Error(`Nasdaq answered ${res.status}`);
+  return res.json();
+}
+
 const fromSite = (request) => SITE_ORIGINS.some((re) => re.test(request.headers.get("Origin") || ""));
 const withCors = async (res) => {
   const out = new Response(res.body, res);
@@ -317,6 +335,11 @@ export default {
       const symbol = url.searchParams.get("symbol") || "";
       if (!SYMBOL.test(symbol)) return json({ error: "bad symbol" }, 400);
       try { return json(await news(symbol), 200, NEWS_TTL); }
+      catch (e) { return json({ error: String(e.message || e) }, 502); }
+    }
+
+    if (url.pathname === "/nasdaq") {
+      try { return json(await nasdaq(url.searchParams.get("kind") || "", url.searchParams.get("date") || ""), 200, 600); }
       catch (e) { return json({ error: String(e.message || e) }, 502); }
     }
 
