@@ -23,10 +23,10 @@ SGML,Sigma Lithium Corporation
 QNC,Quantum Emotion Corp
 BYN,Banyan Gold Corp
 TAU,Thesis Gold And Silver Inc
-REG,Regulus Resources Inc
-AMX,Amex Gold Mining Inc
-AUXX,Gold X2 Mining Inc
 ALDE,Aldebaran Resources Inc
+AUXX,Gold X2 Mining Inc
+AMX,Amex Gold Mining Inc
+REG,Regulus Resources Inc
 GSKR,Goldsky Resources Corp
 NTLX,Neurothera Labs Inc
 BIG,Hercules Metals Corp
@@ -39,7 +39,6 @@ CEI,Coelacanth Energy Inc
 SIG,Sitka Gold Corp
 CBR,Cabral Gold Inc
 PCU,Pecoy Copper Corp
-PAIN,Vector Science And Therapeutics
 SICO,Silverco Mining Ltd
 KRY,Koryx Copper S A
 EOG,Eco Atlantic Oil And Gas Ltd
@@ -51,165 +50,164 @@ CDPR,Cerro De Pasco Resources Inc
 LA,Los Andes Copper Limited
 QTWO,Q2 Metals Corp
 ECU,Element 29 Resources Inc
-GAL,Galantas Gold Corp.
 SM,Sierra Madre Gold And Silver Lt
+GAL,Galantas Gold Corp.
 CERT,Cerrado Gold Inc
-ALV,Alvopetro Energy Ltd
 SVRS,Silver Storm Mining Ltd
+ALV,Alvopetro Energy Ltd
 IFOS,Itafos Inc
 SASK,Atha Energy Corp
-CUU,Copper Fox Metals Inc
-UCU,Ucore Rare Metals Inc
-HITI,High Tide Inc
-WGO,White Gold Corp
 CAPT,Capitan Silver Corp
+UCU,Ucore Rare Metals Inc
+CUU,Copper Fox Metals Inc
+WGO,White Gold Corp
+HITI,High Tide Inc
+SALT,Atlas Salt Inc
 MMY,Monument Mining Limited
 RECO,Reconnaissance Energy Africa Lt
+MKA,Mkango Magnetic Materials Limit
 MACK,Mackay Gold And Silver Corp
 PGLD,P2 Gold Inc
-TNGD,Tiernan Gold Corp
 PML,Panoro Minerals Ltd
-SALT,Atlas Salt Inc
+TNGD,Tiernan Gold Corp
 MLP,Millennial Potash Corp
 SUGR,Sucro Limited
 AXO,Axo Metals Corp
 BRVO,Bravo Mining Corp
-OGN,Orogen Royalties Inc
 PESO,Pesorama Inc
-LTC,Lotus Creek Exploration Inc
-WI,The Western Investment Co Of Cd
+OGN,Orogen Royalties Inc
 MFG,Mayfair Gold Corp
+WI,The Western Investment Co Of Cd
+LTC,Lotus Creek Exploration Inc
 GQC,Goldquest Mining Corp.
-RVG,Revival Gold Inc
 ANDC,Andina Copper Corporation
-AHR,Amarc Resources Ltd.
+RVG,Revival Gold Inc
 LRA,Lara Exploration Ltd
-CAMB,Cambria Gold Mines Inc
-CNC,Canada Nickel Company Inc
 GGO,Galleon Gold Corp
-HME,Hemisphere Energy Corporation
 BMM,Black Mammoth Metals Corp
+CNC,Canada Nickel Company Inc
+CAMB,Cambria Gold Mines Inc
+AHR,Amarc Resources Ltd.
 LUCA,Luca Mining Corp
+HME,Hemisphere Energy Corporation
 ROCK,Trident Resources Corp
+EM,Errington Metals Corp
 MOG,Mogotes Metals Inc
 HCH,Hot Chili Limited
-EM,Errington Metals Corp
 RX,Biosyent Inc.
 GMG,Graphene Manufacturing Group Lt
-PALI,Palisades Goldcorp Ltd
-TUD,Tudor Gold Corp
 TDG,Tdg Gold Corp
-GOT,Goliath Resources Limited
-MKA,Mkango Magnetic Materials Limit
-GSI,Gatekeeper Systems Inc
+TUD,Tudor Gold Corp
+PALI,Palisades Goldcorp Ltd
 DBG,Doubleview Gold Corp
+GOT,Goliath Resources Limited
+GSI,Gatekeeper Systems Inc
 NURS,Hydreight Technologies Inc
-SEI,Sintana Energy Inc
-LCX,Lycos Energy Inc
 TECT,Tectonic Metals Inc
+SEI,Sintana Energy Inc
 CKG,Chesapeake Gold Corp.
+LCX,Lycos Energy Inc
 FLCN,Falcon Energy Materials Plc
 KFR,Kingfisher Metals Corp
-GG,Golconda Gold Ltd
 PLSR,Pulsar Helium Inc
 TUF,Honey Badger Silver Inc
+GG,Golconda Gold Ltd
 SFR,Sandfire Resources America Inc
-ZNG,Group Eleven Resources Corp
-AMT,Ameritrust Financial Technologi
-PPX,Ppx Mining Corp
 HHH,Helius Minerals Limited
 SSV,Southern Silver Exploration Cor
+AMT,Ameritrust Financial Technologi
+CGNT,Copper Giant Resources Corp
 ASE,Asante Gold Corporation
 GSVR,Guanajuato Silver Company Ltd
-CGNT,Copper Giant Resources Corp
 KLD,Kenorland Minerals Ltd
+PPX,Ppx Mining Corp
 BLU,Bluenergies Ltd
-DE,Decisive Dividend Corporation
 SCOT,Scottie Resources Corp
+DE,Decisive Dividend Corporation
+ZNG,Group Eleven Resources Corp
+KCP,King Copper Discovery Corp
 HMT,Halmont Properties Corporation
 KTO,K2 Gold Corporation
-KCP,King Copper Discovery Corp
 CVW,Cvw Sustainable Royalties Inc
 AE,American Eagle Gold Corp
+MGM,Maple Gold Mines Ltd
+BRAU,Big Ridge Gold Corp
 GHRT,Greenheart Gold Inc
 WRLG,West Red Lake Gold Mines Ltd
-MGM,Maple Gold Mines Ltd
 PNPN,Power Metallic Mines Inc
 AURO,Auro Metals Inc
-BRAU,Big Ridge Gold Corp
-VALX,Valiente Resources Inc
-AAG,Aftermath Silver Ltd
 NEXG,Nexgold Mining Corp
+AAG,Aftermath Silver Ltd
+VALX,Valiente Resources Inc
 ENA,Enablence Technologies Inc
 AXL,Arrow Exploration Corp
 GLAD,Gladiator Metals Corp
 COV,Covalon Technologies Ltd
 MGG,Minaurum Silver Inc
-FTZ,Fitzroy Minerals Inc
 SVE,Silver One Resources Inc
+FTZ,Fitzroy Minerals Inc
 EMPR,Empress Royalty Corp
-SKP,Strikepoint Gold Inc
 SERV,Elevate Service Group Inc
+SKP,Strikepoint Gold Inc
 GWM,Galway Metals Inc
-FPC,Falco Resources Ltd
 AGX,Silver X Mining Corp
 LIXX,Lithium X2 Mining Inc
+FPC,Falco Resources Ltd
 SUM,Summit Royalties Ltd
+NIM,Nicola Mining Inc
 ARK,Arras Minerals Corp
+SCMI,Selkirk Copper Mines Inc
 MMET,Miata Metals Corp
 GRSL,Gr Silver Mining Ltd
 PGDC,Patagonia Gold Corp
-SCMI,Selkirk Copper Mines Inc
-NIM,Nicola Mining Inc
 EBM,Eastwood Bio Medical Canada Inc
 WPG,West Point Gold Corp
-FEO,Oceanic Iron Ore Corp
 EU,Encore Energy Corp
+FEO,Oceanic Iron Ore Corp
+RET,Reitmans Canada Limited
 SPA,Spanish Mountain Gold Ltd
 NRC,Nations Royalty Corp
+SGQ,Southgobi Resources Ltd
 BILD,Builddirect.Com Technologies In
 PKT,Parkit Enterprise Inc
-RET,Reitmans Canada Limited
-SGQ,Southgobi Resources Ltd
 GPH,Graphite One Inc
-ADY,Adyton Resources Corporation
 SURG,Surge Copper Corp
+AUMB,1911 Gold Corporation
+ADY,Adyton Resources Corporation
 ADE,Adex Mining Inc.
 SOI,Sirios Mining Inc
 BUFF,Buffalo Potash Corporation
-AUMB,1911 Gold Corporation
-MJS,Majestic Gold Corp.
 ARIC,Awale Resources Limited
+EXN,Excellon Resources Inc
 AZS,Arizona Gold And Silver Inc
+APGO,Apollo Silver Corp
 AUUA,Aluula Composites Inc
 IRR,Irruptive Metals Corp
-LIB,Libertystream Infrastructure Pa
 WVM,West Vault Mining Inc
-EXN,Excellon Resources Inc
-LGC,Lavras Gold Corp
-APGO,Apollo Silver Corp
 PTF,Pender Growth Fund Inc
-CTH,Cotec Holdings Corp
+LIB,Libertystream Infrastructure Pa
+LGC,Lavras Gold Corp
 BQE,Bqe Water Inc
 AFE,Africa Energy Corp
 ONYX,Onyx Gold Corp
 TNR,Tnr Gold Corp
-SPRQ,Sparq Systems Inc
 VIMY,Vimy Pharmaceuticals Corp
+CTH,Cotec Holdings Corp
+SPRQ,Sparq Systems Inc
 AGAG,Argenta Silver Corp
 LIFT,Li Ft Power Ltd
 HI,Highland Copper Company Inc
 OCO,Oroco Resource Corp.
-PPP,Prospector Metals Corp
 PCRX,Pharmacorp Rx Inc
+PPP,Prospector Metals Corp
 SRL,Salazar Resources Limited
-CAM,Cascadia Minerals Ltd
 BOGO,Borealis Mining Company Limited
+CAM,Cascadia Minerals Ltd
 NSE,New Stratus Energy Inc
 MMA,Midnight Sun Mining Corp
-BRM,Biorem Inc.
 ZIGY,Stardust Metal Corp
 BKM,Pacific Booker Minerals Inc.
+BRM,Biorem Inc.
 FPX,Fpx Nickel Corp
 NKL,Nickel 28 Capital Corp
 SCD,Scandium Canada Ltd
@@ -217,35 +215,37 @@ NCAU,Newcore Gold Ltd
 HAM,Highwood Asset Management Ltd
 ARGH,Argo Corporation
 NVRO,Nvro Metals Limited
+MJS,Majestic Gold Corp.
 CANX,Canex Metals Inc
 ROS,Roscan Gold Corporation
 KLDC,Kirkland Lake Discoveries Corp
 REH,Responsible Energy Corporation
-CGD,Carlin Gold Corp
 SGO,Sonoro Gold Corp
 FL,Frontier Lithium Inc
 IPT,Impact Silver Corp.
+INTR,Intrepid Metals Corp
+CGD,Carlin Gold Corp
 KC,Kutcho Copper Corp
 LG,Lahontan Gold Corp
 ECR,Cartier Resources Inc.
 PGE,Stillwater Critical Minerals Co
 CENT,Centauri Minerals Inc
-INTR,Intrepid Metals Corp
-KTN,Kootenay Silver Inc
-SYH,Skyharbour Resources Ltd.
-NXLV,Nexliving Communities Inc
-EDG,Endurance Gold Corp.
-VCU,Vizsla Copper Corp
 PWM,Power Metals Corp
+SYH,Skyharbour Resources Ltd.
+KTN,Kootenay Silver Inc
+YGT,Gold Terra Resource Corp
+VCU,Vizsla Copper Corp
 BRO,Barksdale Resources Corp
 EQ,Eq Inc
+EDG,Endurance Gold Corp.
 THM,Thunder Mountain Gold Inc
 SHL,Homeland Nickel Inc
 OMI,Orosur Mining Inc
 DB,Decibel Cannabis Company Inc
 FAN,First Atlantic Nickel And Cobal
+TIG,Triumph Gold Corp
 LIO,Lion One Metals Limited
-YGT,Gold Terra Resource Corp
 WTWO,Wtwo
+NXLV,Nexliving Communities Inc
 AGLD,Austral Gold Limited
 BRW,Brunswick Exploration Inc
