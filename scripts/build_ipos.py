@@ -1,13 +1,13 @@
 """Add new US IPOs to the site the day they start trading.
 
-Reads the priced deals on Nasdaq's IPO calendar (this month and last) and adds each
+Reads the priced deals on Yahoo Finance's IPO calendar (this month and last) and adds each
 one to data/listings.csv, which the history, market and lookup builds already carry.
 Then, so a stock can be looked up within minutes rather than after the nightly full
 rebuild, it adds every listing that's missing from site/stocks.json and saves the
 first days of prices for listings from the last couple of weeks into site/hist/.
 
-Runs in every workflow run (quick ones too) and never stops the build: if Nasdaq or
-Yahoo can't be reached, the site keeps what it had, and the live price service's
+Runs in every workflow run (quick ones too) and never stops the build: if Yahoo can't be
+reached, the site keeps what it had, and the live price service's
 search still finds the stock.
 
     python scripts/build_ipos.py
@@ -24,8 +24,8 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_data import LISTINGS, extra_listings  # noqa: E402
-from nasdaq_api import get as nasdaq  # noqa: E402
 from safe_io import write_json  # noqa: E402
+from yahoo_cal import ipos as yahoo_ipos  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
@@ -36,6 +36,8 @@ FRESH_DAYS = 14           # save first-days prices for listings this recent
 COLUMNS = ["symbol", "name", "exchange", "currency", "region", "listed", "ipo_price", "source"]
 # Blank-cheque companies list as units and aren't operating businesses
 SPAC = re.compile(r"\b(acquisition|capital) corp|\bspac\b|blank check", re.I)
+# Funds list on the IPO calendar too, but aren't companies
+FUND = re.compile(r"\betf\b|\btrust\b|\bfund\b|\bunits?\b|\bwarrants?\b|\brights?\b|\bseries portfolios\b", re.I)
 SYMBOL = re.compile(r"^[A-Z][A-Z0-9.\-]{0,9}$")
 
 
@@ -63,31 +65,37 @@ def exchange(v: str) -> str:
 
 def priced_deals(today: date) -> list[dict]:
     """IPOs that priced this month and last, newest first."""
-    months = {today.strftime("%Y-%m"), (today.replace(day=1) - timedelta(days=1)).strftime("%Y-%m")}
+    start = (today.replace(day=1) - timedelta(days=1)).replace(day=1)
+    try:
+        df = yahoo_ipos(start, today)
+    except Exception as e:  # Yahoo down or blocking: keep the listings we have
+        log(f"IPO calendar unavailable ({e})")
+        return []
     out = []
-    for m in sorted(months):
-        try:
-            rows = ((nasdaq("ipo", m).get("data") or {}).get("priced") or {}).get("rows") or []
-        except Exception as e:  # Nasdaq down or blocking: keep the listings we have
-            log(f"IPO calendar {m} unavailable ({e})")
+    for row in ([] if df is None or df.empty else df.to_dict("records")):
+        if "pric" not in str(row.get("Action") or "").lower() or str(row.get("Currency") or "USD").strip() not in ("USD", "", "nan"):
             continue
-        for row in rows:
-            sym = str(row.get("proposedTickerSymbol") or "").strip().upper()
-            name = str(row.get("companyName") or "").strip()
-            try:
-                listed = datetime.strptime(str(row.get("pricedDate") or ""), "%m/%d/%Y").date()
-            except ValueError:
-                continue
-            raise_usd = money(row.get("dollarValueOfSharesOffered"))
-            if not SYMBOL.match(sym) or not name or SPAC.search(name) or listed > today:
-                continue
-            if raise_usd is not None and raise_usd == raise_usd and raise_usd < MIN_RAISE:
-                continue
-            price = money(row.get("proposedSharePrice"))
-            out.append({"symbol": sym.replace(".", "-"), "name": name, "exchange": exchange(row.get("proposedExchange")),
-                        "currency": "USD", "region": "United States", "listed": listed.isoformat(),
-                        "ipo_price": f"{price:.2f}" if price and price == price else "", "source": "nasdaq"})
-    log(f"{len(out)} priced IPOs on the calendar")
+        sym = str(row.get("Symbol") or "").strip().upper()
+        name = str(row.get("Company") or "").strip()
+        when = row.get("Date")
+        if when is None or str(when) == "NaT":
+            continue
+        listed = when.date()
+        price = money(row.get("Price"))
+        price = price if price and price == price else None
+        shares = money(row.get("Shares"))
+        raise_usd = price * shares if price and shares and shares == shares else None
+        if not SYMBOL.match(sym) or not name or SPAC.search(name) or FUND.search(name) or listed > today or listed < start:
+            continue
+        if raise_usd is not None and raise_usd < MIN_RAISE:
+            continue
+        out.append({"symbol": sym.replace(".", "-"), "name": name, "exchange": exchange(str(row.get("Exchange") or "")),
+                    "currency": "USD", "region": "United States", "listed": listed.isoformat(),
+                    "ipo_price": f"{price:.2f}" if price else "",
+                    # "nasdaq" marks rows added automatically (they drop off after a year); kept from the old source
+                    "source": "nasdaq"})
+    out.sort(key=lambda d: d["listed"], reverse=True)
+    log(f"{len(out)} priced IPOs on the calendar ({0 if df is None else len(df)} calendar rows from Yahoo)")
     return out
 
 
