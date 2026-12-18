@@ -91,7 +91,8 @@
  ],
  "fill":{
   "buy":20.92,
-  "shares":50
+  "shares":50,
+  "sell":21.68
  },
  "entry":{
   "day":"2026-12-14",
@@ -100,5 +101,17 @@
   "shares":50,
   "cost":1046.0,
   "src":"fill"
+ },
+ "exit":{
+  "day":"2026-12-18",
+  "price":21.68,
+  "value":1084.0,
+  "src":"fill"
+ },
+ "result":{
+  "gross":38.0,
+  "net":28.0,
+  "pct":3.63,
+  "outcome":"won"
  }
 }
