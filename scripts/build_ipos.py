@@ -73,7 +73,10 @@ def priced_deals(today: date) -> list[dict]:
         return []
     out = []
     for row in ([] if df is None or df.empty else df.to_dict("records")):
-        if "pric" not in str(row.get("Action") or "").lower() or str(row.get("Currency") or "USD").strip() not in ("USD", "", "nan"):
+        # Yahoo marks some deals "Priced"; others keep "Expected" after their date, with the offer price filled in
+        action = str(row.get("Action") or "").lower()
+        priced = "pric" in action or ("expect" in action and money(row.get("Price")))
+        if not priced or str(row.get("Currency") or "USD").strip() not in ("USD", "", "nan"):
             continue
         sym = str(row.get("Symbol") or "").strip().upper()
         name = str(row.get("Company") or "").strip()
@@ -95,7 +98,8 @@ def priced_deals(today: date) -> list[dict]:
                     # "nasdaq" marks rows added automatically (they drop off after a year); kept from the old source
                     "source": "nasdaq"})
     out.sort(key=lambda d: d["listed"], reverse=True)
-    log(f"{len(out)} priced IPOs on the calendar ({0 if df is None else len(df)} calendar rows from Yahoo)")
+    actions = df["Action"].value_counts().to_dict() if df is not None and "Action" in df else {}
+    log(f"{len(out)} priced IPOs on the calendar ({0 if df is None else len(df)} calendar rows from Yahoo: {actions})")
     return out
 
 
