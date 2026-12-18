@@ -1,7 +1,7 @@
 name: Probe calendar sources
 on:
   push:
-    branches: [claude/project-thread-9ug0f4]
+    branches: [claude/calendar-source-17976158632525]
     paths: [.github/workflows/probe.yml]
 permissions: {contents: read}
 jobs:
