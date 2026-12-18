@@ -18,16 +18,12 @@ import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-import requests
-
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from nasdaq_api import get as nasdaq  # noqa: E402
 from safe_io import read_json, write_json  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "site" / "econ.json"
-URL = "https://api.nasdaq.com/api/calendar/economicevents"
-HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36",
-           "Accept": "application/json, text/plain, */*", "Origin": "https://www.nasdaq.com", "Referer": "https://www.nasdaq.com/"}
 BACK, AHEAD = 7, 14
 FULL_EVERY = 3 * 3600
 # The workflow step is stopped after 4 minutes, which throws away anything fetched so far. Stop asking well
@@ -66,16 +62,12 @@ def clean(s) -> str:
 
 
 def day(d: str, deadline: float) -> list[dict] | None:
-    for attempt in range(3):
+    for attempt in range(2):
         if time.monotonic() > deadline:
             return None
         try:
-            r = requests.get(URL, params={"date": d}, headers=HEADERS, timeout=(5, 12))
-            if r.status_code == 200:
-                rows = ((r.json() or {}).get("data") or {}).get("rows") or []
-                return rows
-            log(f"{d}: Nasdaq answered {r.status_code}")
-        except Exception as e:
+            return ((nasdaq("econ", d) or {}).get("data") or {}).get("rows") or []
+        except Exception as e:  # noqa: BLE001
             log(f"{d}: {e}")
         time.sleep(3 * (attempt + 1))
     return None

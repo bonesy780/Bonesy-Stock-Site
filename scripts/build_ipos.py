@@ -21,24 +21,15 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 import pandas as pd
-import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_data import LISTINGS, extra_listings  # noqa: E402
+from nasdaq_api import get as nasdaq  # noqa: E402
 from safe_io import write_json  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 HIST = SITE / "hist"
-CALENDAR = "https://api.nasdaq.com/api/ipo/calendar?date={month}"
-HEADERS = {
-    # Nasdaq's API turns away requests that don't look like a browser
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
-    "Accept": "application/json, text/plain, */*",
-    "Accept-Language": "en-US,en;q=0.9",
-    "Origin": "https://www.nasdaq.com",
-    "Referer": "https://www.nasdaq.com/",
-}
 MIN_RAISE = 20e6          # skip tiny deals
 KEEP_DAYS = 365           # auto-added rows drop off a year after listing (by then most have joined an index)
 FRESH_DAYS = 14           # save first-days prices for listings this recent
@@ -76,9 +67,7 @@ def priced_deals(today: date) -> list[dict]:
     out = []
     for m in sorted(months):
         try:
-            r = requests.get(CALENDAR.format(month=m), headers=HEADERS, timeout=20)
-            r.raise_for_status()
-            rows = ((r.json().get("data") or {}).get("priced") or {}).get("rows") or []
+            rows = ((nasdaq("ipo", m).get("data") or {}).get("priced") or {}).get("rows") or []
         except Exception as e:  # Nasdaq down or blocking: keep the listings we have
             log(f"IPO calendar {m} unavailable ({e})")
             continue

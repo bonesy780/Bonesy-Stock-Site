@@ -109,6 +109,17 @@ jobs:
           echo "full=$full" >> "$GITHUB_OUTPUT"
           echo "prices=$prices" >> "$GITHUB_OUTPUT"
           echo "Full rebuild: $full. Price refresh: $prices."
+      - name: Find the live price service (the calendars reach Nasdaq through it)
+        env:
+          LIVE_API_URL: ${{ vars.LIVE_API_URL }}
+        run: |
+          url="$LIVE_API_URL"
+          if [ -z "$url" ] && [ -n "$CF_TOKEN" ] && [ -n "$CF_ACCOUNT" ]; then
+            sub=$(curl -sf -H "Authorization: Bearer $CF_TOKEN" \
+              "https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT/workers/subdomain" | jq -r '.result.subdomain // empty') || true
+            [ -n "$sub" ] && url="https://market-leaders-live.$sub.workers.dev"
+          fi
+          [ -n "$url" ] && echo "LIVE_API=${url%/}" >> "$GITHUB_ENV" || true
       # Every data step below keeps the last good data when its source fails or sends back too little, and has
       # its own time limit. A failed step shows in orange on the run, the run goes on to publish everything
       # else, and the health check near the end raises an alert if a step keeps failing.
