@@ -57,6 +57,19 @@
     <label class="hint check"><input type="checkbox" id="mine"> My watchlists only</label>
   </div>
 
+  <section class="panel er-month" id="month" aria-label="Earnings calendar by month">
+    <div class="er-month-head">
+      <button class="btn small" id="m-prev" aria-label="Previous month">‹</button>
+      <h2 id="m-title"></h2>
+      <button class="btn small" id="m-next" aria-label="Next month">›</button>
+      <button class="btn small" id="m-today">This month</button>
+      <span class="spacer"></span>
+      <span class="hint er-month-key"><i class="k-up"></i> upcoming <i class="k-beat"></i> beat <i class="k-miss"></i> missed</span>
+    </div>
+    <div class="er-month-grid" id="m-grid"></div>
+    <p class="hint er-month-help">Hover over a day, or tap it, to see which companies report. The biggest companies are listed first. Past days show who reported, by the day the stock reacted.</p>
+  </section>
+
   <div class="panel breadth" id="summary"></div>
   <div class="panel er-chart" id="chart" hidden></div>
   <div id="days"></div>
