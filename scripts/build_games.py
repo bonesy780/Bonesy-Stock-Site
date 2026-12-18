@@ -303,9 +303,13 @@ def rescore(g: dict) -> None:
     e.update(price=num(price, 4), shares=shares, cost=num(shares * price), src="fill" if f.get("buy") else "open")
     g["entry"] = e
     x = g.get("exit")
+    if not x and f.get("sell"):
+        # Sold before the week's close: the round ends with the real sale
+        x = g["exit"] = {"day": min(date.today(), date.fromisoformat(g["sellDay"])).isoformat(), "price": f["sell"]}
     if x:
         sell = f.get("sell") or x.get("close") or x["price"]
-        x.setdefault("close", x["price"])
+        if not f.get("sell"):
+            x.setdefault("close", x["price"])
         x.update(price=num(sell, 4), value=num(shares * sell), src="fill" if f.get("sell") else "close")
         gain = shares * (sell - price)
         g["result"] = {"gross": num(gain), "net": num(gain - FEE), "pct": num((sell / price - 1) * 100),

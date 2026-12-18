@@ -193,12 +193,12 @@
     if (cur && now < Date.parse(cur.buyAt)) {
       target = Date.parse(cur.buyAt); label = "The opening bell rings in";
       sub = `Buy ${esc(cur.s)} at the open, ${when(cur.buyAt)}`;
-    } else if (cur && now < Date.parse(cur.sellBy)) {
+    } else if (cur && !cur.result && now < Date.parse(cur.sellBy)) {
       target = Date.parse(cur.sellBy); label = "Time left to survive";
       sub = `Sell ${esc(cur.s)} by the close, ${when(cur.sellBy)}`;
     } else {
       target = +nextSunday(); over = true;
-      label = cur && !cur.result ? "Round over · scoring the close" : "Next pick drops in";
+      label = cur && !cur.result ? "Round over · scoring the close" : cur && cur.result && cur.exit.src === "fill" && now < Date.parse(cur.sellBy) ? "Sold · round over · next pick drops in" : "Next pick drops in";
       sub = cur && cur.result ? `Last round: ${OUT[cur.result.outcome]}. A new stock is picked Sunday.` : "A new stock is picked Sunday.";
     }
     const left = Math.max(0, target - now);
