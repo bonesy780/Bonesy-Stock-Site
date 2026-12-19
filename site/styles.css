@@ -1473,6 +1473,7 @@ body::before {
 .k-up, .er-chip.up { background: var(--accent-soft); color: var(--accent); }
 .k-beat, .er-chip.beat { background: var(--up-soft); color: var(--up); }
 .k-miss, .er-chip.miss { background: var(--down-soft); color: var(--down); }
+.k-done, .er-chip.done { background: var(--surface-2); color: var(--text); }
 .er-month-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-top: 1px solid var(--border); border-left: 1px solid var(--border); }
 .er-mhead { text-align: center; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding: 8px 0; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background: var(--surface-2); }
 .er-mday { position: relative; min-height: 92px; padding: 6px 7px; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); min-width: 0; }
