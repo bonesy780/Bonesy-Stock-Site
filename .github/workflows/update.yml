@@ -178,6 +178,12 @@ jobs:
         timeout-minutes: 30
         continue-on-error: true
         run: python scripts/build_market.py
+      - name: Save the day each company reports earnings, for the month calendar
+        id: earncal
+        if: steps.mode.outputs.full == 'true'
+        timeout-minutes: 5
+        continue-on-error: true
+        run: python scripts/build_earn_cal.py
       - name: Gather analyst ratings by firm, earnings results and insider trades
         id: ratings
         if: steps.mode.outputs.full == 'true'

@@ -36,6 +36,14 @@
     USD: ["America/New_York", 570, 960], CAD: ["America/Toronto", 570, 960], JPY: ["Asia/Tokyo", 540, 930],
     KRW: ["Asia/Seoul", 540, 930], TWD: ["Asia/Taipei", 540, 810],
   };
+  // The report day on the company's own exchange. Older data files stored the UTC day, which put a Tokyo
+  // or Seoul morning report on the evening before.
+  for (const s of M.stocks) {
+    const ex = EXCH[s.cur];
+    if (!s.earnAt || !ex) continue;
+    const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: ex[0], year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date(s.earnAt * 1000)).map((x) => [x.type, x.value]));
+    s.earnings = `${p.year}-${p.month}-${p.day}`;
+  }
   function when(s) {
     if (!s.earnAt || s.earnEst) return null;
     const ex = EXCH[s.cur];
@@ -140,9 +148,24 @@
 
 
   // ---- month calendar: one box per day, hover or tap a day to see who reports. Upcoming dates come from
-  // market.json; past days come from surprises.json (beat or miss), placed on the day the stock reacted.
+  // market.json; past days from earncal.json (build_earn_cal.py), the day each company actually reported,
+  // with beat or miss from that file or from surprises.json.
   let past = [];
-  UI.load("surprises.json").then((R) => { past = (R.stocks || []).filter((r) => r.rd); renderMonth(); }).catch(() => {});
+  const dayDiff = (a, b) => (Date.parse(a) - Date.parse(b)) / 864e5;
+  Promise.all([UI.load("earncal.json").catch(() => ({})), UI.load("surprises.json").catch(() => ({}))]).then(([C, R]) => {
+    const res = {};
+    for (const r of R.stocks || []) res[r.t] = r;
+    past = (C.rows || []).filter((r) => M.byTicker[r.t]).map((r) => {
+      const s = M.byTicker[r.t], x = res[r.t];
+      // the latest quarter's result belongs to this report when the quarter ended in the 100 days before it
+      const mine = x && x.q && dayDiff(r.d, x.q) > 0 && dayDiff(r.d, x.q) <= 100 ? x : null;
+      // the price move only when its day is the report day or the next trading day
+      const gap = mine && mine.rd ? dayDiff(mine.rd, r.d) : -1, fri = new Date(r.d + "T12:00:00Z").getUTCDay() === 5;
+      const mv = gap >= 0 && (gap <= 1 || (fri && gap === 3)) ? mine.mv : null;
+      return { s, d: r.d, w: r.w, sp: r.sp ?? (mine ? mine.sp : null), mv };
+    });
+    renderMonth();
+  });
   const mon = { y: now.getFullYear(), m: now.getMonth() };
   const opened = { day: null };
   const POP_MAX = 14;
@@ -153,15 +176,17 @@
     const keep = (s) => (!state.market || (s.ix || []).includes(state.market)) && (s.mcapUsd || 0) >= min && (!mine || mine.has(s.t));
     const byDay = {};
     for (const s of M.stocks) if (s.earnings && s.earnings >= today && keep(s)) (byDay[s.earnings] ||= []).push({ s, up: true });
-    for (const r of past) if (r.rd < today && keep(r)) (byDay[r.rd] ||= []).push({ s: r, up: false });
+    for (const r of past) if (r.d < today && keep(r.s)) (byDay[r.d] ||= []).push({ s: r.s, up: false, sp: r.sp, mv: r.mv, w: r.w });
     for (const k in byDay) byDay[k].sort((a, b) => (b.s.mcapUsd || 0) - (a.s.mcapUsd || 0));
     return byDay;
   }
-  const chipCls = (e) => e.up ? "up" : e.s.sp > 0 ? "beat" : "miss";
+  const chipCls = (e) => e.up ? "up" : e.sp == null ? "done" : e.sp > 0 ? "beat" : "miss";
+  const WHEN = { pre: "Before open", post: "After close", mid: "During trading" };
   const popRow = (e) => {
-    const s = e.s, live = e.up ? M.byTicker[s.t] || s : s;
-    const tag = e.up ? whenHtml(live)
-      : `<span class="er-res ${chipCls(e)}">${s.sp > 0 ? "Beat" : "Missed"} ${s.sp > 0 ? "+" : ""}${s.sp.toFixed(0)}%</span>${s.mv != null ? ` ${pct(s.mv)}` : ""}`;
+    const s = e.s;
+    const tag = e.up ? whenHtml(s)
+      : e.sp == null ? `<span class="muted">Reported${e.w ? " · " + WHEN[e.w] : ""}</span>`
+      : `<span class="er-res ${chipCls(e)}">${e.sp > 0 ? "Beat" : "Missed"} ${e.sp > 0 ? "+" : ""}${e.sp.toFixed(0)}%</span>${e.mv != null ? ` ${pct(e.mv)}` : ""}`;
     return `<li><a href="${stockUrl(s.t)}"><b class="tk">${esc(s.s || s.t)}</b><span class="nm">${esc(s.n)}</span></a><span class="er-pop-tag">${tag}</span><span class="num muted">${big(s.mcapUsd)}</span></li>`;
   };
 

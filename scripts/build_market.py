@@ -20,6 +20,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import pandas as pd
 import yfinance as yf
@@ -80,11 +81,21 @@ def sig(v, n=5):
 PRICE_KEYS = {"p", "o", "h", "l", "pc", "hi52", "lo52", "sma50", "sma200"}
 
 
-def day(ts):
+def day(ts, cur=None):
+    """The calendar day of a timestamp. With a currency, the day on the company's own exchange: a Tokyo
+    report at 8 AM falls on the evening before in UTC, which put it a day early on the calendar."""
     try:
-        return datetime.fromtimestamp(int(ts), tz=timezone.utc).date().isoformat() if ts else None
+        if not ts:
+            return None
+        at = datetime.fromtimestamp(int(ts), tz=timezone.utc)
+        if cur in EXCH_TZ:
+            at = at.astimezone(ZoneInfo(EXCH_TZ[cur]))
+        return at.date().isoformat()
     except (TypeError, ValueError, OSError):
         return None
+
+
+EXCH_TZ = {"USD": "America/New_York", "CAD": "America/Toronto", "JPY": "Asia/Tokyo", "KRW": "Asia/Seoul", "TWD": "Asia/Taipei"}
 
 
 def members() -> dict[str, dict]:
@@ -425,7 +436,7 @@ def build():
             "analysts": inf.get("numberOfAnalystOpinions"),
             "target": sig(inf.get("targetMeanPrice")) if upside is not None else None,
             "upside": num(upside, 2),
-            "earnings": day(earn),
+            "earnings": day(earn, m["cur"]),
             # Exact time of the report (seconds), and whether the date is still Yahoo's estimate
             "earnAt": int(earn) if earn else None,
             "earnEst": True if earn and (inf.get("isEarningsDateEstimate")
