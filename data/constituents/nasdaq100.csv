@@ -18,26 +18,26 @@ COST,Costco Wholesale Corporation
 PANW,"Palo Alto Networks, Inc."
 INTC,Intel Corporation
 TXN,Texas Instruments Incorporated
-CRWD,"CrowdStrike Holdings, Inc."
-AMAT,"Applied Materials, Inc."
-AMGN,Amgen Inc.
 NFLX,"Netflix, Inc."
+CRWD,"CrowdStrike Holdings, Inc."
+AMGN,Amgen Inc.
+AMAT,"Applied Materials, Inc."
 LRCX,Lam Research Corporation
 LIN,Linde plc
 SHOP,Shopify Inc.
-KLAC,KLA Corporation
 GILD,"Gilead Sciences, Inc."
+KLAC,KLA Corporation
 PEP,"PepsiCo, Inc."
+TMUS,"T-Mobile US, Inc."
 ADI,"Analog Devices, Inc."
 QCOM,QUALCOMM Incorporated
-TMUS,"T-Mobile US, Inc."
 MRVL,"Marvell Technology, Inc."
-APP,AppLovin Corporation
 ISRG,"Intuitive Surgical, Inc."
+APP,AppLovin Corporation
 FTNT,"Fortinet, Inc."
 STX,Seagate Technology Holdings plc
-ASML,ASML Holding N.V.
 VRTX,Vertex Pharmaceuticals Incorporated
+ASML,ASML Holding N.V.
 WDC,Western Digital Corporation
 ADP,"Automatic Data Processing, Inc."
 SBUX,Starbucks Corporation
@@ -50,16 +50,16 @@ MRNA,"Moderna, Inc."
 CMCSA,Comcast Corporation
 SNPS,"Synopsys, Inc."
 CTAS,Cintas Corporation
-CDNS,"Cadence Design Systems, Inc."
 CSX,CSX Corporation
-MNST,Monster Beverage Corporation
+CDNS,"Cadence Design Systems, Inc."
 ARM,Arm Holdings plc
+MNST,Monster Beverage Corporation
 ADBE,Adobe Inc.
 MDLZ,"Mondelez International, Inc."
 ABNB,"Airbnb, Inc."
 INTU,Intuit Inc.
-MPWR,"Monolithic Power Systems, Inc."
 MELI,"MercadoLibre, Inc."
+MPWR,"Monolithic Power Systems, Inc."
 HON,Honeywell International Inc.
 DASH,"DoorDash, Inc."
 ORLY,"O'Reilly Automotive, Inc."
@@ -76,22 +76,22 @@ HONA,Honeywell Aerospace Inc.
 CCEP,Coca-Cola Europacific Partners PLC
 XEL,Xcel Energy Inc.
 FANG,"Diamondback Energy, Inc."
-PYPL,"PayPal Holdings, Inc."
 BKR,Baker Hughes Company
+PYPL,"PayPal Holdings, Inc."
 ADSK,"Autodesk, Inc."
-KDP,Keurig Dr Pepper Inc.
-ROP,"Roper Technologies, Inc."
 EXC,Exelon Corporation
+ROP,"Roper Technologies, Inc."
 FER,Ferrovial N.V.
-ALAB,"Astera Labs, Inc."
+KDP,Keurig Dr Pepper Inc.
 TTWO,"Take-Two Interactive Software, Inc."
+ALAB,"Astera Labs, Inc."
 PAYX,"Paychex, Inc."
 TER,"Teradyne, Inc."
 TRI,Thomson Reuters Corporation
 RKLB,Rocket Lab Corporation
 AXON,"Axon Enterprise, Inc."
-GEHC,GE HealthCare Technologies Inc.
 MCHP,Microchip Technology Incorporated
+GEHC,GE HealthCare Technologies Inc.
 ODFL,"Old Dominion Freight Line, Inc."
 WDAY,"Workday, Inc."
 CPRT,"Copart, Inc."
