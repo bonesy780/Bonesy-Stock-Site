@@ -87,5 +87,13 @@
    "n":"Agilent Technologies, Inc.",
    "score":76.5
   }
- ]
+ ],
+ "entry":{
+  "day":"2026-12-21",
+  "open":253.46,
+  "price":253.46,
+  "shares":3,
+  "cost":760.38,
+  "src":"open"
+ }
 }
