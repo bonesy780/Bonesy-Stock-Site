@@ -112,12 +112,12 @@ NURS,Hydreight Technologies Inc
 PLSR,Pulsar Helium Inc
 SCOT,Scottie Resources Corp
 GSVR,Guanajuato Silver Company Ltd
-PPX,Ppx Mining Corp
 GG,Golconda Gold Ltd
 GSI,Gatekeeper Systems Inc
 FLCN,Falcon Energy Materials Plc
 KCP,King Copper Discovery Corp
 SSV,Southern Silver Exploration Cor
+PPX,Ppx Mining Corp
 MGM,Maple Gold Mines Ltd
 HMT,Halmont Properties Corporation
 AE,American Eagle Gold Corp
@@ -186,7 +186,6 @@ EBM,Eastwood Bio Medical Canada Inc
 SOI,Sirios Mining Inc
 LGC,Lavras Gold Corp
 HI,Highland Copper Company Inc
-MJS,Majestic Gold Corp.
 PTF,Pender Growth Fund Inc
 APGO,Apollo Silver Corp
 TNR,Tnr Gold Corp
@@ -234,6 +233,7 @@ ARGH,Argo Corporation
 EDG,Endurance Gold Corp.
 FAN,First Atlantic Nickel And Cobal
 CENT,Centauri Minerals Inc
+MJS,Majestic Gold Corp.
 FL,Frontier Lithium Inc
 EQ,Eq Inc
 SGO,Sonoro Gold Corp
