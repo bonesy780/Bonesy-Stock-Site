@@ -405,8 +405,11 @@ const PAGE_T = (document.body && document.body.dataset.t) || "";
   async function goLive(s) {
     if (!(window.Live && Live.on) || !hist) return;
     let live;
-    try { live = await Live.chart(s.t, "5d"); } catch (e) { return; }
+    let quote = {};
+    try { [live, quote] = await Promise.all([Live.chart(s.t, "5d"), Live.quotes([s.t]).catch(() => ({}))]); } catch (e) { return; }
     if (current !== s || !live.i || !live.i.length) return;
+    // The quote's previous close is yesterday's; the 5-day chart's is the close before its first day
+    const prevClose = quote[s.t] && quote[s.t].prevClose;
     hist.i = live.i;
     hist.post = live.post || null;
     // The last 5-minute bar can lag the latest trade, so end the line on the live price
@@ -418,6 +421,19 @@ const PAGE_T = (document.body && document.body.dataset.t) || "";
     const today = live.i.filter((p) => day(p[0]) === day(ts) && p[2] != null);
     const vol = today.length ? today.reduce((a, p) => a + p[2], 0) : null;
     const d = hist.d;
+    // The saved daily closes can trail by a day or two, so add each earlier day of 5-minute prices
+    // that is newer than the last saved close, ending on its last bar; the day before today ends on
+    // the price service's previous close. Otherwise today's change is measured from an older close.
+    const days = [...new Set(live.i.map((p) => day(p[0])))].filter((x) => x < day(ts) && (!d.length || x > day(d[d.length - 1][0])));
+    for (const x of days) {
+      const bars = live.i.filter((p) => day(p[0]) === x);
+      const v = bars.reduce((a, p) => a + (p[2] || 0), 0);
+      d.push([Date.parse(x + "T00:00:00Z") / 1000, bars[bars.length - 1][1], v || null]);
+    }
+    if (prevClose > 0 && d.length && day(d[d.length - 1][0]) < day(ts)) {
+      const prev = d[d.length - 1];
+      if (Math.abs(prev[1] / prevClose - 1) < 0.2) d[d.length - 1] = [prev[0], prevClose, prev[2]];
+    }
     if (!d.length || day(d[d.length - 1][0]) < day(ts)) d.push([ts, price, vol]);
     else d[d.length - 1] = [d[d.length - 1][0], price, vol ?? d[d.length - 1][2]];
     const open = Date.now() / 1000 - ts < 30 * 60;
@@ -532,6 +548,9 @@ const PAGE_T = (document.body && document.body.dataset.t) || "";
     if (idx < 0) idx = all.length - 1;
     // A custom window of a single day still needs a line, so reach back one more bar
     if (r === "custom" && idx === all.length - 1 && idx > 0) idx--;
+    // A new listing's whole history on screen: measure from the IPO price, as the note above the chart does
+    const ipo = current && current.ipo;
+    if (idx === 0 && ipoBase() && ipo.d && dayOf(all[0][0]) <= ipo.d) return done(all, 0, ipoBase(), { unit, from, end });
     // start from the last close before the window so the change matches the usual definition
     return done(all, idx > 0 ? idx - 1 : 0, null, { unit, from, end });
   }
