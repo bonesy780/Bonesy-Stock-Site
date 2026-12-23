@@ -276,7 +276,7 @@ const PAGE_T = (document.body && document.body.dataset.t) || "";
       h = { d: [], i: [] };
     }
     if (window.Live && Live.on) {
-      try { const live = await Live.chart(t, "5d"); if (live.i && live.i.length) h.i = live.i; } catch (e) { /* keep saved prices */ }
+      try { const live = await Live.chart(t, "5d"); if (live.i && live.i.length) h.i = cleanVolume(live.i); } catch (e) { /* keep saved prices */ }
     }
     cmpHist[t] = h;
     if (!current || !hist || document.querySelector("#chart .tip:not([hidden])")) return;
@@ -397,8 +397,25 @@ const PAGE_T = (document.body && document.body.dataset.t) || "";
         hist = { d: [], i: [] };
       }
     }
+    if (hist && Array.isArray(hist.i)) hist.i = cleanVolume(hist.i);
     if (current === s) renderQuote();
     if (current === s && !preloaded) await goLive(s);
+  }
+
+  // Yahoo sometimes reports a 5-minute bar with a huge volume that never happened (191.6M shares in
+  // one bar of ANT on Dec 23, 2026, more than its whole day's 151M). Blank a bar's volume when it is
+  // over 30 times the day's typical bar and more than all the day's other bars together.
+  function cleanVolume(i) {
+    const byDay = {};
+    for (const p of i) (byDay[dayOf(p[0])] ||= []).push(p);
+    const bad = new Set();
+    for (const bars of Object.values(byDay)) {
+      const v = bars.map((p) => p[2]).filter((x) => x > 0).sort((a, b) => a - b);
+      if (v.length < 10) continue;
+      const mid = v[v.length >> 1], sum = v.reduce((a, x) => a + x, 0);
+      for (const p of bars) if (p[2] > 30 * mid && p[2] > sum - p[2]) bad.add(p);
+    }
+    return bad.size ? i.map((p) => (bad.has(p) ? [p[0], p[1], null] : p)) : i;
   }
 
   // Swap in today's live prices from the price service, keeping the saved history for longer ranges
@@ -410,7 +427,7 @@ const PAGE_T = (document.body && document.body.dataset.t) || "";
     if (current !== s || !live.i || !live.i.length) return;
     // The quote's previous close is yesterday's; the 5-day chart's is the close before its first day
     const prevClose = quote[s.t] && quote[s.t].prevClose;
-    hist.i = live.i;
+    hist.i = live.i = cleanVolume(live.i);
     hist.post = live.post || null;
     // The last 5-minute bar can lag the latest trade, so end the line on the live price
     const lastBar = live.i[live.i.length - 1];
@@ -421,19 +438,24 @@ const PAGE_T = (document.body && document.body.dataset.t) || "";
     const today = live.i.filter((p) => day(p[0]) === day(ts) && p[2] != null);
     const vol = today.length ? today.reduce((a, p) => a + p[2], 0) : null;
     const d = hist.d;
-    // The saved daily closes can trail by a day or two, so add each earlier day of 5-minute prices
-    // that is newer than the last saved close, ending on its last bar; the day before today ends on
-    // the price service's previous close. Otherwise today's change is measured from an older close.
-    const days = [...new Set(live.i.map((p) => day(p[0])))].filter((x) => x < day(ts) && (!d.length || x > day(d[d.length - 1][0])));
-    for (const x of days) {
+    // Yahoo's daily closes can skip a day (Dec 22, 2026 went missing for every US stock), and the
+    // saved file can trail by a day or two. Add each day of 5-minute prices before today that the
+    // daily closes lack, ending on its last bar, and end the day before today on the quote's
+    // previous close. Otherwise the 1D change is measured from an older close.
+    const have = new Set(d.map((p) => day(p[0])));
+    const first = d.length ? day(d[0][0]) : "";
+    for (const x of [...new Set(live.i.map((p) => day(p[0])))]) {
+      if (x >= day(ts) || x < first || have.has(x)) continue;
       const bars = live.i.filter((p) => day(p[0]) === x);
       const v = bars.reduce((a, p) => a + (p[2] || 0), 0);
-      d.push([Date.parse(x + "T00:00:00Z") / 1000, bars[bars.length - 1][1], v || null]);
+      const at = Date.parse(x + "T00:00:00Z") / 1000;
+      let k = d.length;
+      while (k > 0 && d[k - 1][0] > at) k--;
+      d.splice(k, 0, [at, bars[bars.length - 1][1], v || null]);
     }
-    if (prevClose > 0 && d.length && day(d[d.length - 1][0]) < day(ts)) {
-      const prev = d[d.length - 1];
-      if (Math.abs(prev[1] / prevClose - 1) < 0.2) d[d.length - 1] = [prev[0], prevClose, prev[2]];
-    }
+    let y = d.length - 1;
+    while (y >= 0 && day(d[y][0]) >= day(ts)) y--;
+    if (prevClose > 0 && y >= 0 && Math.abs(d[y][1] / prevClose - 1) < 0.2) d[y] = [d[y][0], prevClose, d[y][2]];
     if (!d.length || day(d[d.length - 1][0]) < day(ts)) d.push([ts, price, vol]);
     else d[d.length - 1] = [d[d.length - 1][0], price, vol ?? d[d.length - 1][2]];
     const open = Date.now() / 1000 - ts < 30 * 60;
