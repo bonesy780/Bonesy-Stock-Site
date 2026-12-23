@@ -95,6 +95,34 @@ def sane(t: str, f: pd.DataFrame) -> pd.DataFrame | None:
     return f
 
 
+def fill_gaps(t: str, d: pd.DataFrame, i: pd.DataFrame | None) -> pd.DataFrame:
+    """Add the trading days that Yahoo's daily bars skip but its 5-minute bars have.
+
+    Yahoo's daily series for every US stock lacked Dec 22, 2026, so the site measured the next
+    day's change from Dec 21's close. A missing day gets its last 5-minute close, the day's total
+    5-minute volume and its 5-minute high and low.
+    """
+    if i is None or not len(i) or not len(d):
+        return d
+    idx = i.index.tz_localize(None) if getattr(i.index, "tz", None) is not None else i.index
+    days = pd.Series(idx.normalize(), index=i.index)
+    dnorm = d.index.tz_localize(None) if getattr(d.index, "tz", None) is not None else d.index
+    have = set(dnorm.normalize())
+    add = []
+    for day, grp in i.groupby(days.values):
+        if day in have or day < dnorm[0].normalize():
+            continue
+        add.append((day, {"c": grp["c"].iloc[-1], "v": grp["v"].sum(min_count=1),
+                          "h": grp["h"].max(), "l": grp["l"].min()}))
+    if not add:
+        return d
+    log(f"{t}: filled {len(add)} day(s) missing from the daily prices from 5-minute prices")
+    extra = pd.DataFrame([r for _, r in add], index=pd.DatetimeIndex([day for day, _ in add]))
+    if getattr(d.index, "tz", None) is not None:
+        extra.index = extra.index.tz_localize(d.index.tz)
+    return pd.concat([d, extra]).sort_index()
+
+
 def range52(d: pd.DataFrame) -> dict:
     """The 52-week high and low from each day's intraday high and low, as broker
     sites show them (closing prices alone can miss a sharp dip that recovered the
@@ -277,8 +305,9 @@ def build():
             if (HIST / f"{t.replace('^', '_')}.json").exists():
                 listed.append(stocks[t])
             continue
-        daily[t] = d
         i = intraday.get(t)
+        d = fill_gaps(t, d, i)
+        daily[t] = d
         rows, daily_n = thin(d)
         f = HIST / f"{t.replace('^', '_')}.json"
         if i is None:  # keep the last 5-day chart rather than blank it when only the intraday call failed
