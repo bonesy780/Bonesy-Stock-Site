@@ -19,8 +19,8 @@ COST,Costco Wholesale Corporation
 PANW,"Palo Alto Networks, Inc."
 INTC,Intel Corporation
 TXN,Texas Instruments Incorporated
-NFLX,"Netflix, Inc."
 CRWD,"CrowdStrike Holdings, Inc."
+NFLX,"Netflix, Inc."
 AMGN,Amgen Inc.
 AMAT,"Applied Materials, Inc."
 LIN,Linde plc
@@ -28,8 +28,8 @@ LRCX,Lam Research Corporation
 SHOP,Shopify Inc.
 GILD,"Gilead Sciences, Inc."
 PEP,"PepsiCo, Inc."
-KLAC,KLA Corporation
 TMUS,"T-Mobile US, Inc."
+KLAC,KLA Corporation
 QCOM,QUALCOMM Incorporated
 ADI,"Analog Devices, Inc."
 ISRG,"Intuitive Surgical, Inc."
@@ -44,8 +44,8 @@ ADP,"Automatic Data Processing, Inc."
 SBUX,Starbucks Corporation
 BKNG,Booking Holdings Inc.
 REGN,"Regeneron Pharmaceuticals, Inc."
-MAR,"Marriott International, Inc."
 SNDK,Sandisk Corporation
+MAR,"Marriott International, Inc."
 MRNA,"Moderna, Inc."
 CEG,Constellation Energy Corporation
 CMCSA,Comcast Corporation
@@ -53,24 +53,24 @@ CSX,CSX Corporation
 CTAS,Cintas Corporation
 MNST,Monster Beverage Corporation
 ARM,Arm Holdings plc
+ADBE,Adobe Inc.
 SNPS,"Synopsys, Inc."
 MDLZ,"Mondelez International, Inc."
-ADBE,Adobe Inc.
 HLT,Hilton Worldwide Holdings Inc.
 ABNB,"Airbnb, Inc."
 MELI,"MercadoLibre, Inc."
-CDNS,"Cadence Design Systems, Inc."
 GM,General Motors Company
-HON,Honeywell International Inc.
+CDNS,"Cadence Design Systems, Inc."
 INTU,Intuit Inc.
+HON,Honeywell International Inc.
 DASH,"DoorDash, Inc."
 ORLY,"O'Reilly Automotive, Inc."
 MPWR,"Monolithic Power Systems, Inc."
 AEP,"American Electric Power Company, Inc."
 NXPI,NXP Semiconductors N.V.
 DDOG,"Datadog, Inc."
-ROST,"Ross Stores, Inc."
 KMB,Kimberly-Clark Corporation
+ROST,"Ross Stores, Inc."
 PDD,PDD Holdings Inc.
 FAST,Fastenal Company
 LITE,Lumentum Holdings Inc.
@@ -81,22 +81,22 @@ XEL,Xcel Energy Inc.
 CCEP,Coca-Cola Europacific Partners PLC
 FANG,"Diamondback Energy, Inc."
 BKR,Baker Hughes Company
-KDP,Keurig Dr Pepper Inc.
 PYPL,"PayPal Holdings, Inc."
+KDP,Keurig Dr Pepper Inc.
 FER,Ferrovial N.V.
 EXC,Exelon Corporation
 ADSK,"Autodesk, Inc."
 ROP,"Roper Technologies, Inc."
-TTWO,"Take-Two Interactive Software, Inc."
 PAYX,"Paychex, Inc."
+TTWO,"Take-Two Interactive Software, Inc."
 TRI,Thomson Reuters Corporation
-ALAB,"Astera Labs, Inc."
 MDLN,Medline Inc.
-RKLB,Rocket Lab Corporation
-GEHC,GE HealthCare Technologies Inc.
-TER,"Teradyne, Inc."
+ALAB,"Astera Labs, Inc."
 AXON,"Axon Enterprise, Inc."
+GEHC,GE HealthCare Technologies Inc.
+RKLB,Rocket Lab Corporation
+TER,"Teradyne, Inc."
 WDAY,"Workday, Inc."
 CPRT,"Copart, Inc."
-NBIS,Nebius Group N.V.
 MSTR,Strategy Inc
+NBIS,Nebius Group N.V.
