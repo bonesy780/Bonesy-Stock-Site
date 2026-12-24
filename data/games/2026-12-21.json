@@ -95,5 +95,18 @@
   "shares":3,
   "cost":760.38,
   "src":"open"
+ },
+ "exit":{
+  "day":"2026-12-24",
+  "close":245.93,
+  "price":245.93,
+  "value":737.79,
+  "src":"close"
+ },
+ "result":{
+  "gross":-22.59,
+  "net":-32.59,
+  "pct":-2.97,
+  "outcome":"lost"
  }
 }
