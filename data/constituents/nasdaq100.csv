@@ -6,9 +6,9 @@ AMZN,"Amazon.com, Inc."
 AVGO,Broadcom Inc.
 META,"Meta Platforms, Inc."
 SPCX,Space Exploration Technologies Corp.
+TSLA,"Tesla, Inc."
 MU,"Micron Technology, Inc."
 AMD,"Advanced Micro Devices, Inc."
-TSLA,"Tesla, Inc."
 WMT,Walmart Inc.
 ANT,"Anthropic, PBC"
 GOOGL,Alphabet Inc.
@@ -18,9 +18,9 @@ PLTR,Palantir Technologies Inc.
 COST,Costco Wholesale Corporation
 PANW,"Palo Alto Networks, Inc."
 INTC,Intel Corporation
+NFLX,"Netflix, Inc."
 TXN,Texas Instruments Incorporated
 CRWD,"CrowdStrike Holdings, Inc."
-NFLX,"Netflix, Inc."
 AMGN,Amgen Inc.
 AMAT,"Applied Materials, Inc."
 LIN,Linde plc
@@ -32,29 +32,29 @@ TMUS,"T-Mobile US, Inc."
 KLAC,KLA Corporation
 QCOM,QUALCOMM Incorporated
 ADI,"Analog Devices, Inc."
-ISRG,"Intuitive Surgical, Inc."
 APP,AppLovin Corporation
+ISRG,"Intuitive Surgical, Inc."
 FTNT,"Fortinet, Inc."
 MRVL,"Marvell Technology, Inc."
 STX,Seagate Technology Holdings plc
 WDC,Western Digital Corporation
 VRTX,Vertex Pharmaceuticals Incorporated
-ASML,ASML Holding N.V.
 ADP,"Automatic Data Processing, Inc."
+ASML,ASML Holding N.V.
 SBUX,Starbucks Corporation
 BKNG,Booking Holdings Inc.
 REGN,"Regeneron Pharmaceuticals, Inc."
-SNDK,Sandisk Corporation
 MAR,"Marriott International, Inc."
+SNDK,Sandisk Corporation
 MRNA,"Moderna, Inc."
 CEG,Constellation Energy Corporation
 CMCSA,Comcast Corporation
 CSX,CSX Corporation
 CTAS,Cintas Corporation
 MNST,Monster Beverage Corporation
+SNPS,"Synopsys, Inc."
 ARM,Arm Holdings plc
 ADBE,Adobe Inc.
-SNPS,"Synopsys, Inc."
 MDLZ,"Mondelez International, Inc."
 HLT,Hilton Worldwide Holdings Inc.
 ABNB,"Airbnb, Inc."
@@ -73,8 +73,8 @@ KMB,Kimberly-Clark Corporation
 ROST,"Ross Stores, Inc."
 PDD,PDD Holdings Inc.
 FAST,Fastenal Company
-LITE,Lumentum Holdings Inc.
 IDXX,"IDEXX Laboratories, Inc."
+LITE,Lumentum Holdings Inc.
 PCAR,PACCAR Inc
 HONA,Honeywell Aerospace Inc.
 XEL,Xcel Energy Inc.
@@ -92,8 +92,8 @@ TTWO,"Take-Two Interactive Software, Inc."
 TRI,Thomson Reuters Corporation
 MDLN,Medline Inc.
 ALAB,"Astera Labs, Inc."
-AXON,"Axon Enterprise, Inc."
 GEHC,GE HealthCare Technologies Inc.
+AXON,"Axon Enterprise, Inc."
 RKLB,Rocket Lab Corporation
 TER,"Teradyne, Inc."
 WDAY,"Workday, Inc."
