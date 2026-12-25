@@ -28,7 +28,6 @@ ALDE,Aldebaran Resources Inc
 GSKR,Goldsky Resources Corp
 AUXX,Gold X2 Mining Inc
 RDS,Radisson Mining Resources Inc.
-NTLX,Neurothera Labs Inc
 TTS,Tintina Mines Ltd
 BIG,Hercules Metals Corp
 QNC,Quantum Emotion Corp
@@ -36,6 +35,7 @@ AVTC,Aventus Capital Inc
 AQM,Aquitaine Metals Corp Wi
 ITR,Integra Resources Corp
 CEI,Coelacanth Energy Inc
+MOON,Blue Moon Metals Inc
 CBR,Cabral Gold Inc
 PCU,Pecoy Copper Corp
 SICO,Silverco Mining Ltd
@@ -47,7 +47,6 @@ CAD,Colonial Coal International Cor
 KRY,Koryx Copper S A
 WSTR,Wellstar Technologies Corp
 UCU,Ucore Rare Metals Inc
-MOON,Blue Moon Metals Inc
 QTWO,Q2 Metals Corp
 LA,Los Andes Copper Limited
 ECU,Element 29 Resources Inc
@@ -96,12 +95,12 @@ GGO,Galleon Gold Corp
 RX,Biosyent Inc.
 EM,Errington Metals Corp
 LRA,Lara Exploration Ltd
-PPX,Ppx Mining Corp
 KFR,Kingfisher Metals Corp
 TDG,Tdg Gold Corp
 CGNT,Copper Giant Resources Corp
 TUD,Tudor Gold Corp
 TUF,Honey Badger Silver Inc
+PPX,Ppx Mining Corp
 SEI,Sintana Energy Inc
 GOT,Goliath Resources Limited
 TECT,Tectonic Metals Inc
@@ -120,7 +119,6 @@ FLCN,Falcon Energy Materials Plc
 KCP,King Copper Discovery Corp
 ZNG,Group Eleven Resources Corp
 KTO,K2 Gold Corporation
-HMT,Halmont Properties Corporation
 AE,American Eagle Gold Corp
 SFR,Sandfire Resources America Inc
 CKG,Chesapeake Gold Corp.
@@ -178,7 +176,6 @@ SPRQ,Sparq Systems Inc
 SURG,Surge Copper Corp
 ARIC,Awale Resources Limited
 GPH,Graphite One Inc
-MJS,Majestic Gold Corp.
 EXN,Excellon Resources Inc
 ADY,Adyton Resources Corporation
 OCO,Oroco Resource Corp.
@@ -218,8 +215,10 @@ IPT,Impact Silver Corp.
 PGE,Stillwater Critical Minerals Co
 CGD,Carlin Gold Corp
 KTN,Kootenay Silver Inc
+NEXM,Nexmetals Mining Corp
 LIO,Lion One Metals Limited
 MMA,Midnight Sun Mining Corp
+MJS,Majestic Gold Corp.
 FPX,Fpx Nickel Corp
 LG,Lahontan Gold Corp
 INTR,Intrepid Metals Corp
@@ -249,3 +248,4 @@ HAN,Hannan Metals Ltd
 NSE,New Stratus Energy Inc
 BMR,Battery Mineral Resources Corp
 FL,Frontier Lithium Inc
+VCU,Vizsla Copper Corp
