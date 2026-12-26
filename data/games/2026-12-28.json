@@ -1,0 +1,92 @@
+{
+ "week":"2026-12-28",
+ "pickedAt":"2026-12-26T12:07Z",
+ "t":"TRGP",
+ "s":"TRGP",
+ "n":"Targa Resources, Inc.",
+ "ix":"sp500",
+ "cur":"USD",
+ "sector":"Energy",
+ "industry":"Oil & Gas Midstream",
+ "ref":316.52,
+ "refDate":"2026-12-24",
+ "estShares":3,
+ "hurdle":1.05,
+ "buyAt":"2026-12-28T14:30Z",
+ "sellBy":"2026-12-31T21:00Z",
+ "buyDay":"2026-12-28",
+ "sellDay":"2026-12-31",
+ "score":79.9,
+ "pool":29,
+ "facts":{
+  "m1":11.78,
+  "m3":13.92,
+  "rsi":61.78,
+  "upside":8.1,
+  "volat":36.71,
+  "beta":0.77,
+  "fromHi":-0.53,
+  "recMean":1.26
+ },
+ "record":{
+  "weeks":52,
+  "won":28,
+  "under":3,
+  "lost":21,
+  "median":1.85
+ },
+ "why":[
+  "Up 14% in 3 months and 11.8% in the last month",
+  "Trading above its 50-day average, which is above its 200-day: a steady uptrend",
+  "RSI 62: buyers in charge without being overbought",
+  "18 analysts rate it Strong Buy, average target 8% above the price",
+  "Just made a 20-day high",
+  "Typical weekly swing of about 5.1%, against the 1.05% it needs to clear the $10 fee",
+  "In the last year, a Monday-to-Friday trade beat the fee in 28 of 52 weeks",
+  "No earnings report or ex-dividend date this week"
+ ],
+ "spark":[
+  283.2,
+  285.5,
+  280.6,
+  289.8,
+  300.6,
+  307.4,
+  303.1,
+  312.1,
+  309.4,
+  314.6,
+  312.6,
+  307.6,
+  290.8,
+  295.0,
+  290.7,
+  290.5,
+  298.9,
+  305.7,
+  308.5,
+  312.3,
+  311.2,
+  316.5
+ ],
+ "runnersUp":[
+  {
+   "t":"SN",
+   "s":"SN",
+   "n":"SharkNinja, Inc.",
+   "score":77.4
+  },
+  {
+   "t":"LNG",
+   "s":"LNG",
+   "n":"Cheniere Energy, Inc.",
+   "score":74.8
+  },
+  {
+   "t":"CCL",
+   "s":"CCL",
+   "n":"Carnival Corporation Ltd.",
+   "score":74.3
+  }
+ ]
+}
