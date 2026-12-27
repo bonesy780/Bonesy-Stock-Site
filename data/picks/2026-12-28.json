@@ -1,0 +1,446 @@
+{
+ "week":"2026-12-28",
+ "savedAt":"2026-12-27T05:34+00:00",
+ "bench":{
+  "tsx":35460.30078125,
+  "tsxv":750.469970703125,
+  "sp500":7430.93017578125,
+  "nasdaq100":28003.509765625,
+  "dow":50539.1484375,
+  "nikkei225":60245.0390625,
+  "kospi200":803.6099853515625,
+  "twse50":38040.01953125
+ },
+ "picks":[
+  {
+   "t":"FDR.V",
+   "s":"FDR",
+   "n":"FOUNDERS METALS INC",
+   "k":"buy",
+   "p":7.63,
+   "cur":"CAD",
+   "why":[
+    "up 6% in 3 months",
+    "7 analysts rate it Strong Buy",
+    "average target 72% above today's price"
+   ]
+  },
+  {
+   "t":"6758.T",
+   "s":"6758",
+   "n":"SONY GROUP CORPORATION",
+   "k":"buy",
+   "p":4261.0,
+   "cur":"JPY",
+   "why":[
+    "up 16% in 3 months",
+    "22 analysts rate it Strong Buy",
+    "average target 20% above today's price"
+   ]
+  },
+  {
+   "t":"4452.T",
+   "s":"4452",
+   "n":"KAO CORP",
+   "k":"buy",
+   "p":4099.0,
+   "cur":"JPY",
+   "why":[
+    "up 18% in 3 months",
+    "14 analysts rate it Buy",
+    "average target 13% above today's price"
+   ]
+  },
+  {
+   "t":"AMZN",
+   "s":"AMZN",
+   "n":"Amazon.com, Inc.",
+   "k":"buy",
+   "p":274.21,
+   "cur":"USD",
+   "why":[
+    "up 10% in 3 months",
+    "61 analysts rate it Strong Buy",
+    "average target 19% above today's price"
+   ]
+  },
+  {
+   "t":"EW",
+   "s":"EW",
+   "n":"Edwards Lifesciences Corporatio",
+   "k":"buy",
+   "p":106.12,
+   "cur":"USD",
+   "why":[
+    "up 23% in 3 months",
+    "28 analysts rate it Strong Buy",
+    "average target 12% above today's price",
+    "trading near its 52-week high"
+   ]
+  },
+  {
+   "t":"ROIV",
+   "s":"ROIV",
+   "n":"Roivant Sciences Ltd.",
+   "k":"buy",
+   "p":43.62,
+   "cur":"USD",
+   "why":[
+    "up 22% in 3 months",
+    "11 analysts rate it Strong Buy",
+    "average target 20% above today's price"
+   ]
+  },
+  {
+   "t":"4689.T",
+   "s":"4689",
+   "n":"LY CORPORATION",
+   "k":"buy",
+   "p":533.7,
+   "cur":"JPY",
+   "why":[
+    "up 3% in 3 months",
+    "12 analysts rate it Buy",
+    "average target 15% above today's price"
+   ]
+  },
+  {
+   "t":"CCL-B.TO",
+   "s":"CCL.B",
+   "n":"CCL INDUSTRIES INC., CL. B, NV",
+   "k":"buy",
+   "p":102.73,
+   "cur":"CAD",
+   "why":[
+    "up 9% in 3 months",
+    "10 analysts rate it Buy",
+    "average target 14% above today's price"
+   ]
+  },
+  {
+   "t":"ABNB",
+   "s":"ABNB",
+   "n":"Airbnb, Inc.",
+   "k":"buy",
+   "p":184.62,
+   "cur":"USD",
+   "why":[
+    "up 17% in 3 months",
+    "40 analysts rate it Buy",
+    "average target 13% above today's price"
+   ]
+  },
+  {
+   "t":"STN.TO",
+   "s":"STN",
+   "n":"STANTEC INC",
+   "k":"buy",
+   "p":130.56,
+   "cur":"CAD",
+   "why":[
+    "up 34% in 3 months",
+    "11 analysts rate it Buy",
+    "average target 16% above today's price"
+   ]
+  },
+  {
+   "t":"161390.KS",
+   "s":"161390",
+   "n":"HANKOOK TIRE & TECHNOLOGY",
+   "k":"buy",
+   "p":65400.0,
+   "cur":"KRW",
+   "why":[
+    "up 14% in 3 months",
+    "17 analysts rate it Strong Buy",
+    "average target 28% above today's price"
+   ]
+  },
+  {
+   "t":"ATZ.TO",
+   "s":"ATZ",
+   "n":"ARITZIA INC",
+   "k":"buy",
+   "p":155.22,
+   "cur":"CAD",
+   "why":[
+    "up 32% in 3 months",
+    "17 analysts rate it Buy",
+    "average target 21% above today's price",
+    "reports earnings Thu Jan 7, which can move the price sharply"
+   ]
+  },
+  {
+   "t":"LAC.TO",
+   "s":"LAC",
+   "n":"LITHIUM AMERICAS CORP",
+   "k":"sell",
+   "p":1.77,
+   "cur":"CAD",
+   "why":[
+    "down 55% in 3 months",
+    "trading below its 50-day and 200-day averages",
+    "4 analysts rate it Hold"
+   ]
+  },
+  {
+   "t":"AP-UN.TO",
+   "s":"AP.UN",
+   "n":"ALLIED PROPERTIES REAL ESTATE I",
+   "k":"sell",
+   "p":4.06,
+   "cur":"CAD",
+   "why":[
+    "down 46% in 3 months",
+    "trading below its 50-day and 200-day averages",
+    "9 analysts rate it Hold"
+   ]
+  },
+  {
+   "t":"6753.T",
+   "s":"6753",
+   "n":"SHARP CORP",
+   "k":"sell",
+   "p":469.0,
+   "cur":"JPY",
+   "why":[
+    "down 29% in 3 months",
+    "trading below its 50-day and 200-day averages",
+    "7 analysts rate it Underperform"
+   ]
+  },
+  {
+   "t":"LEN",
+   "s":"LEN",
+   "n":"Lennar Corporation",
+   "k":"sell",
+   "p":63.16,
+   "cur":"USD",
+   "why":[
+    "down 23% in 3 months",
+    "trading below its 50-day and 200-day averages",
+    "15 analysts rate it Underperform"
+   ]
+  },
+  {
+   "t":"SPB.TO",
+   "s":"SPB",
+   "n":"SUPERIOR PLUS CORP.",
+   "k":"sell",
+   "p":5.13,
+   "cur":"CAD",
+   "why":[
+    "down 28% in 3 months",
+    "trading below its 50-day and 200-day averages",
+    "11 analysts rate it Hold"
+   ]
+  },
+  {
+   "t":"NVR",
+   "s":"NVR",
+   "n":"NVR, Inc.",
+   "k":"sell",
+   "p":4857.21,
+   "cur":"USD",
+   "why":[
+    "down 23% in 3 months",
+    "trading below its 50-day and 200-day averages",
+    "6 analysts rate it Hold"
+   ]
+  },
+  {
+   "t":"2886.TW",
+   "s":"2886",
+   "n":"MEGA FINANCIAL HOLDING CO",
+   "k":"sell",
+   "p":42.7,
+   "cur":"TWD",
+   "why":[
+    "down 15% in 3 months",
+    "trading below its 50-day and 200-day averages",
+    "9 analysts rate it Hold"
+   ]
+  },
+  {
+   "t":"NKE",
+   "s":"NKE",
+   "n":"Nike, Inc.",
+   "k":"sell",
+   "p":33.29,
+   "cur":"USD",
+   "why":[
+    "down 7% in 3 months",
+    "trading below its 50-day and 200-day averages",
+    "38 analysts rate it Hold"
+   ]
+  },
+  {
+   "t":"VUL.V",
+   "s":"VUL",
+   "n":"VULCAN MINERALS INC",
+   "k":"watch",
+   "p":0.64,
+   "cur":"CAD",
+   "why":[
+    "breaking out near its 52-week high",
+    "moved +45% last week"
+   ]
+  },
+  {
+   "t":"3697.T",
+   "s":"3697",
+   "n":"SHIFT INC",
+   "k":"watch",
+   "p":1342.0,
+   "cur":"JPY",
+   "why":[
+    "breaking out near its 52-week high",
+    "moved +10% last week"
+   ]
+  },
+  {
+   "t":"FTNT",
+   "s":"FTNT",
+   "n":"Fortinet, Inc.",
+   "k":"watch",
+   "p":202.14,
+   "cur":"USD",
+   "why":[
+    "breaking out near its 52-week high",
+    "moved +13% last week"
+   ]
+  },
+  {
+   "t":"ADE.V",
+   "s":"ADE",
+   "n":"ADEX MINING INC.",
+   "k":"watch",
+   "p":0.18,
+   "cur":"CAD",
+   "why":[
+    "reports earnings Tue Dec 29"
+   ]
+  },
+  {
+   "t":"SALT.V",
+   "s":"SALT",
+   "n":"ATLAS SALT INC",
+   "k":"watch",
+   "p":2.3,
+   "cur":"CAD",
+   "why":[
+    "moved +28% last week"
+   ]
+  },
+  {
+   "t":"V",
+   "s":"V",
+   "n":"Visa Inc.",
+   "k":"watch",
+   "p":447.41,
+   "cur":"USD",
+   "why":[
+    "breaking out near its 52-week high"
+   ]
+  },
+  {
+   "t":"4901.T",
+   "s":"4901",
+   "n":"FUJIFILM HOLDINGS CORPORATION",
+   "k":"watch",
+   "p":4280.0,
+   "cur":"JPY",
+   "why":[
+    "breaking out near its 52-week high"
+   ]
+  },
+  {
+   "t":"SERV.V",
+   "s":"SERV",
+   "n":"ELEVATE SERVICE GROUP INC",
+   "k":"watch",
+   "p":2.67,
+   "cur":"CAD",
+   "why":[
+    "moved +11% last week"
+   ]
+  },
+  {
+   "t":"X.TO",
+   "s":"X",
+   "n":"TMX GROUP LIMITED",
+   "k":"watch",
+   "p":65.96,
+   "cur":"CAD",
+   "why":[
+    "breaking out near its 52-week high"
+   ]
+  },
+  {
+   "t":"PANW",
+   "s":"PANW",
+   "n":"Palo Alto Networks, Inc.",
+   "k":"watch",
+   "p":500.95,
+   "cur":"USD",
+   "why":[
+    "breaking out near its 52-week high"
+   ]
+  },
+  {
+   "t":"WN.TO",
+   "s":"WN",
+   "n":"WESTON GEORGE",
+   "k":"watch",
+   "p":120.18,
+   "cur":"CAD",
+   "why":[
+    "breaking out near its 52-week high"
+   ]
+  },
+  {
+   "t":"ALA.TO",
+   "s":"ALA",
+   "n":"ALTAGAS LTD.",
+   "k":"watch",
+   "p":58.7,
+   "cur":"CAD",
+   "why":[
+    "breaking out near its 52-week high"
+   ]
+  },
+  {
+   "t":"ANET",
+   "s":"ANET",
+   "n":"Arista Networks, Inc.",
+   "k":"watch",
+   "p":234.54,
+   "cur":"USD",
+   "why":[
+    "breaking out near its 52-week high"
+   ]
+  },
+  {
+   "t":"PPL.TO",
+   "s":"PPL",
+   "n":"PEMBINA PIPELINE CORPORATION",
+   "k":"watch",
+   "p":75.25,
+   "cur":"CAD",
+   "why":[
+    "breaking out near its 52-week high"
+   ]
+  },
+  {
+   "t":"TRGP",
+   "s":"TRGP",
+   "n":"Targa Resources, Inc.",
+   "k":"watch",
+   "p":316.52,
+   "cur":"USD",
+   "why":[
+    "breaking out near its 52-week high"
+   ]
+  }
+ ]
+}
