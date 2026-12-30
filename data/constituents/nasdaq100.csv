@@ -4,8 +4,8 @@ MSFT,Microsoft Corporation
 NVDA,NVIDIA Corporation
 AMZN,"Amazon.com, Inc."
 AVGO,Broadcom Inc.
-SPCX,Space Exploration Technologies Corp.
 META,"Meta Platforms, Inc."
+SPCX,Space Exploration Technologies Corp.
 AMD,"Advanced Micro Devices, Inc."
 TSLA,"Tesla, Inc."
 MU,"Micron Technology, Inc."
@@ -28,8 +28,8 @@ LRCX,Lam Research Corporation
 SHOP,Shopify Inc.
 GILD,"Gilead Sciences, Inc."
 PEP,"PepsiCo, Inc."
-KLAC,KLA Corporation
 TMUS,"T-Mobile US, Inc."
+KLAC,KLA Corporation
 QCOM,QUALCOMM Incorporated
 ADI,"Analog Devices, Inc."
 FTNT,"Fortinet, Inc."
@@ -37,10 +37,10 @@ ISRG,"Intuitive Surgical, Inc."
 APP,AppLovin Corporation
 MRVL,"Marvell Technology, Inc."
 STX,Seagate Technology Holdings plc
-WDC,Western Digital Corporation
 VRTX,Vertex Pharmaceuticals Incorporated
-ASML,ASML Holding N.V.
+WDC,Western Digital Corporation
 ADP,"Automatic Data Processing, Inc."
+ASML,ASML Holding N.V.
 SBUX,Starbucks Corporation
 BKNG,Booking Holdings Inc.
 REGN,"Regeneron Pharmaceuticals, Inc."
@@ -53,17 +53,17 @@ CSX,CSX Corporation
 CTAS,Cintas Corporation
 MNST,Monster Beverage Corporation
 MDLZ,"Mondelez International, Inc."
-ARM,Arm Holdings plc
 SNPS,"Synopsys, Inc."
-HLT,Hilton Worldwide Holdings Inc.
 ADBE,Adobe Inc.
+HLT,Hilton Worldwide Holdings Inc.
+ARM,Arm Holdings plc
 ABNB,"Airbnb, Inc."
+CDNS,"Cadence Design Systems, Inc."
 GM,General Motors Company
 MELI,"MercadoLibre, Inc."
-CDNS,"Cadence Design Systems, Inc."
 HON,Honeywell International Inc.
-ORLY,"O'Reilly Automotive, Inc."
 INTU,Intuit Inc.
+ORLY,"O'Reilly Automotive, Inc."
 DASH,"DoorDash, Inc."
 MPWR,"Monolithic Power Systems, Inc."
 AEP,"American Electric Power Company, Inc."
@@ -83,19 +83,19 @@ FANG,"Diamondback Energy, Inc."
 BKR,Baker Hughes Company
 KDP,Keurig Dr Pepper Inc.
 PYPL,"PayPal Holdings, Inc."
-EXC,Exelon Corporation
 ADSK,"Autodesk, Inc."
-FER,Ferrovial N.V.
+EXC,Exelon Corporation
 ROP,"Roper Technologies, Inc."
+FER,Ferrovial N.V.
 PAYX,"Paychex, Inc."
 TRI,Thomson Reuters Corporation
 TTWO,"Take-Two Interactive Software, Inc."
-MDLN,Medline Inc.
 GEHC,GE HealthCare Technologies Inc.
+MDLN,Medline Inc.
 AXON,"Axon Enterprise, Inc."
 ALAB,"Astera Labs, Inc."
-RKLB,Rocket Lab Corporation
 TER,"Teradyne, Inc."
+RKLB,Rocket Lab Corporation
 WDAY,"Workday, Inc."
 CPRT,"Copart, Inc."
 MSTR,Strategy Inc
