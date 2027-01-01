@@ -5,8 +5,8 @@ NVDA,NVIDIA Corporation
 AMZN,"Amazon.com, Inc."
 AVGO,Broadcom Inc.
 META,"Meta Platforms, Inc."
-TSLA,"Tesla, Inc."
 SPCX,Space Exploration Technologies Corp.
+TSLA,"Tesla, Inc."
 AMD,"Advanced Micro Devices, Inc."
 MU,"Micron Technology, Inc."
 WMT,Walmart Inc.
@@ -20,8 +20,8 @@ PANW,"Palo Alto Networks, Inc."
 INTC,Intel Corporation
 CRWD,"CrowdStrike Holdings, Inc."
 TXN,Texas Instruments Incorporated
-AMGN,Amgen Inc.
 NFLX,"Netflix, Inc."
+AMGN,Amgen Inc.
 LIN,Linde plc
 AMAT,"Applied Materials, Inc."
 LRCX,Lam Research Corporation
@@ -37,15 +37,15 @@ ISRG,"Intuitive Surgical, Inc."
 APP,AppLovin Corporation
 STX,Seagate Technology Holdings plc
 MRVL,"Marvell Technology, Inc."
-WDC,Western Digital Corporation
 VRTX,Vertex Pharmaceuticals Incorporated
+WDC,Western Digital Corporation
 ADP,"Automatic Data Processing, Inc."
 ASML,ASML Holding N.V.
 SBUX,Starbucks Corporation
 BKNG,Booking Holdings Inc.
 REGN,"Regeneron Pharmaceuticals, Inc."
-MAR,"Marriott International, Inc."
 MRNA,"Moderna, Inc."
+MAR,"Marriott International, Inc."
 SNDK,Sandisk Corporation
 CMCSA,Comcast Corporation
 CEG,Constellation Energy Corporation
@@ -61,13 +61,13 @@ ARM,Arm Holdings plc
 ABNB,"Airbnb, Inc."
 MELI,"MercadoLibre, Inc."
 CDNS,"Cadence Design Systems, Inc."
-HON,Honeywell International Inc.
 INTU,Intuit Inc.
-ORLY,"O'Reilly Automotive, Inc."
+HON,Honeywell International Inc.
 DASH,"DoorDash, Inc."
+ORLY,"O'Reilly Automotive, Inc."
 DDOG,"Datadog, Inc."
-AEP,"American Electric Power Company, Inc."
 MPWR,"Monolithic Power Systems, Inc."
+AEP,"American Electric Power Company, Inc."
 NXPI,NXP Semiconductors N.V.
 ROST,"Ross Stores, Inc."
 KMB,Kimberly-Clark Corporation
@@ -82,10 +82,10 @@ FANG,"Diamondback Energy, Inc."
 CCEP,Coca-Cola Europacific Partners PLC
 BKR,Baker Hughes Company
 KDP,Keurig Dr Pepper Inc.
-PYPL,"PayPal Holdings, Inc."
 ADSK,"Autodesk, Inc."
-EXC,Exelon Corporation
+PYPL,"PayPal Holdings, Inc."
 ROP,"Roper Technologies, Inc."
+EXC,Exelon Corporation
 FER,Ferrovial N.V.
 PAYX,"Paychex, Inc."
 TRI,Thomson Reuters Corporation
