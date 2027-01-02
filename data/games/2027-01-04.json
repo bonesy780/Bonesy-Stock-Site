@@ -1,0 +1,91 @@
+{
+ "week":"2027-01-04",
+ "pickedAt":"2027-01-02T12:01Z",
+ "t":"TA.TO",
+ "s":"TA",
+ "n":"TRANSALTA CORPORATION",
+ "ix":"tsx",
+ "cur":"CAD",
+ "sector":"Utilities",
+ "industry":"Utilities - Independent Power Producers",
+ "ref":22.12,
+ "refDate":"2026-12-31",
+ "estShares":45,
+ "hurdle":1.0,
+ "buyAt":"2027-01-04T14:30Z",
+ "sellBy":"2027-01-08T21:00Z",
+ "buyDay":"2027-01-04",
+ "sellDay":"2027-01-08",
+ "score":71.8,
+ "pool":22,
+ "facts":{
+  "m1":16.67,
+  "m3":28.46,
+  "rsi":68.12,
+  "upside":11.38,
+  "volat":37.38,
+  "beta":0.44,
+  "fromHi":-1.86,
+  "recMean":1.73
+ },
+ "record":{
+  "weeks":52,
+  "won":27,
+  "under":4,
+  "lost":21,
+  "median":1.39
+ },
+ "why":[
+  "Up 28% in 3 months and 16.7% in the last month",
+  "Trading above its 50-day average, which is above its 200-day: a steady uptrend",
+  "RSI 68: buyers in charge without being overbought",
+  "11 analysts rate it Buy, average target 11% above the price",
+  "Typical weekly swing of about 5.2%, against the 1.00% it needs to clear the $10 fee",
+  "In the last year, a Monday-to-Friday trade beat the fee in 27 of 52 weeks",
+  "No earnings report or ex-dividend date this week"
+ ],
+ "spark":[
+  18.96,
+  19.49,
+  19.58,
+  21.24,
+  20.76,
+  20.63,
+  20.42,
+  20.63,
+  20.38,
+  20.33,
+  21.37,
+  21.61,
+  21.29,
+  21.45,
+  21.78,
+  22.11,
+  22.1,
+  22.37,
+  22.38,
+  22.38,
+  22.18,
+  22.12
+ ],
+ "runnersUp":[
+  {
+   "t":"NDAQ",
+   "s":"NDAQ",
+   "n":"Nasdaq, Inc.",
+   "score":71.6
+  },
+  {
+   "t":"TRGP",
+   "s":"TRGP",
+   "n":"Targa Resources, Inc.",
+   "score":71.4
+  },
+  {
+   "t":"CCI",
+   "s":"CCI",
+   "n":"Crown Castle Inc.",
+   "score":69.5
+  }
+ ]
+}
